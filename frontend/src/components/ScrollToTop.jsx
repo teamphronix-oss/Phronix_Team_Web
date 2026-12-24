@@ -1,4 +1,4 @@
-﻿import { useEffect } from "react";
+﻿import { useEffect, useRef } from "react";
 import { useLocation } from "react-router-dom";
 import { useLenis } from "./SmoothScroll";
 
@@ -16,17 +16,23 @@ import { useLenis } from "./SmoothScroll";
  * matching the previous behavior; only in-page scrolling gets the smooth feel.
  */
 export default function ScrollToTop() {
-  const { pathname } = useLocation();
+  const { pathname, hash } = useLocation();
+  const lastPathname = useRef(null);
   const lenisRef = useLenis();
 
   useEffect(() => {
+    // Clearing a hash on the same page (e.g. closing a project) keeps your place.
+    const samePage = lastPathname.current === pathname;
+    lastPathname.current = pathname;
+    if (samePage && !hash) return;
+
     const lenis = lenisRef?.current;
     if (lenis) {
       lenis.scrollTo(0, { immediate: true });
     } else {
       window.scrollTo({ top: 0, left: 0, behavior: "auto" });
     }
-  }, [pathname, lenisRef]);
+  }, [pathname, hash, lenisRef]);
 
   return null;
 }

@@ -564,6 +564,7 @@
   .login-card { width: 100%; max-width: 380px; text-align: center; }
   .login-card__icon { width: 54px; height: 54px; border-radius: 50%; background: var(--gold-pale); color: var(--gold-ink); display: grid; place-items: center; margin: 0 auto 22px; }
   .login-card__avatar { width: 64px; height: 64px; border-radius: 50%; margin: 0 auto 14px; background: var(--bg-soft); }
+  .section .login-card__error { margin: 0 0 20px; font-size: 14px; color: #ff8a80; }
   .login-card__email { color: var(--ink-soft); font-size: 14px; margin-bottom: 22px; }
   .login-card__note { font-size: 12.5px; color: var(--ink-faint); margin-top: 16px; }
 
@@ -1852,5 +1853,53 @@ html, body {
     display: inline-block;
     line-height: 1;
     transform: translateY(0.5px);
+  }
+}
+
+/* Keeps the footer from jumping up while a page loads */
+.page-loading {
+  min-height: 100vh;
+}
+
+/* Pop-ups receive focus when opened; the outline is only for controls */
+.modal:focus {
+  outline: none;
+}
+
+.modal {
+  color-scheme: dark;
+  overscroll-behavior: contain;
+}
+
+.modal__close {
+  z-index: 1;
+  cursor: pointer;
+}
+
+.team-carousel__card:not(a) {
+  cursor: default;
+}
+
+@media (max-width: 760px) {
+  .chatbot-fab,
+  .whatsapp-fab,
+  .scroll-top-btn {
+    transition: transform 0.25s ease, opacity 0.25s ease, visibility 0.25s;
+  }
+
+  .fabs-hidden .chatbot-fab,
+  .fabs-hidden .whatsapp-fab,
+  .fabs-hidden .scroll-top-btn {
+    transform: translateY(24px);
+    opacity: 0;
+    visibility: hidden;
+  }
+
+  /* The contact page is a form from edge to edge, and already has every
+     contact option, so nothing should float over it. */
+  main:has(.contact-page) ~ .chatbot-fab,
+  main:has(.contact-page) ~ .whatsapp-fab,
+  main:has(.contact-page) ~ .scroll-top-btn {
+    display: none;
   }
 }

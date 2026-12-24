@@ -1,25 +1,26 @@
 ﻿import { useState } from "react";
 import { Download, Lock, Loader2, Mail, CheckCircle2, MessageCircle } from "lucide-react";
 import { useAuth } from "../context/AuthContext";
+import { sizedImage } from "../utils/images";
 import siteConfig from "../data/siteConfig";
 
 const API = siteConfig.apiBaseUrl;
 
-// Requests a one-time activation link for a project. For most downloads the
-// backend emails the link straight to the requester. For downloads where
-// the backend responds with redirectWhatsapp:true (admin-notified/manual
-// review projects), the link instead goes to the team's inbox, and this
-// component shows a short "redirecting" notice before opening WhatsApp with
-// a prefilled message naming the project   the actual admin notification
-// email was already sent the moment the request was made.
+// Requests a one-time activation link for a project. Either the backend emails
+// the link to the requester, or (redirectWhatsapp: true) it goes to the team
+// for approval and the visitor is invited to continue on WhatsApp.
 export default function SecureDownloadCard({ project, projectType }) {
   const { user, loginWithGoogle } = useAuth();
   const [email, setEmail] = useState("");
-  const [status, setStatus] = useState("idle"); // idle | loading | sent | redirecting | error
+  const [status, setStatus] = useState("idle"); // idle | loading | sent | whatsapp | error
   const [error, setError] = useState("");
   const [resultMessage, setResultMessage] = useState("");
 
   const needsLogin = project.requires_login && !user;
+
+  const whatsappUrl = `https://wa.me/${siteConfig.whatsappNumber}?text=${encodeURIComponent(
+    `Hi Phronix, I'd like to request access to download "${project.name}".`
+  )}`;
 
   async function handleRequest(e) {
     e.preventDefault();
@@ -55,14 +56,8 @@ export default function SecureDownloadCard({ project, projectType }) {
       setResultMessage(data.message || "Request received.");
 
       if (data.redirectWhatsapp) {
-        setStatus("redirecting");
+        setStatus("whatsapp");
 
-        const waMessage = `Hi Phronix, I'd like to request access to download "${project.name}".`;
-        const waUrl = `https://wa.me/${siteConfig.whatsappNumber}?text=${encodeURIComponent(waMessage)}`;
-
-        setTimeout(() => {
-          window.location.href = waUrl;
-        }, 6000);
       } else {
         setStatus("sent");
       }
@@ -81,7 +76,7 @@ export default function SecureDownloadCard({ project, projectType }) {
           rel="noopener noreferrer"
           className="download-card__thumb"
         >
-          <img src={project.image_url} alt={project.name} />
+          <img src={sizedImage(project.image_url, 700)} alt={project.name} loading="lazy" />
         </a>
       )}
 
@@ -90,7 +85,9 @@ export default function SecureDownloadCard({ project, projectType }) {
         {project.version && <span className="tag">{project.version}</span>}
       </div>
 
-      <p>{project.description}</p>
+      {project.description && project.description !== project.name && (
+        <p>{project.description}</p>
+      )}
 
       {status === "sent" && (
         <p className="field-success">
@@ -99,14 +96,24 @@ export default function SecureDownloadCard({ project, projectType }) {
         </p>
       )}
 
-      {status === "redirecting" && (
-        <p className="field-success">
-          <MessageCircle size={16} />
-          {resultMessage} Opening WhatsApp in a moment   send the message so our team can follow up.
-        </p>
+      {status === "whatsapp" && (
+        <>
+          <p className="field-success">
+            <CheckCircle2 size={16} />
+            Request received. Message us on WhatsApp so the team can confirm it with you.
+          </p>
+          <a
+            href={whatsappUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn btn--gold btn--block"
+          >
+            <MessageCircle size={16} /> Continue on WhatsApp
+          </a>
+        </>
       )}
 
-      {status !== "sent" && status !== "redirecting" && (
+      {status !== "sent" && status !== "whatsapp" && (
         <>
           {!project.requires_login && (
             <div className="field">
@@ -126,7 +133,7 @@ export default function SecureDownloadCard({ project, projectType }) {
           <button type="submit" className="btn btn--gold btn--block" disabled={status === "loading"}>
             {status === "loading" ? (
               <>
-                <Loader2 size={16} className="spin" /> Sending link…
+                <Loader2 size={16} className="spin" /> Sending request…
               </>
             ) : needsLogin ? (
               <>

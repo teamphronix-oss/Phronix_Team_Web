@@ -1,114 +1,105 @@
-﻿  import SectionHeading from "../SectionHeading";
-  import sweeterjoy from "../../assets/projects/sweeter-joy.png";
-  import sweeterJoy1 from "../../assets/projects/sweeter-joy1.png";
-  import sweeterJoy2 from "../../assets/projects/sweeter-joy2.png";
-  import sweeterJoy3 from "../../assets/projects/sweeter-joy3.png";
-  import sweeterJoy4 from "../../assets/projects/sweeter-joy4.png";
-  import sweeterJoy5 from "../../assets/projects/sweeter-joy5.png";
-  import sweeterJoy6 from "../../assets/projects/sweeter-joy6.png";
-  import sweeterJoy7 from "../../assets/projects/sweeter-joy7.png";
-  import sweeterJoy8 from "../../assets/projects/sweeter-joy8.png";
-  import sweeterJoy9 from "../../assets/projects/sweeter-joy9.png";
-  import sweeterJoy10 from "../../assets/projects/sweeter-joy10.png";
-  import "../../styles/home/page-ecosystem.css";
+import SectionHeading from "../SectionHeading";
+import sweeterJoy from "../../assets/projects/sweeter-joy.webp";
+import sweeterJoy1 from "../../assets/projects/sweeter-joy1.webp";
+import sweeterJoy2 from "../../assets/projects/sweeter-joy2.webp";
+import sweeterJoy3 from "../../assets/projects/sweeter-joy3.webp";
+import sweeterJoy4 from "../../assets/projects/sweeter-joy4.webp";
+import sweeterJoy5 from "../../assets/projects/sweeter-joy5.webp";
+import sweeterJoy6 from "../../assets/projects/sweeter-joy6.webp";
+import sweeterJoy7 from "../../assets/projects/sweeter-joy7.webp";
+import sweeterJoy8 from "../../assets/projects/sweeter-joy8.webp";
+import sweeterJoy9 from "../../assets/projects/sweeter-joy9.webp";
+import sweeterJoy10 from "../../assets/projects/sweeter-joy10.webp";
+import mahasahyadri1 from "../../assets/projects/mahasahyadri1.webp";
+import mahasahyadri2 from "../../assets/projects/mahasahyadri2.webp";
+import mahasahyadri3 from "../../assets/projects/mahasahyadri3.webp";
+import mahasahyadri4 from "../../assets/projects/mahasahyadri4.webp";
+import mahasahyadri5 from "../../assets/projects/mahasahyadri5.webp";
+import mahasahyadri6 from "../../assets/projects/mahasahyadri6.webp";
+import mahasahyadri7 from "../../assets/projects/mahasahyadri7.webp";
+import mahasahyadri8 from "../../assets/projects/mahasahyadri8.webp";
+import mahasahyadri9 from "../../assets/projects/mahasahyadri9.webp";
+import mahasahyadri10 from "../../assets/projects/mahasahyadri10.webp";
+import mahasahyadri11 from "../../assets/projects/mahasahyadri11.webp";
+import "../../styles/home/page-ecosystem.css";
 
-import mahasahyadri1 from "../../assets/projects/mahasahyadri1.png";
-import mahasahyadri2 from "../../assets/projects/mahasahyadri2.png";
-import mahasahyadri3 from "../../assets/projects/mahasahyadri3.png";
-import mahasahyadri4 from "../../assets/projects/mahasahyadri4.png";
-import mahasahyadri5 from "../../assets/projects/mahasahyadri5.png";
-import mahasahyadri6 from "../../assets/projects/mahasahyadri6.png";
-import mahasahyadri7 from "../../assets/projects/mahasahyadri7.png";
-import mahasahyadri8 from "../../assets/projects/mahasahyadri8.png";
-import mahasahyadri9 from "../../assets/projects/mahasahyadri9.png";
-import mahasahyadri10 from "../../assets/projects/mahasahyadri10.png";
-import mahasahyadri11 from "../../assets/projects/mahasahyadri11.png";
-
-  const row1Pages = [
-  { tag: "Home Page", image: sweeterjoy, num: "01" },
-  { tag: "Products & Catalog", image: sweeterJoy3, num: "02" },
-  { tag: "About & Team", image: sweeterJoy1, num: "03" },
-  { tag: "Product Highlights", image: sweeterJoy5, num: "04" },
-  { tag: "Customer Reviews", image: sweeterJoy6, num: "05" },
-  { tag: "FAQ & Help Center", image: sweeterJoy8, num: "06" },
-  { tag: "Pricing & Plans", image: sweeterJoy2, num: "07" },
-  { tag: "Blog & Insights", image: sweeterJoy4, num: "08" },
-  { tag: "Case Studies", image: sweeterJoy7, num: "09" },
-  { tag: "Careers", image: sweeterJoy9, num: "10" },
-  { tag: "Support Center", image: sweeterJoy10, num: "11" },
-  { tag: "Newsletter Signup", image: sweeterjoy, num: "12" },
-  { tag: "Live Chat Widget", image: sweeterJoy3, num: "13" },
-  { tag: "Order Tracking", image: sweeterJoy1, num: "14" },
-  { tag: "Loyalty Program", image: sweeterJoy5, num: "15" },
+const sweeterJoyPages = [
+  { tag: "Home page", image: sweeterJoy },
+  { tag: "About the brand", image: sweeterJoy1 },
+  { tag: "Promo banner", image: sweeterJoy2 },
+  { tag: "Product collection", image: sweeterJoy3 },
+  { tag: "Brand video", image: sweeterJoy4 },
+  { tag: "Highlights", image: sweeterJoy5 },
+  { tag: "Customer reviews", image: sweeterJoy6 },
+  { tag: "Photo gallery", image: sweeterJoy7 },
+  { tag: "FAQ", image: sweeterJoy8 },
+  { tag: "Contact form", image: sweeterJoy9 },
+  { tag: "Footer", image: sweeterJoy10 },
 ];
 
-const row2Pages = [
-  { tag: "Breaking News", image: mahasahyadri1, num: "16" },
-  { tag: "All News", image: mahasahyadri2, num: "17" },
-  { tag: "Forts News ", image: mahasahyadri3, num: "18" },
-  { tag: "Breaking News Slider", image: mahasahyadri4, num: "19" },
-  { tag: "Temple News", image: mahasahyadri5, num: "20" },
-  { tag: "Forest News", image: mahasahyadri6, num: "21" },
-  { tag: "Wildlife News", image: mahasahyadri7, num: "22" },
-  { tag: "My Trek News", image: mahasahyadri8, num: "23" },
-  { tag: "Footer", image: mahasahyadri9, num: "24" },
-  { tag: "Feedback", image: mahasahyadri10, num: "25" },
-  { tag: "Comment", image: mahasahyadri11, num: "26" },
-  { tag: "Notifications Center", image: mahasahyadri1, num: "27" },
-  { tag: "Privacy & Security", image: mahasahyadri2, num: "28" },
-  { tag: "Multi-language", image: mahasahyadri3, num: "29" },
-  { tag: "Analytics Dashboard", image: mahasahyadri4, num: "30" },
+const mahasahyadriPages = [
+  { tag: "Breaking news", image: mahasahyadri1 },
+  { tag: "All news", image: mahasahyadri2 },
+  { tag: "Forts", image: mahasahyadri3 },
+  { tag: "Featured story slider", image: mahasahyadri4 },
+  { tag: "Temples", image: mahasahyadri5 },
+  { tag: "Forest", image: mahasahyadri6 },
+  { tag: "Wildlife", image: mahasahyadri7 },
+  { tag: "My Trek", image: mahasahyadri8 },
+  { tag: "Footer", image: mahasahyadri9 },
+  { tag: "Reader feedback", image: mahasahyadri10 },
+  { tag: "Comments", image: mahasahyadri11 },
 ];
 
-  function EcosystemCard({ item }) {
-    return (
-      <div className="pe-card">
-        <div className="pe-card__header">
-          <span className="pe-card__tag">{item.tag}</span>
-          <span className="pe-card__num">{item.num}</span>
-        </div>
+const numbered = (pages, offset) =>
+  pages.map((page, i) => ({ ...page, num: String(offset + i + 1).padStart(2, "0") }));
 
-        <div className="pe-card__viewport">
-          <img src={item.image} alt={item.tag} loading="lazy" />
+const row1Pages = numbered(sweeterJoyPages, 0);
+const row2Pages = numbered(mahasahyadriPages, sweeterJoyPages.length);
+
+function EcosystemCard({ item }) {
+  return (
+    <div className="pe-card">
+      <div className="pe-card__header">
+        <span className="pe-card__tag">{item.tag}</span>
+        <span className="pe-card__num">{item.num}</span>
+      </div>
+
+      <div className="pe-card__viewport">
+        <img src={item.image} alt={`${item.tag} page`} loading="lazy" />
+      </div>
+    </div>
+  );
+}
+
+export default function PageEcosystemSection() {
+  return (
+    <section className="section page-ecosystem">
+      <div className="container">
+        <SectionHeading
+          eyebrow="Real Pages, Real Clients"
+          title="A look inside sites we've built"
+          description="Top row: Sweeter Joy, a homemade chocolate brand. Bottom row: Mahasahyadri, a news and trekking portal."
+        />
+      </div>
+
+      {/* Row 1: forward Marquee */}
+      <div className="pe-marquee">
+        <div className="pe-marquee__track">
+          {[...row1Pages, ...row1Pages].map((item, i) => (
+            <EcosystemCard item={item} key={`row1-${i}`} />
+          ))}
         </div>
       </div>
-    );
-  }
 
-  export default function PageEcosystemSection() {
-    return (
-      <section className="section page-ecosystem">
-        <div className="container">
-          <SectionHeading
-            eyebrow="Complete Page Architecture"
-            title="15+ Essential pages crafted for business success"
-            description={
-              <>
-                E-Commerce & SaaS Web Pages:<br />(Home, Product Catalog, Pricing, Case Studies, Order Tracking, etc.)
-                <br />
-                Custom News & Media Portal Modules:<br />(Breaking News Engine, Regional Categories, Multi-Language Support, Admin Analytics Dashboard).
-              </>
-            }
-          />
+      {/* Row 2: reverse Marquee */}
+      <div className="pe-marquee pe-marquee--reverse">
+        <div className="pe-marquee__track pe-marquee__track--reverse">
+          {[...row2Pages, ...row2Pages].map((item, i) => (
+            <EcosystemCard item={item} key={`row2-${i}`} />
+          ))}
         </div>
-
-        {/* Row 1   Forward Marquee */}
-        <div className="pe-marquee">
-          <div className="pe-marquee__track">
-            {[...row1Pages, ...row1Pages].map((item, i) => (
-              <EcosystemCard item={item} key={`row1-${i}`} />
-            ))}
-          </div>
-        </div>
-
-        {/* Row 2   Reverse Marquee */}
-        <div className="pe-marquee pe-marquee--reverse">
-          <div className="pe-marquee__track pe-marquee__track--reverse">
-            {[...row2Pages, ...row2Pages].map((item, i) => (
-              <EcosystemCard item={item} key={`row2-${i}`} />
-            ))}
-          </div>
-        </div>
-      </section>
-    );
-  }
+      </div>
+    </section>
+  );
+}

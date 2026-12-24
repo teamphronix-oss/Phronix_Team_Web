@@ -165,3 +165,28 @@
   .chatbot-fab { left: 18px; bottom: 18px; width: 48px; height: 48px; }
   .chatbot-panel { left: 12px; bottom: 80px; }
 }
+
+.chatbot-msg__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.chatbot-msg__links a {
+  padding: 5px 10px;
+  border: 1px solid rgba(232, 200, 119, 0.4);
+  border-radius: 999px;
+  color: var(--gold-bright, #e8c877);
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.chatbot-msg__links a:hover {
+  background: rgba(232, 200, 119, 0.12);
+}
+
+.chatbot-msg {
+  overflow-wrap: anywhere;
+}

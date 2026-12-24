@@ -1,9 +1,8 @@
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { Plus, Minus, ArrowRight } from "lucide-react";
-import logoVideo from "../assets/Video/give_me_just_my_logo_in_white.mp4";
-import doctifyImg from "../assets/Images/Doctify Clinic Management Made Simple.png";
-import oilgridImg from "../assets/Images/OILGRID Oil Mill Management Dashboard.png";
+import doctifyImg from "../assets/projects/doctify.webp";
+import oilgridImg from "../assets/projects/oilgrid.webp";
 
 /* Home page dock items.
    - "start": Primary CTA that appears once the hero section has scrolled out of view.
@@ -14,22 +13,14 @@ const DEFAULT_ITEMS = [
     id: "start",
     label: "Start a project",
     type: "link",
-    to: "/projects",
+    to: "/contact",
     pinned: true,
     scrollGated: true,
     cta: true,
   },
   {
-    id: "touch",
-    label: "WHY US",
-    hasVideo: true,
-    videoSrc: logoVideo,
-    avatar: true,
-    sectionSelector: ".section.why",
-  },
-  {
     id: "aibot",
-    label: "TALK TO AI",
+    label: "ASK A QUESTION",
     type: "action",
     action: "open-chatbot",
     sectionSelector: ".ai-retrofit",
@@ -39,22 +30,22 @@ const DEFAULT_ITEMS = [
     label: "DOCTIFY",
     hasImage: true,
     imageSrc: doctifyImg,
-    linkUrl: "https://www.youtube.com/watch?v=_TkGB1H2CUg&t=1s",
+    to: "/downloads#doctify",
     sectionSelector: ".showcase-section",
   },
   {
     id: "pitch",
-    label: "OilGrid",
+    label: "OILGRID",
     hasImage: true,
     imageSrc: oilgridImg,
-    linkUrl: "https://www.youtube.com/@Phronixx",
+    to: "/downloads#oilgrid",
     sectionSelector: ".projects-section",
   },
   {
     id: "awwwards",
     label: "OUR WORK",
-    hasVideo: true,
-    videoSrc: logoVideo,
+    type: "link",
+    to: "/downloads",
     sectionSelector: ".features-powerhouse",
   },
 ];
@@ -186,7 +177,6 @@ export default function FloatingDock({ items = DEFAULT_ITEMS }) {
 }
 
 function DockItem({ item, index, isOpen, isVisible, onToggle }) {
-  const videoRef = useRef(null);
   const isLink = item.type === "link";
   const isAction = item.type === "action";
 
@@ -195,19 +185,6 @@ function DockItem({ item, index, isOpen, isVisible, onToggle }) {
       window.dispatchEvent(new CustomEvent("phronix:open-chatbot"));
     }
   };
-
-  useEffect(() => {
-    if (!item.hasVideo || !videoRef.current) return;
-
-    if (isOpen) {
-      videoRef.current.muted = true;
-      videoRef.current.currentTime = 0;
-      const playPromise = videoRef.current.play();
-      if (playPromise) playPromise.catch(() => {});
-    } else {
-      videoRef.current.pause();
-    }
-  }, [isOpen, item.hasVideo]);
 
   return (
     <div
@@ -262,7 +239,7 @@ function DockItem({ item, index, isOpen, isVisible, onToggle }) {
         </button>
       )}
 
-      {item.hasVideo && (
+      {item.hasImage && (
         <div
           className={`floating-dock__panel${
             isOpen ? " floating-dock__panel--open" : ""
@@ -270,32 +247,13 @@ function DockItem({ item, index, isOpen, isVisible, onToggle }) {
           aria-hidden={!isOpen}
         >
           <div className="floating-dock__panel-inner">
-            <div className="floating-dock__video">
-              <video ref={videoRef} muted loop playsInline>
-                <source src={item.videoSrc} type="video/mp4" />
-              </video>
-            </div>
-          </div>
-        </div>
-      )}
-
-            {item.hasImage && (
-        <div
-          className={`floating-dock__panel${
-            isOpen ? " floating-dock__panel--open" : ""
-          }`}
-          aria-hidden={!isOpen}
-        >
-          <div className="floating-dock__panel-inner">
-            <a
-              href={item.linkUrl}
-              target="_blank"
-              rel="noopener noreferrer"
+            <Link
+              to={item.to}
               className="floating-dock__video floating-dock__image-link"
               tabIndex={isOpen ? 0 : -1}
             >
-              <img src={item.imageSrc} alt={item.label} />
-            </a>
+              <img src={item.imageSrc} alt={`${item.label} project`} />
+            </Link>
           </div>
         </div>
       )}

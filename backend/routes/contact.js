@@ -1,6 +1,7 @@
 import { Router } from "express";
 import { body, validationResult } from "express-validator";
 import rateLimit from "express-rate-limit";
+import multer from "multer";
 
 import {
   createContactMessage,
@@ -25,6 +26,39 @@ const contactLimiter = rateLimit({
     message: "Too many messages sent. Please try again later.",
   },
 });
+
+// ─────────────────────────────────────────────
+// FORM PARSING + OPTIONAL ATTACHMENT
+// ─────────────────────────────────────────────
+// The website submits multipart/form-data, which express.json() ignores.
+// The file stays in memory and is only attached to the notification email.
+
+const MAX_ATTACHMENT_MB = 5;
+const ALLOWED_ATTACHMENT = /\.(pdf|docx?|jpe?g|png)$/i;
+
+const attachmentUpload = multer({
+  storage: multer.memoryStorage(),
+  limits: { fileSize: MAX_ATTACHMENT_MB * 1024 * 1024 },
+  fileFilter: (req, file, cb) => {
+    if (!ALLOWED_ATTACHMENT.test(file.originalname)) {
+      return cb(new Error("Attach a PDF, DOC, DOCX, JPG, or PNG file."));
+    }
+    cb(null, true);
+  },
+});
+
+function parseContactForm(req, res, next) {
+  attachmentUpload.single("file")(req, res, (err) => {
+    if (err) {
+      const message =
+        err.code === "LIMIT_FILE_SIZE"
+          ? `Attachment must be ${MAX_ATTACHMENT_MB}MB or smaller.`
+          : err.message || "Could not process the attachment.";
+      return res.status(400).json({ message });
+    }
+    next();
+  });
+}
 
 // ─────────────────────────────────────────────
 // VALIDATION
@@ -124,6 +158,7 @@ router.delete("/", requireAdmin, async (req, res, next) => {
 router.post(
   "/",
   contactLimiter,
+  parseContactForm,
   validators,
   async (req, res, next) => {
     try {
@@ -145,8 +180,9 @@ router.post(
         timeline,
         contactMethod,
         message,
-        attachmentName,
       } = req.body;
+
+      const attachmentName = req.file?.originalname || "";
 
       // Save the contact message with fallbacks
       const saved = await createContactMessage({
@@ -158,7 +194,7 @@ router.post(
         timeline: timeline || "Flexible",
         contactMethod: contactMethod || "Email",
         message,
-        attachmentName: attachmentName || "",
+        attachmentName,
       });
 
       // ─────────────────────────────────────────
@@ -194,6 +230,17 @@ Message ID:
 ${saved.id}`,
 
             replyTo: email,
+
+            ...(req.file
+              ? {
+                  attachments: [
+                    {
+                      filename: attachmentName,
+                      content: req.file.buffer.toString("base64"),
+                    },
+                  ],
+                }
+              : {}),
           });
 
           console.log("Phronix enquiry notification sent.");

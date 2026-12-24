@@ -61,6 +61,8 @@ export default function TestimonialsSection({ testimonials }) {
   // there since there's only one column and it's automatically maxLen.
   const columns = buildEqualColumns(testimonials, columnCount);
 
+  if (testimonials.length === 0) return null;
+
   return (
     <section className="section section--soft testimonials-section">
       <div className="container">

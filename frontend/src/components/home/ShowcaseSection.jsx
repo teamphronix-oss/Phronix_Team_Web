@@ -236,7 +236,7 @@ export default function ShowcaseSection() {
                   <p className="spec-bento__subtitle">Intelligent solutions we build into your product.</p>
                 </div>
               </div>
-              <span className="spec-bento__count">×12</span>
+              <span className="spec-bento__count">×{aiTools.length}</span>
             </div>
 
             <div className="spec-bento__ai-grid">
@@ -264,7 +264,7 @@ export default function ShowcaseSection() {
                 </div>
                 <h3 className="spec-bento__title">Website tools</h3>
               </div>
-              <span className="spec-bento__count">×12</span>
+              <span className="spec-bento__count">×{websiteTools.length}</span>
             </div>
 
             <div className="spec-bento__ticker-vertical" ref={webTickerRef}>
@@ -314,7 +314,7 @@ export default function ShowcaseSection() {
             </div>
 
             <div className="spec-bento__mkt-body">
-              <div className="spec-bento__stat-num">12</div>
+              <div className="spec-bento__stat-num">{marketingTools.length}</div>
               <p className="spec-bento__stat-subhead">ways to reach an audience</p>
             </div>
 
@@ -356,8 +356,10 @@ export default function ShowcaseSection() {
           {/* 4. TOTAL TILE   AGGREGATE STAT (Static & Centered) ──── */}
           <div className="spec-bento__tile spec-bento__tile--total">
             <div className="spec-bento__total-content">
-              <div className="spec-bento__total-num">36</div>
-              <div className="spec-bento__total-label">tools, one platform</div>
+              <div className="spec-bento__total-num">
+                {aiTools.length + websiteTools.length + marketingTools.length}
+              </div>
+              <div className="spec-bento__total-label">capabilities, one team</div>
             </div>
           </div>
 

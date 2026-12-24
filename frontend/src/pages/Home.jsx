@@ -2,7 +2,6 @@ import { useEffect, useState } from "react";
 import FloatingDock from "../components/FloatingDock";
 import Seam from "../components/Seam";
 import siteConfig from "../data/siteConfig";
-import staticTestimonials from "../data/testimonials";
 import HeroSection from "../components/home/HeroSection";
 import TrustedBySection from "../components/home/TrustedBySection";
 import AboutSection from "../components/home/AboutSection";
@@ -21,7 +20,7 @@ import PayUpdateSection from "../components/home/PayUpdateSection";
 import CTASection from "../components/home/CTASection";
 
 export default function Home() {
-  const [testimonials, setTestimonials] = useState(staticTestimonials);
+  const [testimonials, setTestimonials] = useState([]);
 
   useEffect(() => {
     fetch(`${siteConfig.apiBaseUrl}/testimonials`)

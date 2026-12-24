@@ -70,6 +70,7 @@ const allowedOrigins = [
   "https://www.phronix.in",
   "https://phronix.in",
   "https://admin.phronix.in",
+  "https://phronix-team-web.vercel.app",
   process.env.CLIENT_URL,
   process.env.ADMIN_URL,
 ].filter(Boolean);
@@ -215,8 +216,13 @@ app.use((req, res) => {
 app.use((err, req, res, next) => {
   console.error("Server error:", err);
 
-  res.status(err.status || 500).json({
-    message: err.message || "Server error",
+  // Details of unexpected errors stay in the log; visitors get a plain message.
+  const status = err.status || 500;
+  res.status(status).json({
+    message:
+      status < 500 && err.message
+        ? err.message
+        : "Something went wrong on our side. Please try again in a moment.",
   });
 });
 

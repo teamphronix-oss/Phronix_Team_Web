@@ -13,8 +13,7 @@ import {
   Bot,
 } from "lucide-react";
 import siteConfig from "../data/siteConfig";
-import useSiteLogo from "../hooks/useSiteLogo"; //fetched from cloudinary
-import phronixLogo from "../assets/logo_circle_only.png";
+import phronixLogo from "../assets/logo-mark.webp";
 
 // Shown before the /services API responds (or if it ever fails), so the
 // mega menu never renders empty.
@@ -23,19 +22,19 @@ const defaultServicesMega = [
     title: "Build",
     icon: Code2,
     to: "/services#build",
-    items: ["Web Development", "Mobile Apps", "Cloud & DevOps", "UI/UX Design"],
+    items: ["Website Development", "Mobile App Development", "Logo Designing"],
   },
   {
     title: "Grow",
     icon: TrendingUp,
     to: "/services#grow",
-    items: ["SEO & Organic", "Paid Ads", "Brand & Content"],
+    items: ["Social Media & Content Creation", "Product Listing"],
   },
   {
     title: "Automate",
     icon: Bot,
     to: "/services#automate",
-    items: ["AI Chatbots", "AI in Existing Software", "Workflow Automation"],
+    items: ["AI Agent & Bot Development"],
   },
 ];
 
@@ -53,13 +52,13 @@ const links = [
     label: "Clients",
     children: [
       {
-        label: "Project",
+        label: "Projects",
         children: [
-          { to: "/downloads", label: "Client Project" },
-          { to: "/projects", label: "Student Project" },
+          { to: "/downloads", label: "Client Projects" },
+          { to: "/projects", label: "Student Projects" },
         ],
       },
-      { to: "/ongoing-projects", label: "Latest work" },
+      { to: "/ongoing-projects", label: "Latest Work" },
     ],
   },
   { to: "/contact", label: "Contact" },
@@ -71,7 +70,6 @@ const links = [
 ];
 
 export default function Navbar() {
-  const logoUrl = useSiteLogo();
   const [open, setOpen] = useState(false);
   const [servicesMega, setServicesMega] = useState(defaultServicesMega);
   const [scrolled, setScrolled] = useState(false);

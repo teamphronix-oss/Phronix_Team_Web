@@ -403,3 +403,14 @@
     grid-template-columns: repeat(2, 1fr);
   }
 }
+
+.intake-modal:focus {
+  outline: none;
+}
+
+.cal-day-chip:disabled,
+.cal-slot-chip:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+  text-decoration: line-through;
+}

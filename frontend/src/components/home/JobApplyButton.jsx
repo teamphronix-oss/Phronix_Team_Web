@@ -3,6 +3,8 @@ import { X, Upload, FileText, CheckCircle2, Loader2 } from "lucide-react";
 import "../../styles/home/apply-modal.css";
 import { createPortal } from "react-dom";
 import siteConfig from "../../data/siteConfig";
+import useDialog from "../../hooks/useDialog";
+
 /**
  * Drop-in replacement for the old `mailto:` "Apply Now" link.
  *
@@ -41,11 +43,13 @@ const ACCEPTED_TYPES = [".pdf", ".doc", ".docx"];
 
 function ApplyModal({ jobTitle, onClose }) {
   const fileInputRef = useRef(null);
+  const dialogRef = useDialog(true, onClose);
 
   const [form, setForm] = useState({ name: "", email: "", phone: "", note: "" });
   const [resume, setResume] = useState(null);
   const [fileError, setFileError] = useState("");
   const [status, setStatus] = useState("idle"); // idle | submitting | success | error
+  const [submitError, setSubmitError] = useState("");
 
   const updateField = (key) => (e) =>
     setForm((prev) => ({ ...prev, [key]: e.target.value }));
@@ -106,14 +110,18 @@ function ApplyModal({ jobTitle, onClose }) {
       setStatus("success");
     } catch (err) {
       console.error("Application submit error:", err);
+      // A network failure ("Failed to fetch") has no message worth showing.
+      setSubmitError(err instanceof TypeError ? "" : err.message);
       setStatus("error");
     }
   };
 
   return (
-    <div className="modal-overlay">
+    <div className="modal-overlay" data-lenis-prevent>
       <div
         className="modal apply-modal"
+        ref={dialogRef}
+        tabIndex={-1}
         role="dialog"
         aria-modal="true"
         aria-label={`Apply for ${jobTitle}`}
@@ -234,7 +242,8 @@ function ApplyModal({ jobTitle, onClose }) {
 
               {status === "error" && (
                 <p className="apply-form__error apply-form__error--form">
-                  Something went wrong. Try again in a moment.
+                  {submitError ||
+                    `We couldn't send your application. Please try again, or email your resume to ${siteConfig.email}.`}
                 </p>
               )}
             </form>

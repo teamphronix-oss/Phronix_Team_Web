@@ -1,5 +1,12 @@
 ﻿import nodemailer from "nodemailer";
 
+// Visitors type these values, so they must not be treated as HTML in emails.
+const escapeHtml = (value) =>
+  String(value ?? "").replace(
+    /[&<>"']/g,
+    (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]
+  );
+
 const transporter = nodemailer.createTransport({
   host: process.env.SMTP_HOST,
   port: Number(process.env.SMTP_PORT || 587),
@@ -61,31 +68,31 @@ Project: ${companyName}
 Project Type: ${projectType}
 
 Date: ${selectedDate}
-Time: ${selectedTime}
+Time: ${selectedTime} IST
 
 Google Meet:
 ${meetUrl}
 
 We look forward to speaking with you.
 
-  Phronix Team
+The Phronix Team
     `.trim(),
 
     html: `
       <div style="font-family:Arial,sans-serif;line-height:1.6">
         <h2>Your Phronix Discovery Call is Confirmed</h2>
 
-        <p>Hi ${name},</p>
+        <p>Hi ${escapeHtml(name)},</p>
 
         <p>
           Your discovery call with the Phronix team has been scheduled.
         </p>
 
         <p>
-          <strong>Project:</strong> ${companyName}<br/>
-          <strong>Project Type:</strong> ${projectType}<br/>
-          <strong>Date:</strong> ${selectedDate}<br/>
-          <strong>Time:</strong> ${selectedTime}
+          <strong>Project:</strong> ${escapeHtml(companyName)}<br/>
+          <strong>Project Type:</strong> ${escapeHtml(projectType)}<br/>
+          <strong>Date:</strong> ${escapeHtml(selectedDate)}<br/>
+          <strong>Time:</strong> ${escapeHtml(selectedTime)} IST
         </p>
 
         <p>
@@ -109,7 +116,7 @@ We look forward to speaking with you.
           Looking forward to speaking with you.
         </p>
 
-        <p>  Phronix Team</p>
+        <p>The Phronix Team</p>
       </div>
     `,
   });

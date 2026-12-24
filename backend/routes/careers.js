@@ -99,7 +99,11 @@ const resumeUpload = multer({
 function handleResumeUpload(req, res, next) {
   resumeUpload.single("resume")(req, res, (err) => {
     if (err) {
-      return res.status(400).json({ message: err.message || "Could not process the resume file." });
+      const message =
+        err.code === "LIMIT_FILE_SIZE"
+          ? "Your resume must be 8MB or smaller."
+          : err.message || "Could not process the resume file.";
+      return res.status(400).json({ message });
     }
     next();
   });
@@ -143,7 +147,12 @@ Resume attached.`,
     });
 
     if (!notifySent) {
-      console.log(`[careers/apply] Notification email not sent for ${email}.`);
+      // The email is the only copy of the application, so don't tell the
+      // applicant it arrived when it didn't.
+      console.error("[careers/apply] Notification email not sent.");
+      return res.status(502).json({
+        message: `We couldn't send your application. Please try again, or email your resume to ${adminEmail}.`,
+      });
     }
 
     const confirmSent = await sendMail({

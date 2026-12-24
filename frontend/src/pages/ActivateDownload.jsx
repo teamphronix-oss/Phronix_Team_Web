@@ -58,7 +58,7 @@ export default function ActivateDownload() {
         <SectionHeading
           eyebrow="Downloads"
           title="Activate your download"
-          description="This link is single-use   once you download, it stops working."
+          description="This link is single-use – once you download, it stops working."
         />
 
         {state === "loading" && (

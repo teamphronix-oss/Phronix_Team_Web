@@ -1,13 +1,12 @@
 ﻿import { Search, Target, Palette, Share2 } from "lucide-react";
 import SectionHeading from "../SectionHeading";
-import CountUp from "../CountUp";
 import "../../styles/home/marketing.css";
 
 const pillars = [
   {
     icon: Search,
     title: "SEO & Organic Growth",
-    desc: "Technical SEO, on-page structure, and content that compounds   built to rank, not just to launch.",
+    desc: "Technical SEO, on-page structure, and content that compounds – built to rank, not just to launch.",
   },
   {
     icon: Target,
@@ -24,13 +23,6 @@ const pillars = [
     title: "Content & Social",
     desc: "Editorial calendars and social systems that keep a brand visible and consistent, week after week.",
   },
-];
-
-const stats = [
-  { end: 3.4, decimals: 1, suffix: "x", label: "avg. organic traffic growth" },
-  { end: 4.8, decimals: 1, suffix: "x", label: "avg. paid campaign ROAS" },
-  { end: 60, decimals: 0, suffix: "+", label: "campaigns launched" },
-  { end: 25, decimals: 0, suffix: "+", label: "brands positioned" },
 ];
 
 export default function MarketingSection() {
@@ -57,17 +49,6 @@ export default function MarketingSection() {
               </div>
             );
           })}
-        </div>
-
-        <div className="marketing-stats">
-          {stats.map((s) => (
-            <div className="marketing-stats__item" key={s.label}>
-              <span className="marketing-stats__value">
-                <CountUp end={s.end} decimals={s.decimals} suffix={s.suffix} />
-              </span>
-              <span className="marketing-stats__label">{s.label}</span>
-            </div>
-          ))}
         </div>
       </div>
     </section>

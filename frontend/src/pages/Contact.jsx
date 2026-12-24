@@ -54,6 +54,9 @@ const timelines = [
   "Flexible",
 ];
 
+const MAX_FILE_MB = 5;
+const ACCEPTED_FILE = /\.(pdf|docx?|jpe?g|png)$/i;
+
 const contactMethods = ["Email", "Phone", "WhatsApp"];
 
 function validate(form) {
@@ -102,7 +105,17 @@ export default function Contact() {
 
   function handleFileChange(e) {
     const file = e.target.files?.[0] || null;
-    update("file", file);
+    e.target.value = ""; // lets the same file be picked again
+
+    let fileError = "";
+    if (file && !ACCEPTED_FILE.test(file.name)) {
+      fileError = "Attach a PDF, DOC, DOCX, JPG, or PNG file.";
+    } else if (file && file.size > MAX_FILE_MB * 1024 * 1024) {
+      fileError = `Attachment must be ${MAX_FILE_MB}MB or smaller.`;
+    }
+
+    update("file", fileError ? null : file);
+    setErrors((current) => ({ ...current, file: fileError }));
   }
 
   async function handleSubmit(e) {
@@ -184,11 +197,11 @@ export default function Contact() {
             <div className="contact-perks">
               <div className="contact-perk">
                 <Clock size={16} className="contact-perk__icon" />
-                <span>Fast turnaround — response in &lt; 4 hours</span>
+                <span>We reply within one business day</span>
               </div>
               <div className="contact-perk">
                 <ShieldCheck size={16} className="contact-perk__icon" />
-                <span>Full IP ownership &amp; confidential NDA</span>
+                <span>Full IP ownership, NDA on request</span>
               </div>
             </div>
           </div>
@@ -397,6 +410,9 @@ export default function Contact() {
                     hidden
                   />
                 </div>
+                {errors.file && (
+                  <span className="error-msg">{errors.file}</span>
+                )}
               </div>
 
               {/* Submit Button */}

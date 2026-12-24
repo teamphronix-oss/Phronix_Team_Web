@@ -3,64 +3,14 @@ import { Link } from "react-router-dom";
 import { ArrowUpRight } from "lucide-react";
 import SectionHeading from "../SectionHeading";
 import siteConfig from "../../data/siteConfig";
-import sweeterJoy from "../../assets/projects/sweeter-joy.png";
-import sweeterJoy1 from "../../assets/projects/sweeter-joy1.png";
-import sweeterJoy2 from "../../assets/projects/sweeter-joy2.png";
-import sweeterJoy3 from "../../assets/projects/sweeter-joy3.png";
-import sweeterJoy5 from "../../assets/projects/sweeter-joy5.png";
-import sweeterJoy7 from "../../assets/projects/sweeter-joy7.png";
+import { projects as featuredProjects } from "../../data/projects";
 import "../../styles/home/projects.css";
 
-const featuredProjects = [
-  {
-    id: "sweeterjoy",
-    name: "Sweeter Joy",
-    category: "E-Commerce",
-    subhead: "Artisan confectionery & automated checkout",
-    image: sweeterJoy,
-  },
-  {
-    id: "orbitpay",
-    name: "OrbitPay",
-    category: "Fintech & Billing",
-    subhead: "Multi-vendor checkout & revenue analytics",
-    image: sweeterJoy3,
-  },
-  {
-    id: "pulseboard",
-    name: "Pulseboard",
-    category: "SaaS Analytics",
-    subhead: "Real-time user telemetry & alerting",
-    image: sweeterJoy5,
-  },
-  {
-    id: "wanderly",
-    name: "Wanderly",
-    category: "Mobile & Travel",
-    subhead: "Collaborative trip planner & offline maps",
-    image: sweeterJoy2,
-  },
-  {
-    id: "ledgerlite",
-    name: "LedgerLite",
-    category: "Productivity",
-    subhead: "Minimal bookkeeping for high-growth agencies",
-    image: sweeterJoy7,
-  },
-  {
-    id: "artisan-studio",
-    name: "Artisan Studio",
-    category: "Brand & Creative",
-    subhead: "Visual portfolio & client intake portal",
-    image: sweeterJoy1,
-  }
-];
-
 export default function ProjectsSection() {
-  const [statNumber, setStatNumber] = useState("40+");
-  const [heading, setHeading] = useState("Digital products engineered for scale");
+  const [statNumber, setStatNumber] = useState("20+");
+  const [heading, setHeading] = useState("Digital products built for real clients");
   const [description, setDescription] = useState(
-    "From high-conversion e-commerce platforms to real-time analytics and custom mobile apps   explore our recent client builds."
+    "Websites, business software and learning tools built for real clients. Open any project to see what it does."
   );
   const [displayCount, setDisplayCount] = useState(1);
   const sectionRef = useRef(null);
@@ -135,7 +85,7 @@ export default function ProjectsSection() {
         <div className="projects-marquee__track">
           {[...featuredProjects, ...featuredProjects].map((p, i) => (
             <Link
-              to="/projects"
+              to={`/downloads#${p.id}`}
               className="project-card"
               key={`${p.id}-${i}`}
               data-cursor-label="View"
@@ -162,7 +112,7 @@ export default function ProjectsSection() {
       <div className="container">
         {/* Centered Minimalist CTA */}
         <div className="projects-cta-wrap">
-          <Link to="/projects" className="projects-more-btn">
+          <Link to="/downloads" className="projects-more-btn">
             <span>Explore All Projects</span>
             <ArrowUpRight size={15} />
           </Link>

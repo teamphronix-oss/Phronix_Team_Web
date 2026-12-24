@@ -22,7 +22,7 @@ export default function OngoingProjects() {
             ? p.image_url.startsWith("http")
               ? p.image_url
               : `${API_ORIGIN}${p.image_url}`
-            : "/assets/placeholder-project.svg",
+            : `${import.meta.env.BASE_URL}assets/placeholder-project.svg`,
           technologies: Array.isArray(p.technologies) ? p.technologies : [],
         }));
         setProjects(mapped);

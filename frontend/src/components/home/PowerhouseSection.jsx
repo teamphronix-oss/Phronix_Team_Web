@@ -98,7 +98,7 @@ export default function PowerhouseSection() {
       <div className="container">
 
         <SectionHeading
-          eyebrow="All In One PowerHouse"
+          eyebrow="All In One Powerhouse"
          title={
             <>
               More Than Just Software.
@@ -108,7 +108,7 @@ export default function PowerhouseSection() {
               <span className="powerhouse-gradient">Digital Businesses.</span>
             </>
           }
-          description="From AI agents to social growth   everything you need to launch, scale and dominate online."
+          description="From AI agents to social growth – everything you need to launch, scale and get found online."
         />
 
         <div className="features-powerhouse__grid">
@@ -148,23 +148,23 @@ export default function PowerhouseSection() {
 
         <div className="powerhouse-stats">
           <div className="powerhouse-stat">
-            <strong>50+</strong>
-            <span>Projects Delivered</span>
+            <strong>100%</strong>
+            <span>Source Code Ownership</span>
           </div>
 
           <div className="powerhouse-stat">
-            <strong>30+</strong>
-            <span>Happy Clients</span>
+            <strong>1 Month</strong>
+            <span>Free Post-Launch Support</span>
           </div>
 
           <div className="powerhouse-stat">
-            <strong>98%</strong>
-            <span>Project Success</span>
+            <strong>One Team</strong>
+            <span>Build, Automate & Grow</span>
           </div>
 
           <div className="powerhouse-stat">
-            <strong>24/7</strong>
-            <span>Support & Care</span>
+            <strong>Mon – Sat</strong>
+            <span>10 AM – 7 PM IST</span>
           </div>
         </div>
 

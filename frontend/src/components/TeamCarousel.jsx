@@ -1,11 +1,28 @@
 import { useEffect, useRef, useState } from "react";
+import { sizedImage } from "../utils/images";
 import siteConfig from "../data/siteConfig";
+
+// Returns a safe LinkedIn profile link, or "" when what was typed in the admin
+// panel can't be one (misspelled site, missing "/in/"), so a card never opens a
+// broken page. Also adds a missing "https://".
+function linkedInUrl(value) {
+  const trimmed = (value || "").trim();
+  if (!trimmed) return "";
+  try {
+    const url = new URL(/^https?:\/\//i.test(trimmed) ? trimmed : `https://${trimmed}`);
+    const isLinkedIn = /(^|\.)linkedin\.com$/i.test(url.hostname);
+    return isLinkedIn && /^\/(in|company)\/[^/]+/i.test(url.pathname) ? url.href : "";
+  } catch {
+    return "";
+  }
+}
 
 export default function TeamCarousel() {
   const [team, setTeam] = useState([]);
 
   const containerRef = useRef(null);
   const trackRef = useRef(null);
+  const [failed, setFailed] = useState(false);
   const posRef = useRef(0);
   const pausedRef = useRef(false);
   const rafRef = useRef(null);
@@ -24,6 +41,7 @@ export default function TeamCarousel() {
       } catch (error) {
         console.error("Failed to load team:", error);
         setTeam([]);
+        setFailed(true);
       }
     }
 
@@ -108,7 +126,9 @@ export default function TeamCarousel() {
   }, [team]);
 
   if (!team.length) {
-    return null;
+    return failed ? (
+      <p className="empty-state">We couldn't load the team right now. Please refresh the page.</p>
+    ) : null;
   }
 
   const LOOP_TEAM = [...team, ...team, ...team];
@@ -129,15 +149,14 @@ export default function TeamCarousel() {
         ref={trackRef}
       >
         {LOOP_TEAM.map((member, i) => {
-          const profileUrl = member.linkedin || member.github;
+          const profileUrl = linkedInUrl(member.linkedin);
 
           const cardContent = (
             <>
               <img
-                src={member.image}
+                src={sizedImage(member.image, 600)}
                 alt={member.name}
                 className="team-carousel__img"
-                loading="lazy"
               />
 
               <div className="team-carousel__overlay">
@@ -155,7 +174,7 @@ export default function TeamCarousel() {
                 href={profileUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label={`${member.name} profile`}
+                aria-label={`${member.name} on LinkedIn`}
               >
                 {cardContent}
               </a>

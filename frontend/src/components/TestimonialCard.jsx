@@ -1,5 +1,7 @@
 import { Star, Quote } from "lucide-react";
 
+import { sizedImage } from "../utils/images";
+
 export default function TestimonialCard({ testimonial }) {
   return (
     <div className="card testimonial-card">
@@ -13,10 +15,16 @@ export default function TestimonialCard({ testimonial }) {
         </div>
       )}
       <div className="testimonial-card__client">
-        <img src={testimonial.logo} alt={`${testimonial.company} logo`} loading="lazy" />
+        {testimonial.logo && (
+          <img src={sizedImage(testimonial.logo, 160)} alt={`${testimonial.company} logo`} loading="lazy" />
+        )}
         <div>
-          <strong>{testimonial.clientName}</strong>
-          <span>{testimonial.company}{testimonial.designation ? ` · ${testimonial.designation}` : ""}</span>
+          <strong>{testimonial.clientName?.trim() || testimonial.company}</strong>
+          <span>
+            {[testimonial.clientName?.trim() && testimonial.company, testimonial.designation?.trim()]
+              .filter(Boolean)
+              .join(" · ")}
+          </span>
         </div>
       </div>
     </div>

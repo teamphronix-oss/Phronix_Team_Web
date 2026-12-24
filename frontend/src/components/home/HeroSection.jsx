@@ -1,12 +1,13 @@
 ﻿import { Link } from "react-router-dom";
 import { ArrowRight, Sparkles, Code2, TrendingUp, Bot } from "lucide-react";
-import { useCallback, useState } from "react";
+import { Suspense, lazy, useCallback, useState } from "react";
 import siteConfig from "../../data/siteConfig";
-import ParticlePhoenix from "./ParticlePhoenix";
 import ProjectIntakeModal from "./ProjectIntakeModal";
-import CountUp from "../CountUp";
 import "../../styles/home/hero.css";
 import "../../styles/home/hero-pillars.css";
+
+// The 3D phoenix is heavy, so the text and buttons render without waiting for it.
+const ParticlePhoenix = lazy(() => import("./ParticlePhoenix"));
 
 const pillarTabs = [
   {
@@ -45,7 +46,9 @@ export default function HeroSection() {
     <>
       <section className="hero hero--particle">
         <div className="hero__ambient" />
-        <ParticlePhoenix onInteraction={handlePhoenixInteraction} />
+        <Suspense fallback={null}>
+          <ParticlePhoenix onInteraction={handlePhoenixInteraction} />
+        </Suspense>
 
         <div className="hero__content">
           <div className="hero__eyebrow">
@@ -70,7 +73,7 @@ export default function HeroSection() {
               Start a project <ArrowRight size={16} />
             </button>
 
-            <Link to="/projects" className="hero__button hero__button--ghost">
+            <Link to="/downloads" className="hero__button hero__button--ghost">
               Explore our work
             </Link>
           </div>
@@ -124,7 +127,7 @@ export default function HeroSection() {
                           How do I track my order?
                         </span>
                         <span className="hero__pillar-bubble hero__pillar-bubble--out">
-                          It shipped today   here's your live tracking link.
+                          It shipped today – here's your live tracking link.
                         </span>
                       </>
                     )}
@@ -136,9 +139,9 @@ export default function HeroSection() {
 
           <div className="hero__meta">  
             <span><Sparkles size={13} /> AI-first thinking</span>
-            <span><CountUp end={50} suffix="+" /> projects Delivered</span>
-            <span><CountUp end={30} suffix="+" /> Happy clients</span>
-            <span><CountUp end={60} suffix="+" /> campaigns launched</span>
+            <span>Full source code ownership</span>
+            <span>1 month free support</span>
+            <span>Based in Nashik, India</span>
           </div>
         </div>
       </section>

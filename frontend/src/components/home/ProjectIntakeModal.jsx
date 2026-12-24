@@ -1,12 +1,13 @@
-import { useState, useEffect, useMemo } from "react";
+import { useState, useEffect } from "react";
 import { X, ArrowRight, ArrowLeft, Check, Calendar, CalendarCheck } from "lucide-react";
 import siteConfig from "../../data/siteConfig";
+import useDialog from "../../hooks/useDialog";
+import { fetchAvailableDays, TIME_SLOTS } from "../../utils/booking";
 import "../../styles/home/project-intake-modal.css";
 
 const ROLE_OPTIONS = ["Founder", "CTO / Eng", "Product", "Enterprise", "Other"];
 const TYPE_OPTIONS = ["AI & Agents", "Web Application", "Mobile App", "Rapid MVP"];
 const STAGE_OPTIONS = ["Idea / Concept", "Early Startup", "Growth / Scaling", "Enterprise"];
-const TIME_SLOTS = ["10:00 AM", "11:30 AM", "02:00 PM", "03:30 PM", "05:00 PM", "06:30 PM"];
 
 export default function ProjectIntakeModal({ isOpen, onClose }) {
   const [step, setStep] = useState(1); // 1: You, 2: Venture, 3: Schedule, 4: Done
@@ -18,13 +19,14 @@ export default function ProjectIntakeModal({ isOpen, onClose }) {
     companyName: "",
     type: "AI & Agents",
     stage: "Early Startup",
-    selectedDayIndex: 0,
-    selectedSlot: "03:30 PM",
+    selectedDate: "",
+    selectedSlot: "",
   });
 
   const [errors, setErrors] = useState({});
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [meeting, setMeeting] = useState(null);
+  const [availableDays, setAvailableDays] = useState([]);
 
   const resetForm = () => {
     setStep(1);
@@ -36,66 +38,40 @@ export default function ProjectIntakeModal({ isOpen, onClose }) {
       companyName: "",
       type: "AI & Agents",
       stage: "Early Startup",
-      selectedDayIndex: 0,
-      selectedSlot: "03:30 PM",
+      selectedDate: "",
+      selectedSlot: "",
     });
 
     setErrors({});
     setIsSubmitting(false);
   };
 
-  // Dynamic next 5 business days
-  const availableDays = useMemo(() => {
-    const days = [];
-    let current = new Date();
-    current.setDate(current.getDate() + 1);
-
-    while (days.length < 5) {
-      const dayOfWeek = current.getDay();
-      if (dayOfWeek !== 0 && dayOfWeek !== 6) {
-        days.push({
-          dateStr: current.toISOString().split("T")[0],
-          dayName: current.toLocaleDateString("en-US", { weekday: "short" }),
-          monthDay: current.toLocaleDateString("en-US", { month: "short", day: "numeric" }),
-          dayNum: current.getDate(),
-          fullDate: current.toLocaleDateString("en-US", {
-            weekday: "short",
-            month: "short",
-            day: "numeric",
-          }),
-        });
-      }
-      current.setDate(current.getDate() + 1);
-    }
-    return days;
-  }, []);
-
-  // Keyboard navigation & scroll lock
+  // Days and free times come from the team's calendar when the wizard opens.
   useEffect(() => {
-    function handleKeyDown(e) {
-      if (e.key === "Escape" && isOpen) {
-        resetForm();
-        onClose();
-      }
-    }
-    if (isOpen) {
-      document.body.style.overflow = "hidden";
-      window.addEventListener("keydown", handleKeyDown);
-    } else {
-      document.body.style.overflow = "";
-    }
+    if (!isOpen) return undefined;
+    let cancelled = false;
+
+    fetchAvailableDays().then((days) => {
+      if (!cancelled) setAvailableDays(days);
+    });
+
     return () => {
-      document.body.style.overflow = "";
-      window.removeEventListener("keydown", handleKeyDown);
+      cancelled = true;
     };
-  }, [isOpen, onClose]);
-
-  // Reset step if opened freshly after completion
-  useEffect(() => {
-    if (isOpen && step === 4) {
-      setStep(1);
-    }
   }, [isOpen]);
+
+  const activeDay =
+    availableDays.find((d) => d.date === formData.selectedDate) ||
+    availableDays.find((d) => d.slots.length > 0);
+  const activeSlot = activeDay?.slots.includes(formData.selectedSlot)
+    ? formData.selectedSlot
+    : activeDay?.slots[0];
+
+  const close = () => {
+    resetForm();
+    onClose();
+  };
+  const dialogRef = useDialog(isOpen, close);
 
   const updateField = (field, value) => {
     setFormData((prev) => ({ ...prev, [field]: value }));
@@ -138,10 +114,8 @@ export default function ProjectIntakeModal({ isOpen, onClose }) {
   const handleConfirmSchedule = async () => {
     if (isSubmitting) return;
 
-    const activeDay = availableDays[formData.selectedDayIndex];
-
-    if (!activeDay) {
-      setErrors({ schedule: "Please select a valid date." });
+    if (!activeDay || !activeSlot) {
+      setErrors({ submit: "Please pick a day and time." });
       return;
     }
 
@@ -161,24 +135,31 @@ export default function ProjectIntakeModal({ isOpen, onClose }) {
           companyName: formData.companyName.trim(),
           projectType: formData.type,
           ventureStage: formData.stage,
-          selectedDate: activeDay.dateStr,
-          selectedTime: formData.selectedSlot,
+          selectedDate: activeDay.date,
+          selectedTime: activeSlot,
         }),
       });
 
-      const data = await response.json();
+      const data = await response.json().catch(() => ({}));
 
+      if (response.status === 409) {
+        // Someone else took the slot: show what is still free.
+        setAvailableDays(await fetchAvailableDays());
+      }
       if (!response.ok) {
-        throw new Error(data.message || "Unable to submit your request.");
+        throw new Error(data.message || "We couldn't book that call.");
       }
 
-      setMeeting(data.meeting);
+      setMeeting({ ...data.meeting, day: activeDay, time: activeSlot });
       setStep(4);
     } catch (error) {
       console.error("Project request submission failed:", error);
 
       setErrors({
-        submit: error.message || "Something went wrong. Please try again.",
+        submit:
+          error instanceof TypeError
+            ? `We couldn't reach the server. Please try again, or call ${siteConfig.phone}.`
+            : error.message,
       });
     } finally {
       setIsSubmitting(false);
@@ -187,7 +168,6 @@ export default function ProjectIntakeModal({ isOpen, onClose }) {
 
   if (!isOpen) return null;
 
-  const activeDay = availableDays[formData.selectedDayIndex] || availableDays[0];
   const progressPercent = step === 1 ? 33 : step === 2 ? 66 : 100;
 
   return (
@@ -195,14 +175,14 @@ export default function ProjectIntakeModal({ isOpen, onClose }) {
       className={`intake-backdrop ${isOpen ? "is-open" : ""}`}
       onClick={(e) => {
         if (e.target === e.currentTarget) {
-          resetForm();
-          onClose();
+          close();
         }
       }}
+      data-lenis-prevent
       aria-modal="true"
       role="dialog"
     >
-      <div className="intake-modal">
+      <div className="intake-modal" ref={dialogRef} tabIndex={-1}>
         {/* Minimal Progress Line */}
         {step < 4 && (
           <div className="intake-progress-bar">
@@ -228,7 +208,7 @@ export default function ProjectIntakeModal({ isOpen, onClose }) {
             <p className="intake-modal__subtitle">
               {step === 1 && "Tell us who is leading the build."}
               {step === 2 && "Quick details to help us prepare."}
-              {step === 3 && "30-min strategy call with our lead engineers."}
+              {step === 3 && "A 30-minute call with our team. All times are India time (IST)."}
               {step === 4 && "We sent the meeting invite and link to your email."}
             </p>
           </div>
@@ -236,10 +216,7 @@ export default function ProjectIntakeModal({ isOpen, onClose }) {
           <button
             type="button"
             className="intake-modal__close"
-            onClick={() => {
-              resetForm();
-              onClose();
-            }}
+            onClick={close}
             aria-label="Close"
           >
             <X size={16} />
@@ -354,43 +331,62 @@ export default function ProjectIntakeModal({ isOpen, onClose }) {
             <>
               <div className="cal-info-badge">
                 <Calendar size={15} style={{ color: "#38bdf8" }} />
-                <span>30 min · Google Meet with Phronix Lead Engineer</span>
+                <span>30 min · Google Meet with the Phronix team</span>
               </div>
 
-              <div className="intake-field">
-                <label className="intake-field__label">Select Day</label>
-                <div className="cal-days-row">
-                  {availableDays.map((day, idx) => (
-                    <button
-                      key={day.dateStr}
-                      type="button"
-                      className={`cal-day-chip ${formData.selectedDayIndex === idx ? "is-selected" : ""}`}
-                      onClick={() => updateField("selectedDayIndex", idx)}
-                    >
-                      <span className="cal-day-chip-name">{day.dayName}</span>
-                      <span className="cal-day-chip-num">{day.dayNum}</span>
-                    </button>
-                  ))}
-                </div>
-              </div>
+              {availableDays.length === 0 && (
+                <p className="intake-modal__subtitle">Loading available times…</p>
+              )}
 
-              <div className="intake-field">
-                <label className="intake-field__label">
-                  Available Time Slots ({activeDay.dayName}, {activeDay.monthDay})
-                </label>
-                <div className="cal-slots-row">
-                  {TIME_SLOTS.map((slot) => (
-                    <button
-                      key={slot}
-                      type="button"
-                      className={`cal-slot-chip ${formData.selectedSlot === slot ? "is-selected" : ""}`}
-                      onClick={() => updateField("selectedSlot", slot)}
-                    >
-                      {slot}
-                    </button>
-                  ))}
+              {availableDays.length > 0 && (
+                <div className="intake-field">
+                  <label className="intake-field__label">Select Day</label>
+                  <div className="cal-days-row">
+                    {availableDays.map((day) => (
+                      <button
+                        key={day.date}
+                        type="button"
+                        disabled={day.slots.length === 0}
+                        title={day.slots.length === 0 ? "Fully booked" : undefined}
+                        aria-pressed={activeDay?.date === day.date}
+                        className={`cal-day-chip ${activeDay?.date === day.date ? "is-selected" : ""}`}
+                        onClick={() => updateField("selectedDate", day.date)}
+                      >
+                        <span className="cal-day-chip-name">{day.dayName}</span>
+                        <span className="cal-day-chip-num">{day.dayNum}</span>
+                      </button>
+                    ))}
+                  </div>
                 </div>
-              </div>
+              )}
+
+              {activeDay && (
+                <div className="intake-field">
+                  <label className="intake-field__label">
+                    Available Times, IST ({activeDay.dayName}, {activeDay.monthDay})
+                  </label>
+                  <div className="cal-slots-row">
+                    {TIME_SLOTS.map((slot) => (
+                      <button
+                        key={slot}
+                        type="button"
+                        disabled={!activeDay.slots.includes(slot)}
+                        aria-pressed={activeSlot === slot}
+                        className={`cal-slot-chip ${activeSlot === slot ? "is-selected" : ""}`}
+                        onClick={() => updateField("selectedSlot", slot)}
+                      >
+                        {slot}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              {availableDays.length > 0 && !activeDay && (
+                <p className="intake-error-msg">
+                  All calls this week are booked. Please call {siteConfig.phone} or use the contact form.
+                </p>
+              )}
               {errors.submit && (
                 <div className="intake-error-msg">
                   {errors.submit}
@@ -416,7 +412,7 @@ export default function ProjectIntakeModal({ isOpen, onClose }) {
 
               <div className="intake-confirm-card">
                 <div>
-                  <strong>When:</strong> {activeDay.fullDate} at {formData.selectedSlot}
+                  <strong>When:</strong> {meeting?.day.fullDate} at {meeting?.time} IST
                 </div>
                 <div>
                   <strong>Project:</strong> {formData.companyName || "Your Venture"} ({formData.type})
@@ -459,10 +455,7 @@ export default function ProjectIntakeModal({ isOpen, onClose }) {
                   <button
                     type="button"
                     className="intake-action-btn intake-action-btn--ghost"
-                    onClick={() => {
-                      resetForm();
-                      onClose();
-                    }}
+                    onClick={close}
                   >
                     Done
                   </button>
@@ -487,7 +480,7 @@ export default function ProjectIntakeModal({ isOpen, onClose }) {
               <button
                 type="button"
                 className="intake-action-btn intake-action-btn--ghost"
-                onClick={onClose}
+                onClick={close}
               >
                 Cancel
               </button>
@@ -518,7 +511,7 @@ export default function ProjectIntakeModal({ isOpen, onClose }) {
                 type="button"
                 className="intake-action-btn intake-action-btn--primary"
                 onClick={handleConfirmSchedule}
-                disabled={isSubmitting}
+                disabled={isSubmitting || !activeSlot}
               >
                 {isSubmitting ? (
                   "Submitting..."

@@ -37,7 +37,7 @@ export async function issueToken({ projectType, project, email, userId, notifyAd
       to: ADMIN_NOTIFY_EMAIL,
       subject: `Download request: ${project.name}`,
       text:
-        `A new download request needs manual review before the link is shared.\n\n` +
+        `A new ${projectType} download request needs manual review before the link is shared.\n\n` +
         `Project: ${project.name}\n` +
         `Requested by: ${email}\n\n` +
         `Once payment/confirmation is done, send them this activation link ` +
@@ -57,7 +57,7 @@ export async function issueToken({ projectType, project, email, userId, notifyAd
     text:
       `Your download for "${project.name}" is ready.\n\n` +
       `Activate it here (valid ${minutes} minutes, single use):\n${activationUrl}\n\n` +
-      `If another download is needed later, just request it again   this link only works once.\n\n` +
+      `If another download is needed later, just request it again, as this link only works once.\n\n` +
       `If you didn't request this, you can safely ignore this email.`,
   });
 

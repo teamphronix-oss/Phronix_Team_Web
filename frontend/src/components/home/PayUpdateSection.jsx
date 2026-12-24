@@ -21,7 +21,7 @@ export default function PayUpdateSection() {
               <br />
               <span>Own it forever.</span>
               <br />
-              <small>Build to last.</small>
+              <small>Built to last.</small>
             </h2>
 
             <p className="pay-update__description">
@@ -35,15 +35,14 @@ export default function PayUpdateSection() {
                 Get Started <ArrowRight size={17} />
               </Link>
 
-              <Link to="/projects" className="pay-update__btn pay-update__btn--dark">
+              <Link to="/downloads" className="pay-update__btn pay-update__btn--dark">
                 See Our Work <ArrowUpRight size={17} />
               </Link>
             </div>
 
             <div className="pay-update__note">
               <Check size={15} />
-              <span>1 Month Free </span>
-               {/* Post-Launch Support */}
+              <span>1 month of free post-launch support</span>
             </div>
 
           </div>
@@ -86,11 +85,11 @@ export default function PayUpdateSection() {
               </span>
 
               <strong>
-                1 <small>MONTHS</small>
+                1 <small>MONTH</small>
               </strong>
 
               <span className="pay-update__price-sub">
-                Support & Updates
+                Free support & updates
               </span>
             </div>
 

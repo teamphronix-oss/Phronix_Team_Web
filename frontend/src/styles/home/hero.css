@@ -868,3 +868,12 @@
     transform: translateX(50%) scale(.50);
   }
 }
+
+.hero__meta {
+  flex-wrap: wrap;
+  row-gap: 10px;
+}
+
+.hero__meta span {
+  white-space: nowrap;
+}

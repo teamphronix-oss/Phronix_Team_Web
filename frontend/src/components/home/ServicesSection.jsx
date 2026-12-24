@@ -40,7 +40,7 @@ export default function ServicesSection() {
           <SectionHeading
             eyebrow="What We Do"
             title="Services built around real product needs"
-            description="From first prototype to the campaign that fills it fullstack engineering,AI integration under one roof, one team."
+            description="From the first prototype to the campaign that fills it: full-stack engineering, AI integration and marketing from one team."
           />
 
           <CardCarousel interval={4000}>
@@ -62,11 +62,11 @@ export default function ServicesSection() {
             </span>
 
             <span className="trust-bar__item">
-              <Check size={16} /> Free Support Post-Launch
+              <Check size={16} /> 1 Month Free Support After Launch
             </span>
 
             <span className="trust-bar__item">
-              <Check size={16} /> Senior Engineers on Every Project
+              <Check size={16} /> Direct Access to Your Engineers
             </span>
           </div>
         </div>

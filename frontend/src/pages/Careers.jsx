@@ -12,8 +12,8 @@ const values = [
   },
   {
     icon: Users,
-    title: "Small, senior team",
-    text: "Direct access to the people building alongside you   no layers to get lost in.",
+    title: "Small, close-knit team",
+    text: "Direct access to the people building alongside you – no layers to get lost in.",
   },
   {
     icon: Rocket,
@@ -29,10 +29,14 @@ const values = [
 
 export default function Careers() {
   const [careers, setCareers] = useState([]);
+  const [failed, setFailed] = useState(false);
 
   useEffect(() => {
     fetch(`${siteConfig.apiBaseUrl}/careers`)
-      .then((res) => res.json())
+      .then((res) => {
+        if (!res.ok) throw new Error(`Failed to load careers: ${res.status}`);
+        return res.json();
+      })
       .then((data) => {
         // JobCard expects `type` and `open`   map the backend's
         // employment_type / is_open onto those without touching JobCard.
@@ -43,7 +47,10 @@ export default function Careers() {
         }));
         setCareers(mapped);
       })
-      .catch((err) => console.error("Failed to load careers:", err));
+      .catch((err) => {
+        console.error("Failed to load careers:", err);
+        setFailed(true);
+      });
   }, []);
 
   const openRoles = careers.filter((j) => j.open);
@@ -82,7 +89,7 @@ export default function Careers() {
             ))}
           </div>
         ) : (
-          <p>There are no open roles right now   check back soon, or send us an open application below.</p>
+          <p>{failed ? "We couldn't load our open roles" : "There are no open roles"} right now – check back soon, or email your resume to teamphronix@gmail.com.</p>
         )}
 
         {closedRoles.length > 0 && (
