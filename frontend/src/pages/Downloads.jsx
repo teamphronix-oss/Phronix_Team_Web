@@ -118,7 +118,7 @@ export default function Downloads() {
             </button>
 
             <img
-              src={active.image}
+              src={active.screen || active.image}
               alt={`${active.name} preview`}
               className="modal__image"
             />

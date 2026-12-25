@@ -1,6 +1,6 @@
 .terms {
   background: var(--bg);
-  color: #ffffff;
+  color: var(--ink);
   min-height: 100vh;
 }
 
@@ -22,14 +22,14 @@
 
 .terms__updated {
   font-size: 0.85rem;
-  color: #9ca3af;
+  color: var(--ink-soft);
   margin: 0 0 48px;
 }
 
 .terms__intro {
   font-size: 1.05rem;
   line-height: 1.7;
-  color: #d1d5db;
+  color: var(--ink-soft);
   border-left: 2px solid var(--accent);
   padding-left: 20px;
   margin-bottom: 56px;
@@ -38,7 +38,7 @@
 .terms__section {
   margin-bottom: 40px;
   padding-bottom: 40px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  border-bottom: 1px solid rgb(var(--tint) / 0.1);
 }
 
 .terms__section:last-of-type {
@@ -55,7 +55,7 @@
 .terms__text {
   font-size: 0.9rem;
   line-height: 1.7;
-  color: #d1d5db;
+  color: var(--ink-soft);
   margin: 0 0 14px;
 }
 
@@ -67,7 +67,7 @@
 .terms__list li {
   font-size: 0.9rem;
   line-height: 1.7;
-  color: #d1d5db;
+  color: var(--ink-soft);
   margin-bottom: 8px;
 }
 
@@ -79,7 +79,7 @@
   flex-direction: column;
   gap: 12px;
   font-size: 0.95rem;
-  color: #9ca3af;
+  color: var(--ink-soft);
 }
 
 .terms__contact li {
@@ -95,7 +95,7 @@
 }
 
 .terms__contact a {
-  color: #9ca3af;
+  color: var(--ink-soft);
   text-decoration: none;
   transition: color 0.2s ease;
 }

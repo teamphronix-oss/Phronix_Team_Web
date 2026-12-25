@@ -10,11 +10,12 @@
   align-items: center;
   gap: 7px;
   padding: 9px 18px;
-  border-radius: var(--radius-sm);
+  border-radius: 999px;
+  min-height: 44px;
   border: 1px solid var(--line);
   background: var(--bg);
   color: var(--ink-soft);
-  font-size: 13.5px;
+  font-size: 15px;
   font-weight: 600;
   cursor: pointer;
   transition: background 0.2s var(--ease), color 0.2s var(--ease), border-color 0.2s var(--ease);
@@ -38,6 +39,5 @@
 
   .services-filter__tab {
     padding: 8px 14px;
-    font-size: 13px;
   }
 }

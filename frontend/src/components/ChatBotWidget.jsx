@@ -64,7 +64,7 @@ export default function ChatBotWidget() {
                 style={{
                   background: "transparent",
                   border: "none",
-                  color: "rgba(255,255,255,0.6)",
+                  color: "var(--ink-soft)",
                   cursor: "pointer",
                   display: "grid",
                   placeItems: "center",
@@ -114,7 +114,7 @@ export default function ChatBotWidget() {
               type="text"
               value={draft}
               onChange={(e) => setDraft(e.target.value)}
-              placeholder="Ask about services, prices, our work…"
+              placeholder="Ask about our services or work…"
               aria-label="Message"
             />
             <button type="submit" aria-label="Send message">

@@ -215,8 +215,7 @@ Name: ${name}
 Email: ${email}
 Phone: ${phone || " "}
 
-Project Type: ${projectType}
-Budget Range: ${budget}
+Project Type: ${projectType}${budget ? `\nBudget Range: ${budget}` : ""}
 Timeline: ${timeline}
 Preferred Contact Method: ${contactMethod}
 
@@ -272,7 +271,6 @@ We have received your enquiry successfully. Our team will review your requiremen
 Your enquiry details:
 
 Project Type: ${projectType}
-Budget Range: ${budget}
 Timeline: ${timeline}
 Preferred Contact Method: ${contactMethod}
 

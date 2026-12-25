@@ -2,7 +2,6 @@ import { Link } from "react-router-dom";
 import { Github, Instagram, Youtube, Mail, MapPin, Linkedin, Phone ,Clock } from "lucide-react";
 import siteConfig from "../data/siteConfig";
 import { useAuth } from "../context/AuthContext";
-import phronixLogo from "../assets/logo-mark.webp";
 
 export default function Footer() {
   const { user } = useAuth();
@@ -13,7 +12,7 @@ export default function Footer() {
       <div className="container footer__grid">
         <div className="footer__brand">
           <div className="navbar__logo">
-            <img src={phronixLogo} alt="" className="navbar__mark" />
+            <span className="phoenix-mark" aria-hidden="true" />
             <span>{siteConfig.companyName}</span>
           </div>
           <p>{siteConfig.shortDescription}</p>

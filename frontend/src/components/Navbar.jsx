@@ -3,7 +3,7 @@ import { NavLink, useLocation } from "react-router-dom";
 import { ChevronDown, Menu, X } from "lucide-react";
 import StartProjectButton from "./StartProjectButton";
 import siteConfig from "../data/siteConfig";
-import phronixLogo from "../assets/logo-mark.webp";
+import ThemeToggle from "./ThemeToggle";
 
 const links = [
   { to: "/services", label: "Services" },
@@ -67,9 +67,11 @@ export default function Navbar() {
     <header className="navbar" ref={headerRef}>
       <div className="container navbar__inner">
         <NavLink to="/" className="navbar__logo" aria-label="Phronix home" onClick={() => handleClick("/")}>
-          <img src={phronixLogo} alt="" className="navbar__mark" />
+          <span className="phoenix-mark" aria-hidden="true" />
           <span>{siteConfig.companyName}</span>
         </NavLink>
+
+        <ThemeToggle />
 
         <button
           type="button"

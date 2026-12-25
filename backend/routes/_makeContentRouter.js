@@ -22,6 +22,10 @@ import { upload, uploadBuffer, deleteImage } from "../middleware/upload.js";
 //   Services' "priceRange" -> "price_range", Careers' "open" -> "is_open").
 //   Resources that don't need this simply don't pass it, and behave
 //   exactly as before.
+//
+// publicView: optional (item) => item
+//   Shapes each row for visitors who are not signed in as an admin, e.g. to
+//   leave out fields the public site must not show.
 export function makeContentRouter({
   model,
   responseKey,
@@ -31,6 +35,7 @@ export function makeContentRouter({
   hasPublish = true,
   publishColumn = "is_published",
   transformBody,
+  publicView,
 }) {
   const router = Router();
   const multerFields = imageFields.map((f) => ({ name: f.formField, maxCount: 1 }));
@@ -60,7 +65,7 @@ export function makeContentRouter({
     try {
       const onlyPublished = hasPublish && !(req.admin && req.query.all === "true");
       const items = await model.list({ onlyPublished });
-      res.json({ [responseKey]: items });
+      res.json({ [responseKey]: publicView && !req.admin ? items.map(publicView) : items });
     } catch (err) {
       next(err);
     }

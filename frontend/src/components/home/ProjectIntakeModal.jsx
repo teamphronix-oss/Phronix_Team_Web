@@ -330,7 +330,7 @@ export default function ProjectIntakeModal({ isOpen, onClose }) {
           {step === 3 && (
             <>
               <div className="cal-info-badge">
-                <Calendar size={15} style={{ color: "#38bdf8" }} />
+                <Calendar size={15} style={{ color: "var(--accent-text)" }} />
                 <span>30 min · Google Meet with the Phronix team</span>
               </div>
 
@@ -402,11 +402,11 @@ export default function ProjectIntakeModal({ isOpen, onClose }) {
                 <Check size={28} />
               </div>
               <div>
-                <h3 style={{ fontSize: "18px", fontWeight: 600, color: "#fff", margin: 0 }}>
+                <h3 style={{ fontSize: "18px", fontWeight: 600, color: "var(--ink)", margin: 0 }}>
                   Discovery Call Confirmed
                 </h3>
-                <p style={{ fontSize: "13px", color: "#94a3b8", marginTop: "4px" }}>
-                  Google Meet link sent to <strong style={{ color: "#f1f5f9" }}>{formData.email}</strong>
+                <p style={{ fontSize: "13px", color: "var(--ink-soft)", marginTop: "4px" }}>
+                  Google Meet link sent to <strong style={{ color: "var(--ink)" }}>{formData.email}</strong>
                 </p>
               </div>
 

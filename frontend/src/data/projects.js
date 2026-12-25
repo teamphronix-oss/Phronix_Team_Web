@@ -2,6 +2,9 @@ import sweeterJoy from "../assets/projects/sweeter-joy.webp";
 import mahasahyadri from "../assets/projects/mahasahyadri2.webp";
 import doctify from "../assets/projects/doctify.webp";
 import oilgrid from "../assets/projects/oilgrid.webp";
+import doctifyScreen from "../assets/projects/doctify-screen.webp";
+import oilgridScreen from "../assets/projects/oilgrid-screen.webp";
+import mahasahyadriScreen from "../assets/projects/mahasahyadri-screen.webp";
 import factsnap from "../assets/projects/factsnap.webp";
 import studyCompanion from "../assets/projects/studycompanion.webp";
 
@@ -10,6 +13,8 @@ import studyCompanion from "../assets/projects/studycompanion.webp";
 // Only list things a visitor could check: no invented results, features or
 // technologies. `demoUrl` can be a live site or a YouTube/Vimeo link, and the
 // button label adapts. Leave out `technologies` if you are not sure.
+// `summary` and `screen` are for the large tiles on Home. `screen` is a
+// screenshot of the product, used instead of `image` wherever it exists.
 export const projects = [
   {
     id: "sweeterjoy",
@@ -17,6 +22,7 @@ export const projects = [
     category: "Websites",
     subhead: "Homemade chocolate brand website",
     image: sweeterJoy,
+    summary: "Website for a homemade chocolate brand in Nashik",
     description:
       "A website for a homemade chocolate brand in Nashik, built to show off the range and make ordering simple.",
     technologies: ["React", "Vite"],
@@ -33,6 +39,8 @@ export const projects = [
     category: "Websites",
     subhead: "Sahyadri news and trekking portal",
     image: mahasahyadri,
+    screen: mahasahyadriScreen,
+    summary: "News portal for forts, temples and wildlife in the Sahyadri range",
     description:
       "A news portal covering forts, ghats, temples, forests and wildlife across the Sahyadri range.",
     technologies: ["Next.js", "React"],
@@ -50,6 +58,8 @@ export const projects = [
     category: "Business Software",
     subhead: "Clinic management software",
     image: doctify,
+    screen: doctifyScreen,
+    summary: "Clinic software that keeps every patient’s history in one place",
     description:
       "Clinic management software that keeps patient history in one place and cuts down on paperwork.",
     demoUrl: "https://www.youtube.com/watch?v=_TkGB1H2CUg",
@@ -66,6 +76,8 @@ export const projects = [
     category: "Business Software",
     subhead: "Oil mill management software",
     image: oilgrid,
+    screen: oilgridScreen,
+    summary: "Oil mill software for daily production and accounts",
     description:
       "Oil mill management software that replaces the manual register for daily production and accounts.",
     features: [

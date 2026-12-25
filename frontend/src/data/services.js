@@ -1,5 +1,6 @@
 // Shown until the /services API responds, and if it is ever unavailable.
-// Mirrors what is published in the admin panel; update it when prices change.
+// Mirrors what is published in the admin panel, without prices: those are not
+// shown on the site.
 // pillar: "build" | "grow" | "automate"
 export const services = [
   {
@@ -7,13 +8,12 @@ export const services = [
     "name": "Product Listing",
     "pillar": "grow",
     "icon": "Package",
-    "description": "We handle everything to get your products live on Amazon, Flipkart, Meesho, Myntra, Ajio, and more—including multi-angle image creation, SEO descriptions, and full listing.\nOur Packages (for 5 products):\n• Single Platform Listing — ₹3,000: Full setup, images, and listing on 1 platform.\n• Multi-Platform Combo — ₹2,600 / platform: Full listing across multiple platforms at a discounted rate.\n• Existing Account Management — ₹1,600 / platform: Store management and listing for 5 products on your existing account.\n• Marketplace Ads Management — ₹1,600 / platform: Ad setup and management to boost sales (ad spend paid by client).\n(Pricing increases proportionally for more than 5 products.)",
+    "description": "We handle everything to get your products live on Amazon, Flipkart, Meesho, Myntra, Ajio, and more—including multi-angle image creation, SEO descriptions, and full listing.",
     "features": [
       "CorelDRAW",
       "Lightroom",
       "Shopify"
-    ],
-    "price_range": "₹ 599 - 5999"
+    ]
   },
   {
     "id": "video-creation",
@@ -28,8 +28,7 @@ export const services = [
       "Adobe Premiere",
       "After Effects",
       "Adobe Express"
-    ],
-    "price_range": "₹ 1599 - 9999"
+    ]
   },
   {
     "id": "social-media-content-creation",
@@ -48,15 +47,14 @@ export const services = [
       "Buffer",
       "Hootsuite",
       "YouTube Studio"
-    ],
-    "price_range": "₹3,999 – ₹75,000/month or $50 – $1,000/month"
+    ]
   },
   {
     "id": "logo-designing",
     "name": "Logo Designing",
     "pillar": "build",
     "icon": "pen-tool",
-    "description": "Professional logo design made simple. Get 2–3 custom concept sketches tailored to your brand, followed by fully editable vector source files and high-resolution JPG/PNG exports—all delivered with fast turnaround times at an unbeatable price.",
+    "description": "Professional logo design made simple. Get 2–3 custom concept sketches tailored to your brand, followed by fully editable vector source files and high-resolution JPG/PNG exports—all delivered with fast turnaround times.",
     "features": [
       "Adobe Illustrator",
       "CorelDRAW Inkscape",
@@ -65,8 +63,7 @@ export const services = [
       "Lucide Icons",
       "Vector Graphics",
       "SVG"
-    ],
-    "price_range": "₹ 499 - 4,999 / $ 6 - 60"
+    ]
   },
   {
     "id": "ai-agent-bot-development",
@@ -85,8 +82,7 @@ export const services = [
       "WhatsApp Business API",
       "Next.js",
       "Webhook Integrations"
-    ],
-    "price_range": "₹39,999 – ₹2,49,999+ or $499 – $2,999+"
+    ]
   },
   {
     "id": "website-development",
@@ -114,8 +110,7 @@ export const services = [
       "PHP",
       "MySQL",
       "Vercel"
-    ],
-    "price_range": "₹ 5999 - 9,999"
+    ]
   },
   {
     "id": "mobile-app-development",
@@ -127,8 +122,7 @@ export const services = [
       "React Native",
       "Expo",
       "Firebase"
-    ],
-    "price_range": "₹5,999 – ₹9,999"
+    ]
   }
 ];
 

@@ -1,12 +1,12 @@
 .service-card h3 {
-  font-size: 18px;
+  font-size: 23px;
   margin-top: 0;
 }
 
 .service-card p {
   color: var(--ink-soft);
   margin-top: 10px;
-  font-size: 14.5px;
+  font-size: 16px;
 }
 
 .service-card__tags {
@@ -17,13 +17,13 @@
 }
 
 .project-card h3 {
-  font-size: 18px;
+  font-size: 23px;
 }
 
 .project-card p {
   color: var(--ink-soft);
   margin-top: 8px;
-  font-size: 14.5px;
+  font-size: 16px;
 }
 
 .project-card .service-card__tags {
@@ -38,11 +38,12 @@
 }
 
 .filter-chip {
-  padding: 9px 16px;
-  border-radius: var(--radius-sm);
+  min-height: 44px;
+  padding: 9px 18px;
+  border-radius: 999px;
   border: 1px solid var(--line);
   background: var(--bg);
-  font-size: 13.5px;
+  font-size: 15px;
   font-weight: 500;
   color: var(--ink-soft);
   transition: all 0.2s var(--ease);
@@ -65,8 +66,14 @@
   text-align: center;
 }
 
+.testimonial-card {
+  display: flex;
+  flex-direction: column;
+}
+
 .testimonial-card__feedback {
-  font-size: 15px;
+  flex: 1;
+  font-size: 18px;
   color: var(--ink);
 }
 
@@ -94,7 +101,7 @@
 
 .testimonial-card__client strong {
   display: block;
-  font-size: 14.5px;
+  font-size: 16px;
 }
 
 .testimonial-card__client span {
@@ -106,7 +113,7 @@
   aspect-ratio: 16/9;
   border-radius: var(--radius-sm);
   overflow: hidden;
-  background: var(--panel-dark);
+  background: #130e0c;
   margin-bottom: 16px;
 }
 
@@ -136,12 +143,12 @@
   inset: 0;
   display: grid;
   place-items: center;
-  background: rgba(17,16,20,0.35);
-  color: var(--ink-on-dark);
+  background: rgba(17, 16, 20, 0.35);
+  color: #ffffff;
 }
 
 .youtube-card h3 {
-  font-size: 15.5px;
+  font-size: 17px;
   margin-bottom: 14px;
 }
 
@@ -173,7 +180,7 @@
 .ongoing-card p {
   color: var(--ink-soft);
   margin-top: 10px;
-  font-size: 14.5px;
+  font-size: 16px;
 }
 
 .ongoing-card .service-card__tags {
@@ -233,7 +240,7 @@
 
 .instagram-banner strong {
   display: block;
-  font-size: 15.5px;
+  font-size: 17px;
 }
 
 .instagram-banner__sub {
@@ -302,7 +309,7 @@
 .section .login-card__error {
   margin: 0 0 20px;
   font-size: 14px;
-  color: #ff8a80;
+  color: var(--danger);
 }
 
 .login-card__email {
@@ -358,7 +365,7 @@
 
 .footer__col h4 {
   color: var(--ink-on-dark);
-  font-size: 14.5px;
+  font-size: 16px;
   margin-bottom: 16px;
 }
 
@@ -368,7 +375,7 @@
 }
 
 .footer__col a {
-  font-size: 14px;
+  font-size: 15px;
   color: var(--ink-soft);
 }
 
@@ -384,7 +391,7 @@
   display: flex;
   align-items: flex-start;
   gap: 10px;
-  font-size: 13.5px;
+  font-size: 15px;
 }
 
 .footer__bottom {
@@ -415,7 +422,7 @@
   }
 
   .footer__col h4 {
-    font-size: 13.5px;
+    font-size: 15px;
   }
 
   .footer__col a {
@@ -440,7 +447,7 @@
 .modal-overlay {
   position: fixed;
   inset: 0;
-  background: rgba(4, 8, 16, 0.75);
+  background: var(--scrim);
   display: grid;
   place-items: center;
   padding: 24px;
@@ -521,7 +528,7 @@
 .careers__value p {
   color: var(--ink-soft);
   margin-top: 8px;
-  font-size: 14.5px;
+  font-size: 16px;
 }
 
 .careers__jobs {
@@ -563,7 +570,7 @@
 .job-card__desc {
   color: var(--ink-soft);
   margin-top: 14px;
-  font-size: 14.5px;
+  font-size: 16px;
 }
 
 .job-card__toggle {
@@ -594,7 +601,7 @@
 }
 
 .job-card__details h4 {
-  font-size: 13.5px;
+  font-size: 15px;
   margin: 14px 0 8px;
 }
 
@@ -614,7 +621,7 @@
 
 .job-card__experience {
   margin-top: 12px;
-  font-size: 13.5px;
+  font-size: 15px;
   color: var(--ink-soft);
 }
 
@@ -672,7 +679,7 @@
   justify-content: center;
   gap: 8px;
   background: var(--surface);
-  border-bottom: 1px solid rgba(148, 163, 184, 0.15);
+  border-bottom: 1px solid rgb(var(--tint) / 0.15);
   color: var(--accent-text);
 }
 
@@ -683,7 +690,7 @@
 .project-card__placeholder-text {
   font-size: 13px;
   font-weight: 600;
-  color: #94a3b8;
+  color: var(--ink-soft);
 }
 
 body {
@@ -699,7 +706,7 @@ body {
 }
 
 .modal {
-  color-scheme: dark;
+  color-scheme: inherit;
   overscroll-behavior: contain;
 }
 

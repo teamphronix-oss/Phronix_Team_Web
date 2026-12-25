@@ -18,7 +18,6 @@ const initialForm = {
   email: "",
   phone: "",
   projectType: "",
-  budget: "",
   timeline: "",
   contactMethod: "Email",
   message: "",
@@ -35,15 +34,6 @@ const projectTypes = [
   "Cloud & DevOps",
   "Custom Engineering",
   "General Inquiry",
-];
-
-const budgetRanges = [
-  "Under ₹50,000",
-  "₹50,000 – ₹1,00,000",
-  "₹1,00,000 – ₹3,00,000",
-  "₹3,00,000 – ₹5,00,000",
-  "₹5,00,000+",
-  "Not sure yet",
 ];
 
 const timelines = [
@@ -138,7 +128,6 @@ export default function Contact() {
       formData.append("phone", form.phone.trim());
       formData.append("subject", form.projectType || "General Inquiry");
       formData.append("projectType", form.projectType || "General Inquiry");
-      formData.append("budget", form.budget || "Flexible");
       formData.append("timeline", form.timeline || "Flexible");
       formData.append("contactMethod", form.contactMethod || "Email");
       formData.append("message", form.message.trim());
@@ -290,27 +279,8 @@ export default function Contact() {
                 </div>
               </div>
 
-              {/* Row 3: Budget + Timeline */}
+              {/* Row 3: Timeline + Preferred Contact Method */}
               <div className="contact-form__row">
-                <div className="contact-form__field">
-                  <label htmlFor="contact-budget">Budget Range</label>
-                  <div className="contact-select-wrap">
-                    <select
-                      id="contact-budget"
-                      value={form.budget}
-                      onChange={(e) => update("budget", e.target.value)}
-                    >
-                      <option value="">Select budget range</option>
-                      {budgetRanges.map((item) => (
-                        <option key={item} value={item}>
-                          {item}
-                        </option>
-                      ))}
-                    </select>
-                    <ChevronDown size={15} className="select-arrow" />
-                  </div>
-                </div>
-
                 <div className="contact-form__field">
                   <label htmlFor="contact-timeline">Timeline</label>
                   <div className="contact-select-wrap">
@@ -329,28 +299,27 @@ export default function Contact() {
                     <ChevronDown size={15} className="select-arrow" />
                   </div>
                 </div>
-              </div>
 
-              {/* Row 4: Preferred Contact Method */}
-              <div className="contact-form__field">
-                <label htmlFor="contact-method">Preferred Contact Method</label>
-                <div className="contact-select-wrap">
-                  <select
-                    id="contact-method"
-                    value={form.contactMethod}
-                    onChange={(e) => update("contactMethod", e.target.value)}
-                  >
-                    {contactMethods.map((item) => (
-                      <option key={item} value={item}>
-                        {item}
-                      </option>
-                    ))}
-                  </select>
-                  <ChevronDown size={15} className="select-arrow" />
+                <div className="contact-form__field">
+                  <label htmlFor="contact-method">Preferred Contact Method</label>
+                  <div className="contact-select-wrap">
+                    <select
+                      id="contact-method"
+                      value={form.contactMethod}
+                      onChange={(e) => update("contactMethod", e.target.value)}
+                    >
+                      {contactMethods.map((item) => (
+                        <option key={item} value={item}>
+                          {item}
+                        </option>
+                      ))}
+                    </select>
+                    <ChevronDown size={15} className="select-arrow" />
+                  </div>
                 </div>
               </div>
 
-              {/* Row 5: Message */}
+              {/* Row 4: Message */}
               <div className="contact-form__field">
                 <div className="field-top">
                   <label htmlFor="contact-message">
@@ -372,7 +341,7 @@ export default function Contact() {
                 )}
               </div>
 
-              {/* Row 6: Attach File */}
+              {/* Row 5: Attach File */}
               <div className="contact-form__field contact-form__field--file">
                 <label htmlFor="contact-file">
                   Attach File <span className="opt">(Optional)</span>

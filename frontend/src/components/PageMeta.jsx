@@ -3,16 +3,16 @@ import { useLocation } from "react-router-dom";
 
 const SITE_URL = "https://www.phronix.in";
 const HOME = {
-  title: "Phronix | Software, AI and Digital Marketing in Nashik",
+  title: "Phronix | Websites, Apps, Branding and Marketing in Nashik",
   description:
-    "Phronix builds websites, mobile apps, business software and AI automation, then helps them grow with SEO and paid ads. Based in Nashik, India.",
+    "Phronix builds websites, apps, business software and AI automation, and handles branding, video, social media and marketing. Based in Nashik, India.",
 };
 
 const PAGES = {
   "/": HOME,
   "/services": {
-    title: "Services and Pricing | Phronix",
-    description: "Websites, mobile apps, logo design, social media, product listing and AI chatbots, with price ranges for each service.",
+    title: "Our Services | Phronix",
+    description: "Websites, mobile apps, logo design, social media, video, product listing and AI chatbots, all from one team in Nashik.",
   },
   "/downloads": {
     title: "Our Work | Phronix",

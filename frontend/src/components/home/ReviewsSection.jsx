@@ -31,9 +31,9 @@ export default function ReviewsSection() {
   if (reviews.length === 0) return null;
 
   return (
-    <section className="section">
+    <section className="section section--soft">
       <div className="container">
-        <SectionHeading title="What clients say" />
+        <SectionHeading title="Clients, in their words" />
 
         <div className="grid grid--3">
           {reviews.map((review) => (

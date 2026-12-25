@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { ArrowUpRight } from "lucide-react";
 import DynamicIcon from "./DynamicIcon";
+import withoutPrices from "../utils/withoutPrices";
 
 // Splits tags that were pasted as one item ("AWS• HTML5") and drops repeats.
 const cleanTags = (tags) => [
@@ -8,9 +9,8 @@ const cleanTags = (tags) => [
 ];
 
 export default function ServiceCard({ service }) {
-  const description = service.description || service.shortDescription;
+  const description = withoutPrices(service.description || service.shortDescription);
   const tags = cleanTags(service.features || service.technologies || []);
-  const price = service.price_range || service.priceRange;
 
   return (
     <div className="card service-card service-card--minimal">
@@ -33,12 +33,6 @@ export default function ServiceCard({ service }) {
         )}
       </div>
       <div className="service-card__footer">
-        {price && (
-          <div className="service-card__price-badge">
-            <span className="service-card__price-label">Price range</span>
-            <span className="service-card__price-val">{price}</span>
-          </div>
-        )}
         <Link
           to="/contact"
           className="service-card__action-btn"

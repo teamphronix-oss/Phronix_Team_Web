@@ -5,9 +5,8 @@
 
 export const siteConfig = {
   companyName: "Phronix",
-  tagline: "Engineering Thought Into Software",
   shortDescription:
-    "Phronix is a software development and digital marketing agency in Nashik that builds custom web apps, mobile apps, and AI automation, then scales them with SEO and paid ads. One team carries the work from first prototype to launch and growth.",
+    "One team in Nashik for websites, apps, business software, AI automation, branding, video and marketing.",
 
   email: "teamphronix@gmail.com",
   phone: "+91 92724 71332",

@@ -4,14 +4,14 @@ const { email, phone, address, businessHours, whatsappNumber } = siteConfig;
 
 const LINKS = {
   contact: { to: "/contact", label: "Contact form" },
-  services: { to: "/services", label: "Services and prices" },
+  services: { to: "/services", label: "Our services" },
   work: { to: "/downloads", label: "See our work" },
   whatsapp: { href: `https://wa.me/${whatsappNumber}`, label: "WhatsApp" },
   email: { href: `mailto:${email}`, label: "Email us" },
 };
 
 export const GREETING = {
-  text: "Hi, I'm the Phronix assistant. Ask me about services, prices, our work, or how to reach the team.",
+  text: "Hi, I'm the Phronix assistant. Ask me about our services, our work, or how to reach the team.",
   links: [LINKS.services, LINKS.work, LINKS.contact],
 };
 
@@ -41,8 +41,8 @@ const TOPICS = [
   },
   {
     match: /\b(prices?|pricing|costs?|budget|rates?|quotes?|quotation|charges?|fees?|how much|packages?)\b/,
-    text: "It depends on the work. Each service has its own price range on the services page, and the team can give you an exact quote for free.",
-    links: [LINKS.services, LINKS.contact],
+    text: "Every project is quoted on its own, because it depends on what you need. Tell the team a little about it and they'll send you a free quote.",
+    links: [LINKS.contact, LINKS.whatsapp],
   },
   {
     match: /\b(contact|talk|call|e-?mails?|mail|reach|phone|number|whatsapp|human|person|meeting|appointment)\b/,
@@ -81,7 +81,7 @@ const TOPICS = [
   },
   {
     match: /\b(hi+|hello|hey|namaste|greetings|good (morning|afternoon|evening))\b/,
-    text: "Hello! What can I help you with: services, prices, or getting in touch?",
+    text: "Hello! What can I help you with: our services, our work, or getting in touch?",
     links: [LINKS.services, LINKS.contact],
   },
 ];
