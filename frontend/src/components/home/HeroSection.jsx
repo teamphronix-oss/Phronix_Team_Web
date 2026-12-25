@@ -1,155 +1,56 @@
-﻿import { Link } from "react-router-dom";
-import { ArrowRight, Sparkles, Code2, TrendingUp, Bot } from "lucide-react";
-import { Suspense, lazy, useCallback, useState } from "react";
-import siteConfig from "../../data/siteConfig";
-import ProjectIntakeModal from "./ProjectIntakeModal";
-import "../../styles/home/hero.css";
-import "../../styles/home/hero-pillars.css";
+import { Link } from "react-router-dom";
+import StartProjectButton from "../StartProjectButton";
+import sweeterJoy from "../../assets/projects/sweeter-joy.webp";
 
-// The 3D phoenix is heavy, so the text and buttons render without waiting for it.
-const ParticlePhoenix = lazy(() => import("./ParticlePhoenix"));
-
-const pillarTabs = [
-  {
-    key: "build",
-    label: "Build",
-    icon: Code2,
-    tagline: "Web · Mobile · Cloud · Backend",
-    mock: "code",
-  },
-  {
-    key: "grow",
-    label: "Grow",
-    icon: TrendingUp,
-    tagline: "SEO · Paid Ads · Brand · Content",
-    mock: "chart",
-  },
-  {
-    key: "automate",
-    label: "Automate",
-    icon: Bot,
-    tagline: "AI Chatbots · Workflow AI · Retrofits",
-    mock: "chat",
-  },
+const facts = [
+  { title: "Full source code ownership", text: "Everything we build is yours." },
+  { title: "1 month of free support", text: "Included after every launch." },
+  { title: "Quick replies", text: "Within one business day." },
+  { title: "Based in Nashik, India", text: "Mon – Sat, 10 AM – 7 PM IST." },
 ];
 
 export default function HeroSection() {
-  const [hasInteracted, setHasInteracted] = useState(false);
-  const [isIntakeOpen, setIsIntakeOpen] = useState(false);
-  const [activePillar, setActivePillar] = useState("build");
-
-  const handlePhoenixInteraction = useCallback(() => {
-    setHasInteracted(true);
-  }, []);
-
   return (
-    <>
-      <section className="hero hero--particle">
-        <div className="hero__ambient" />
-        <Suspense fallback={null}>
-          <ParticlePhoenix onInteraction={handlePhoenixInteraction} />
-        </Suspense>
-
+    <section className="hero">
+      <div className="container hero__inner">
         <div className="hero__content">
-          <div className="hero__eyebrow">
-            <span className="hero__eyebrow-dot" />
-            PHRONIX · SOFTWARE · MARKETING · GROWTH
-          </div>
-
-          <h1 className="hero__title">
-            Build what <span>comes next.</span>
-          </h1>
-
+          <h1>Websites, software and marketing from one team</h1>
           <p className="hero__lede">
-            {siteConfig.shortDescription}
+            Phronix is a software and digital marketing agency in Nashik. We build websites,
+            apps and business software, then help customers find them.
           </p>
-
           <div className="hero__actions">
-            <button
-              type="button"
-              onClick={() => setIsIntakeOpen(true)}
-              className="hero__button hero__button--primary"
-            >
-              Start a project <ArrowRight size={16} />
-            </button>
-
-            <Link to="/downloads" className="hero__button hero__button--ghost">
-              Explore our work
+            <StartProjectButton />
+            <Link to="/downloads" className="btn btn--outline">
+              See our work
             </Link>
           </div>
-
-          <div className="hero__pillars">
-            <div className="hero__pillars-tabs" role="tablist" aria-label="What we do">
-              {pillarTabs.map((p) => {
-                const Icon = p.icon;
-                return (
-                  <button
-                    key={p.key}
-                    type="button"
-                    role="tab"
-                    aria-selected={activePillar === p.key}
-                    className={`hero__pillar-tab ${
-                      activePillar === p.key ? "hero__pillar-tab--active" : ""
-                    }`}
-                    onClick={() => setActivePillar(p.key)}
-                  >
-                    <Icon size={14} strokeWidth={2} />
-                    <span>{p.label}</span>
-                  </button>
-                );
-              })}
-            </div>
-
-            {pillarTabs
-              .filter((p) => p.key === activePillar)
-              .map((p) => (
-                <div className="hero__pillar-panel" key={p.key}>
-                  <div className={`hero__pillar-mock hero__pillar-mock--${p.mock}`}>
-                    {p.mock === "code" && (
-                      <>
-                        <span className="hero__pillar-mock-line hero__pillar-mock-line--a" />
-                        <span className="hero__pillar-mock-line hero__pillar-mock-line--b" />
-                        <span className="hero__pillar-mock-line hero__pillar-mock-line--c" />
-                      </>
-                    )}
-                    {p.mock === "chart" && (
-                      <>
-                        <span className="hero__pillar-bar" style={{ height: "40%" }} />
-                        <span className="hero__pillar-bar" style={{ height: "65%" }} />
-                        <span className="hero__pillar-bar" style={{ height: "50%" }} />
-                        <span className="hero__pillar-bar" style={{ height: "85%" }} />
-                        <span className="hero__pillar-bar" style={{ height: "70%" }} />
-                      </>
-                    )}
-                    {p.mock === "chat" && (
-                      <>
-                        <span className="hero__pillar-bubble hero__pillar-bubble--in">
-                          How do I track my order?
-                        </span>
-                        <span className="hero__pillar-bubble hero__pillar-bubble--out">
-                          It shipped today – here's your live tracking link.
-                        </span>
-                      </>
-                    )}
-                  </div>
-                  <p className="hero__pillar-tagline">{p.tagline}</p>
-                </div>
-              ))}
-          </div>
-
-          <div className="hero__meta">  
-            <span><Sparkles size={13} /> AI-first thinking</span>
-            <span>Full source code ownership</span>
-            <span>1 month free support</span>
-            <span>Based in Nashik, India</span>
-          </div>
         </div>
-      </section>
 
-      <ProjectIntakeModal
-        isOpen={isIntakeOpen}
-        onClose={() => setIsIntakeOpen(false)}
-      />
-    </>
+        <Link to="/downloads#sweeterjoy" className="hero__shot">
+          <img
+            src={sweeterJoy}
+            alt="Homepage of Sweeter Joy, a homemade chocolate brand"
+            width="1200"
+            height="675"
+          />
+          <span className="hero__shot-caption">
+            <strong>Sweeter Joy</strong>
+            <span>Website for a chocolate brand in Nashik</span>
+          </span>
+        </Link>
+      </div>
+
+      <div className="container">
+        <ul className="hero__facts">
+          {facts.map((fact) => (
+            <li key={fact.title}>
+              <strong>{fact.title}</strong>
+              <span>{fact.text}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
   );
 }

@@ -1,10 +1,9 @@
-﻿import { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { Instagram, ArrowUpRight } from "lucide-react";
 
 import SectionHeading from "../components/SectionHeading";
 import SecureDownloadCard from "../components/SecureDownloadCard";
 import YouTubeCard from "../components/YouTubeCard";
-import Seam from "../components/Seam";
 import AccountNotice from "../components/AccountNotice";
 import siteConfig from "../data/siteConfig";
 import staticYoutubeVideos from "../data/youtube";
@@ -30,6 +29,7 @@ export default function Projects() {
   // Student download projects state
   const [studentDownloads, setStudentDownloads] = useState([]);
   const [studentLoading, setStudentLoading] = useState(true);
+  const [studentFailed, setStudentFailed] = useState(false);
 
   // YouTube videos state
   const [youtubeVideos, setYoutubeVideos] = useState(staticYoutubeVideos);
@@ -38,11 +38,17 @@ export default function Projects() {
     let mounted = true;
 
     fetch(`${API}/downloads/student`)
-      .then((res) => res.json())
+      .then((res) => {
+        if (!res.ok) throw new Error(`Server replied ${res.status}`);
+        return res.json();
+      })
       .then((data) => {
         if (mounted) setStudentDownloads(data.downloads || []);
       })
-      .catch((err) => console.error("Failed to load student downloads:", err))
+      .catch((err) => {
+        console.error("Failed to load student downloads:", err);
+        if (mounted) setStudentFailed(true);
+      })
       .finally(() => {
         if (mounted) setStudentLoading(false);
       });
@@ -78,7 +84,7 @@ export default function Projects() {
       {/* ─────────────────────────────────────────── */}
       <div className="container section">
         <SectionHeading
-          eyebrow="Student Resources"
+          as="h1"
           title="Student project downloads"
           description="Send a request and we'll take you to WhatsApp to confirm the details and any payment. Once approved, our team sends you a one-time download link."
         />
@@ -107,19 +113,20 @@ export default function Projects() {
 
         {!studentLoading && studentDownloads.length === 0 && (
           <div className="empty-state-wrap">
-            <p className="empty-state">No student project downloads available right now.</p>
+            <p className="empty-state">
+              {studentFailed
+                ? "We couldn't load the downloads. Please refresh the page."
+                : "No student project downloads available right now."}
+            </p>
           </div>
         )}
       </div>
-
-      <Seam />
 
       {/* ─────────────────────────────────────────── */}
       {/* YouTube */}
       {/* ─────────────────────────────────────────── */}
       <div className="container section">
         <SectionHeading
-          eyebrow="Video"
           title="From the Phronix channel"
           description="Product demos and practical advice for growing a business online."
         />

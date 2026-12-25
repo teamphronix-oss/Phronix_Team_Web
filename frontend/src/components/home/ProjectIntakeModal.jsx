@@ -178,7 +178,7 @@ export default function ProjectIntakeModal({ isOpen, onClose }) {
           close();
         }
       }}
-      data-lenis-prevent
+     
       aria-modal="true"
       role="dialog"
     >

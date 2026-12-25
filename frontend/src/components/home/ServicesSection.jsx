@@ -1,76 +1,58 @@
-﻿import { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { ArrowUpRight, Check } from "lucide-react";
-import SectionHeading from "../../components/SectionHeading";
-import ServiceCard from "../../components/ServiceCard";
-import CardCarousel from "../../components/CardCarousel";
+import { ArrowRight } from "lucide-react";
+import SectionHeading from "../SectionHeading";
 import staticServices from "../../data/services";
-import "../../styles/home/services.css";
+import siteConfig from "../../data/siteConfig";
 
-const API = import.meta.env.VITE_API_URL || "http://localhost:5000/api";
+const pillars = [
+  { key: "build", title: "Build", text: "Websites, apps, business software and design." },
+  { key: "grow", title: "Grow", text: "Marketing that helps customers find you and buy." },
+  { key: "automate", title: "Automate", text: "AI agents and chatbots that take over repetitive work." },
+];
 
 export default function ServicesSection() {
   const [services, setServices] = useState(staticServices);
 
   useEffect(() => {
-    async function loadServices() {
-      try {
-        const response = await fetch(`${API}/services`);
-
-        if (!response.ok) {
-          throw new Error("Failed to load services");
-        }
-
-        const data = await response.json();
-        if (data.services && data.services.length > 0) {
-          setServices(data.services);
-        }
-      } catch (error) {
-        console.error("Home services API error:", error);
-      }
-    }
-
-    loadServices();
+    fetch(`${siteConfig.apiBaseUrl}/services`)
+      .then((res) => {
+        if (!res.ok) throw new Error(`Failed to load services: ${res.status}`);
+        return res.json();
+      })
+      .then((data) => {
+        if (data.services?.length > 0) setServices(data.services);
+      })
+      .catch((err) => console.error(err));
   }, []);
 
   return (
-    <>
-      <section className="section section--soft section--space">
-        <div className="container">
-          <SectionHeading
-            eyebrow="What We Do"
-            title="Services built around real product needs"
-            description="From the first prototype to the campaign that fills it: full-stack engineering, AI integration and marketing from one team."
-          />
+    <section className="section section--soft">
+      <div className="container">
+        <SectionHeading
+          title="What we do"
+          description="Hire us for one piece or the whole job. Every service has a price range you can see up front."
+        />
 
-          <CardCarousel interval={4000}>
-            {services.map((service) => (
-              <ServiceCard key={service.id} service={service} />
-            ))}
-          </CardCarousel>
-
-          <div className="services-cta-wrap">
-            <Link to="/services" className="services-more-btn">
-              <span>See All Services</span>
-              <ArrowUpRight size={15} />
-            </Link>
-          </div>
-
-          <div className="trust-bar">
-            <span className="trust-bar__item">
-              <Check size={16} /> Full Source Code Ownership
-            </span>
-
-            <span className="trust-bar__item">
-              <Check size={16} /> 1 Month Free Support After Launch
-            </span>
-
-            <span className="trust-bar__item">
-              <Check size={16} /> Direct Access to Your Engineers
-            </span>
-          </div>
+        <div className="grid grid--3">
+          {pillars.map((pillar) => (
+            <div className="card pillar-card" key={pillar.key}>
+              <h3>{pillar.title}</h3>
+              <p>{pillar.text}</p>
+              <ul>
+                {services
+                  .filter((service) => service.pillar === pillar.key)
+                  .map((service) => (
+                    <li key={service.id}>{service.name}</li>
+                  ))}
+              </ul>
+              <Link to={`/services#${pillar.key}`} className="text-link">
+                See prices <ArrowRight size={16} />
+              </Link>
+            </div>
+          ))}
         </div>
-      </section>
-    </>
+      </div>
+    </section>
   );
 }

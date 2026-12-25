@@ -1,5 +1,5 @@
 .privacy-policy {
-  background: #000000;
+  background: var(--bg);
   color: #ffffff;
   min-height: 100vh;
 }
@@ -7,7 +7,7 @@
 .privacy-policy__container {
   max-width: 780px;
   margin: 0 auto;
-  padding: 80px 24px 110px;
+  padding: 64px 24px 96px;
 }
 
 .privacy-policy__header {
@@ -18,8 +18,7 @@
   display: inline-block;
   font-size: 0.75rem;
   font-weight: 600;
-  letter-spacing: 0.05em;
-  color: #2dd4bf;
+  color: var(--accent-text);
   margin-bottom: 12px;
 }
 
@@ -40,7 +39,7 @@
   font-size: 1.05rem;
   line-height: 1.7;
   color: #d1d5db;
-  border-left: 2px solid #14b8a6;
+  border-left: 2px solid var(--accent);
   padding-left: 20px;
   margin-bottom: 56px;
 }
@@ -61,15 +60,14 @@
   flex-shrink: 0;
   font-size: 0.85rem;
   font-weight: 600;
-  color: #14b8a6;
+  color: var(--accent-text);
   opacity: 0.6;
 }
 
 .privacy-policy .privacy-policy__section h2 {
   font-size: 1.15rem;
   font-weight: 600;
-  letter-spacing: 0.02em;
-  color: #2dd4bf !important;
+  color: var(--ink);
   margin: 0 0 16px;
 }
 
@@ -95,14 +93,14 @@
 .privacy-policy__section--contact a {
   display: inline-block;
   font-size: 0.95rem;
-  color: #22d3ee;
+  color: var(--accent-text);
   text-decoration: none;
   transition: color 0.2s ease;
   margin-bottom: 8px;
 }
 
 .privacy-policy__section--contact a:hover {
-  color: #5eead4;
+  color: var(--accent-text);
 }
 
 .privacy-policy__address {

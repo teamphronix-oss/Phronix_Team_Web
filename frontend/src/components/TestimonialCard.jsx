@@ -1,11 +1,10 @@
-import { Star, Quote } from "lucide-react";
+import { Star } from "lucide-react";
 
 import { sizedImage } from "../utils/images";
 
 export default function TestimonialCard({ testimonial }) {
   return (
     <div className="card testimonial-card">
-      <Quote size={26} className="testimonial-card__quote" />
       <p className="testimonial-card__feedback">&ldquo;{testimonial.feedback}&rdquo;</p>
       {testimonial.rating && (
         <div className="testimonial-card__stars" aria-label={`${testimonial.rating} out of 5 stars`}>

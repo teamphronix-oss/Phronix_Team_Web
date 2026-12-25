@@ -1,4 +1,4 @@
-﻿import { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import SectionHeading from "../components/SectionHeading";
 import TestimonialCard from "../components/TestimonialCard";
 import siteConfig from "../data/siteConfig";
@@ -36,7 +36,7 @@ export default function Clients() {
     <div className="page-head-section section">
       <div className="container">
         <SectionHeading
-          eyebrow="Clients & Testimonials"
+          as="h1"
           title="Trusted by teams who've shipped with us"
           description="A few words from the people we've built for."
         />

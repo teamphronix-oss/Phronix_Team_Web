@@ -6,7 +6,6 @@ export default function PrivacyPolicy() {
     <section className="section privacy-policy">
       <div className="container privacy-policy__container">
         <div className="privacy-policy__header">
-          <span className="eyebrow">Legal</span>
           <h1>Privacy Policy</h1>
           <p className="privacy-policy__updated">
             Last updated: September 12, 2026

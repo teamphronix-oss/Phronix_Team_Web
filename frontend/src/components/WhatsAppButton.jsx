@@ -1,4 +1,4 @@
-﻿import siteConfig from "../data/siteConfig";
+import siteConfig from "../data/siteConfig";
 
 // Floating WhatsApp CTA   matching Phronix dark glassmorphism theme
 export default function WhatsAppButton() {
@@ -13,7 +13,6 @@ export default function WhatsAppButton() {
       rel="noopener noreferrer"
       className="whatsapp-fab"
       aria-label="Chat with Phronix on WhatsApp"
-      data-cursor-label="WhatsApp"
     >
       <span className="whatsapp-fab__label">Chat on WhatsApp</span>
       {/* Official WhatsApp insignia */}

@@ -1,9 +1,10 @@
+import "./index.css";
+import "./styles/navbar.css";
+import "./styles/layout.css";
 import React from "react";
 import ReactDOM from "react-dom/client";
 import { BrowserRouter } from "react-router-dom";
 import App from "./App.jsx";
-import "./index.css";
-import "./styles/layout.css";
 
 // After a new version goes live, pages still open in a browser ask for files
 // that no longer exist. Reload once to pick up the new version.

@@ -117,7 +117,7 @@ function ApplyModal({ jobTitle, onClose }) {
   };
 
   return (
-    <div className="modal-overlay" data-lenis-prevent>
+    <div className="modal-overlay">
       <div
         className="modal apply-modal"
         ref={dialogRef}
@@ -227,7 +227,7 @@ function ApplyModal({ jobTitle, onClose }) {
 
               <button
                 type="submit"
-                className="btn btn--primary apply-form__submit"
+                className="btn btn--gold apply-form__submit"
                 disabled={status === "submitting"}
               >
                 {status === "submitting" ? (

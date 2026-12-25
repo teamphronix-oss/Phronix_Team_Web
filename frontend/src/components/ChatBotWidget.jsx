@@ -13,13 +13,6 @@ export default function ChatBotWidget() {
   const [isTyping, setIsTyping] = useState(false);
   const listRef = useRef(null);
 
-  // Allow other components (e.g. the floating dock) to open the bot globally.
-  useEffect(() => {
-    const openHandler = () => setIsOpen(true);
-    window.addEventListener("phronix:open-chatbot", openHandler);
-    return () => window.removeEventListener("phronix:open-chatbot", openHandler);
-  }, []);
-
   useEffect(() => {
     if (listRef.current) {
       listRef.current.scrollTop = listRef.current.scrollHeight;
@@ -51,13 +44,12 @@ export default function ChatBotWidget() {
         className="chatbot-fab"
         onClick={() => setIsOpen((v) => !v)}
         aria-label={isOpen ? "Close chat" : "Ask a question"}
-        data-cursor-label="Ask"
       >
         {isOpen ? <X size={22} /> : <MessageCircleQuestion size={24} />}
       </button>
 
       {isOpen && (
-        <div className="chatbot-panel" role="dialog" aria-label="Phronix assistant" data-lenis-prevent>
+        <div className="chatbot-panel" role="dialog" aria-label="Phronix assistant">
           <div className="chatbot-panel__header">
             <div className="chatbot-panel__title">
               <Sparkles size={15} />

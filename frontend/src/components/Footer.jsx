@@ -13,7 +13,7 @@ export default function Footer() {
       <div className="container footer__grid">
         <div className="footer__brand">
           <div className="navbar__logo">
-            <img src={phronixLogo} alt="" className="navbar__mark navbar__mark--img" />
+            <img src={phronixLogo} alt="" className="navbar__mark" />
             <span>{siteConfig.companyName}</span>
           </div>
           <p>{siteConfig.shortDescription}</p>
@@ -58,33 +58,33 @@ export default function Footer() {
         </div>
 
         <div className="footer__col">
-          <h4>Quick Links</h4>
+          <h4>Company</h4>
           <ul>
-            <li><Link to="/">Home</Link></li>
-            <li><Link to="/downloads">Projects</Link></li>
-            <li><Link to="/team">Our Team</Link></li>
-            <li><Link to="/ongoing-projects">Ongoing Projects</Link></li>
-            <li><Link to="/privacy-policy">Privacy Policy</Link></li>
-            <li><Link to="/terms">Terms and Conditions</Link></li>
-            <li><Link to="/contact">Contact</Link></li>
+            <li><Link to="/downloads">Our work</Link></li>
+            <li><Link to="/clients">Reviews</Link></li>
+            <li><Link to="/team">About and team</Link></li>
             <li><Link to="/careers">Careers</Link></li>
-            <li><Link to="/login">{user ? "Your Account" : "Sign In"}</Link></li>
+            <li><Link to="/contact">Contact</Link></li>
+            <li><Link to="/projects">Student resources</Link></li>
+            <li><Link to="/privacy-policy">Privacy policy</Link></li>
+            <li><Link to="/terms">Terms and conditions</Link></li>
+            <li><Link to="/login">{user ? "Your account" : "Sign in"}</Link></li>
           </ul>
         </div>
 
         <div className="footer__col">
           <h4>Services</h4>
           <ul>
-            <li><Link to="/services#build">Websites & Software</Link></li>
-            <li><Link to="/services#build">Logo Design & Video</Link></li>
-            <li><Link to="/services#grow">Social Media & Marketing</Link></li>
-            <li><Link to="/services#automate">AI Agents & Chatbots</Link></li>
-            <li><Link to="/services">All Services</Link></li>
+            <li><Link to="/services#build">Websites and software</Link></li>
+            <li><Link to="/services#build">Logo design and video</Link></li>
+            <li><Link to="/services#grow">Social media and marketing</Link></li>
+            <li><Link to="/services#automate">AI agents and chatbots</Link></li>
+            <li><Link to="/services">All services</Link></li>
           </ul>
         </div>
 
         <div className="footer__col">
-          <h4>Get in Touch</h4>
+          <h4>Get in touch</h4>
           <ul className="footer__contact">
             <li>
               <Mail size={16} />

@@ -25,7 +25,7 @@ export default function ServiceCard({ service }) {
         {tags.length > 0 && (
           <div className="service-card__tags">
             {tags.map((f) => (
-              <span className="service-card__tag" key={f}>
+              <span className="tag" key={f}>
                 {f}
               </span>
             ))}
@@ -42,7 +42,6 @@ export default function ServiceCard({ service }) {
         <Link
           to="/contact"
           className="service-card__action-btn"
-          data-cursor-label="Inquire"
         >
           <span>Get Started</span>
           <ArrowUpRight size={15} />

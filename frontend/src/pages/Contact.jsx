@@ -174,24 +174,12 @@ export default function Contact() {
     <div className="page-head-section section contact-page">
       <div className="container contact-container">
         <div className="contact-split-layout">
-          {/* =====================================================
-              LEFT SIDE: Clean, Atmospheric & Inspiring Heading
-          ====================================================== */}
           <div className="contact-left">
-            <div className="contact-badge">
-              <span className="contact-badge__dot" />
-              <span>START A CONVERSATION</span>
-            </div>
-
-            <h1 className="contact-title">
-              Let’s build <br />
-              <span>something amazing.</span>
-            </h1>
+            <h1 className="contact-title">Tell us about your project</h1>
 
             <p className="contact-desc">
-              Have an ambitious vision, need custom software engineered, or want
-              to accelerate your digital product? We’re ready to turn your
-              ideas into production-grade software.
+              Send us a few details and we’ll reply with next steps. If you’re not
+              sure what you need yet, that’s fine. Describe the problem instead.
             </p>
 
             <div className="contact-perks">
@@ -206,9 +194,6 @@ export default function Contact() {
             </div>
           </div>
 
-          {/* =====================================================
-              RIGHT SIDE: Seamless & Minimal Glass Form
-          ====================================================== */}
           <div className="contact-right">
             <form
               className="contact-form-glass"

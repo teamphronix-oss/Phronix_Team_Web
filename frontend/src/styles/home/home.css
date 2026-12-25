@@ -1,0 +1,123 @@
+.hero { padding: 80px 0 0; }
+
+.hero__inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  align-items: center;
+  gap: 56px;
+}
+
+.hero__lede {
+  max-width: 48ch;
+  margin-top: 20px;
+  color: var(--ink-soft);
+  font-size: 18px;
+}
+
+.hero__actions,
+.cta__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.hero__actions { margin-top: 32px; }
+
+.hero__shot {
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.hero__shot img {
+  width: 100%;
+  height: auto;
+}
+
+.hero__shot-caption {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 12px;
+  padding: 14px 18px;
+  border-top: 1px solid var(--line);
+  font-size: 14px;
+}
+
+.hero__shot-caption span { color: var(--ink-soft); }
+
+.hero__facts {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px;
+  margin-top: 72px;
+  padding: 28px 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.hero__facts strong,
+.hero__facts span { display: block; }
+.hero__facts strong { font-size: 15px; font-weight: 600; }
+.hero__facts span { margin-top: 2px; color: var(--ink-soft); font-size: 14px; }
+
+.work-card {
+  padding: 0;
+  overflow: hidden;
+}
+
+.work-card img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+}
+
+.work-card__body { padding: 22px 24px 26px; }
+.work-card__category { color: var(--ink-faint); font-size: 14px; }
+.work-card h3 { margin-top: 4px; font-size: 19px; }
+.work-card p { margin-top: 8px; color: var(--ink-soft); font-size: 15px; }
+
+.pillar-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.pillar-card h3 { font-size: 20px; }
+.pillar-card p { margin-top: 8px; color: var(--ink-soft); font-size: 15px; }
+
+.pillar-card ul {
+  flex: 1;
+  margin-top: 20px;
+  border-top: 1px solid var(--line);
+}
+
+.pillar-card li {
+  padding: 11px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 15px;
+}
+
+.pillar-card .text-link { margin-top: 20px; }
+
+.cta__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+}
+
+.cta h2 { font-size: clamp(26px, 3vw, 36px); }
+.cta p { max-width: 52ch; margin-top: 12px; color: var(--ink-soft); font-size: 17px; }
+
+@media (max-width: 900px) {
+  .hero { padding-top: 48px; }
+  .hero__inner { grid-template-columns: minmax(0, 1fr); gap: 40px; }
+  .hero__facts { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 48px; }
+  .cta__inner { flex-direction: column; align-items: flex-start; }
+}
+
+@media (max-width: 480px) {
+  .hero__actions .btn,
+  .cta__actions,
+  .cta__actions .btn { width: 100%; }
+}

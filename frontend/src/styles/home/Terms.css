@@ -1,5 +1,5 @@
 .terms {
-  background: #000000;
+  background: var(--bg);
   color: #ffffff;
   min-height: 100vh;
 }
@@ -7,7 +7,7 @@
 .terms__wrap {
   max-width: 760px;
   margin: 0 auto;
-  padding: 80px 24px 110px;
+  padding: 64px 24px 96px;
 }
 
 .terms__title {
@@ -17,10 +17,7 @@
 }
 
 .terms__title-accent {
-  background: linear-gradient(90deg, #22d3ee, #14b8a6);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  color: inherit;
 }
 
 .terms__updated {
@@ -33,7 +30,7 @@
   font-size: 1.05rem;
   line-height: 1.7;
   color: #d1d5db;
-  border-left: 2px solid #14b8a6;
+  border-left: 2px solid var(--accent);
   padding-left: 20px;
   margin-bottom: 56px;
 }
@@ -51,8 +48,7 @@
 .terms__section-title {
   font-size: 1.15rem;
   font-weight: 600;
-  letter-spacing: 0.02em;
-  color: #2dd4bf;
+  color: var(--accent-text);
   margin: 0 0 16px;
 }
 
@@ -93,7 +89,7 @@
 }
 
 .terms__contact svg {
-  color: #22d3ee;
+  color: var(--accent-text);
   flex-shrink: 0;
   margin-top: 2px;
 }
@@ -105,17 +101,11 @@
 }
 
 .terms__contact a:hover {
-  color: #5eead4;
+  color: var(--accent-text);
 }
 
 .terms__gst {
   padding-left: 26px;
-}
-
-.terms__footer {
-  font-size: 0.75rem;
-  color: #6b7280;
-  margin-top: 64px;
 }
 
 @media (max-width: 560px) {

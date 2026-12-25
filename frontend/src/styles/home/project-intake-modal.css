@@ -1,15 +1,8 @@
-/* ─────────────────────────────────────────────────────────────
-   Phronix Minimalist Project Intake Modal
-   Ultra-clean, serene dark glassmorphism & minimal cognitive load
-   ───────────────────────────────────────────────────────────── */
-
 .intake-backdrop {
   position: fixed;
   inset: 0;
   z-index: 9999;
-  background: rgba(2, 6, 15, 0.82);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
+  background: rgba(4, 8, 16, 0.75);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -29,11 +22,10 @@
   width: 100%;
   max-width: 520px;
   max-height: 90vh;
-  background: #060d1a;
+  background: var(--bg-soft);
   border: 1px solid rgba(255, 255, 255, 0.09);
-  border-radius: 20px;
-  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.8),
-              0 0 40px rgba(14, 165, 233, 0.08);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-soft);
   display: flex;
   flex-direction: column;
   overflow: hidden;
@@ -46,7 +38,6 @@
   transform: scale(1) translateY(0);
 }
 
-/* Minimal Top Progress Line */
 .intake-progress-bar {
   width: 100%;
   height: 3px;
@@ -57,11 +48,10 @@
 
 .intake-progress-fill {
   height: 100%;
-  background: linear-gradient(90deg, #0ea5e9, #38bdf8, #2dd4bf);
+  background: var(--accent);
   transition: width 0.3s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-/* Modal Header */
 .intake-modal__header {
   padding: 24px 28px 16px;
   display: flex;
@@ -71,11 +61,8 @@
 }
 
 .intake-step-tag {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  color: #38bdf8;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  font-size: 13px;
+  color: var(--accent-text);
   margin-bottom: 4px;
 }
 
@@ -83,7 +70,6 @@
   font-size: 20px;
   font-weight: 600;
   color: #ffffff;
-  letter-spacing: -0.02em;
   margin: 0;
 }
 
@@ -114,7 +100,6 @@
   border-color: rgba(255, 255, 255, 0.2);
 }
 
-/* Modal Body */
 .intake-modal__body {
   padding: 8px 28px 24px;
   overflow-y: auto;
@@ -124,7 +109,6 @@
   gap: 18px;
 }
 
-/* Clean Input Fields */
 .intake-field {
   display: flex;
   flex-direction: column;
@@ -132,7 +116,7 @@
 }
 
 .intake-field__label {
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 500;
   color: #94a3b8;
   display: flex;
@@ -143,7 +127,7 @@
   width: 100%;
   background: rgba(255, 255, 255, 0.03);
   border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 10px;
+  border-radius: var(--radius-sm);
   padding: 10px 14px;
   color: #ffffff;
   font-size: 13.5px;
@@ -152,14 +136,14 @@
 }
 
 .intake-input::placeholder {
-  color: rgba(148, 163, 184, 0.4);
+  color: var(--ink-faint);
 }
 
 .intake-input:focus {
   outline: none;
-  border-color: #38bdf8;
-  background: rgba(14, 165, 233, 0.05);
-  box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.15);
+  border-color: var(--accent);
+  background: rgba(148, 163, 184, 0.05);
+  box-shadow: 0 0 0 3px var(--accent-soft);
 }
 
 .intake-input.has-error {
@@ -168,11 +152,10 @@
 }
 
 .intake-error-msg {
-  font-size: 11px;
+  font-size: 13px;
   color: #f87171;
 }
 
-/* Clean 1-Tap Pills */
 .intake-pills-row {
   display: flex;
   flex-wrap: wrap;
@@ -182,10 +165,10 @@
 .intake-pill-btn {
   background: rgba(255, 255, 255, 0.03);
   border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 8px;
+  border-radius: var(--radius-sm);
   padding: 7px 12px;
   color: #cbd5e1;
-  font-size: 12.5px;
+  font-size: 13px;
   font-weight: 500;
   cursor: pointer;
   transition: all 0.15s ease;
@@ -199,19 +182,17 @@
 }
 
 .intake-pill-btn.is-selected {
-  background: rgba(14, 165, 233, 0.15);
-  border-color: #38bdf8;
+  background: var(--accent-soft);
+  border-color: var(--accent);
   color: #ffffff;
-  box-shadow: 0 0 12px rgba(14, 165, 233, 0.2);
 }
 
-/* Phase 3: Minimal Scheduler */
 .cal-info-badge {
-  background: rgba(14, 165, 233, 0.08);
-  border: 1px solid rgba(56, 189, 248, 0.2);
-  border-radius: 8px;
+  background: rgba(148, 163, 184, 0.08);
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  border-radius: var(--radius-sm);
   padding: 10px 14px;
-  font-size: 12px;
+  font-size: 13px;
   color: #e2e8f0;
   display: flex;
   align-items: center;
@@ -227,7 +208,7 @@
 .cal-day-chip {
   background: rgba(255, 255, 255, 0.03);
   border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 8px;
+  border-radius: var(--radius-sm);
   padding: 8px 4px;
   display: flex;
   flex-direction: column;
@@ -240,26 +221,23 @@
 
 .cal-day-chip:hover {
   background: rgba(255, 255, 255, 0.08);
-  border-color: rgba(56, 189, 248, 0.25);
+  border-color: rgba(148, 163, 184, 0.24);
   color: #ffffff;
 }
 
 .cal-day-chip.is-selected {
-  background: rgba(14, 165, 233, 0.18);
-  border-color: #38bdf8;
+  background: var(--accent-soft);
+  border-color: var(--accent);
   color: #ffffff;
-  box-shadow: 0 0 12px rgba(14, 165, 233, 0.25);
 }
 
 .cal-day-chip-name {
-  font-size: 10px;
-  font-family: var(--font-mono);
+  font-size: 13px;
   color: #94a3b8;
-  text-transform: uppercase;
 }
 
 .cal-day-chip.is-selected .cal-day-chip-name {
-  color: #38bdf8;
+  color: var(--accent-text);
 }
 
 .cal-day-chip-num {
@@ -276,10 +254,9 @@
 .cal-slot-chip {
   background: rgba(255, 255, 255, 0.03);
   border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 8px;
+  border-radius: var(--radius-sm);
   padding: 8px 6px;
-  font-size: 12px;
-  font-family: var(--font-mono);
+  font-size: 13px;
   color: #cbd5e1;
   cursor: pointer;
   transition: all 0.15s ease;
@@ -288,19 +265,17 @@
 
 .cal-slot-chip:hover {
   background: rgba(255, 255, 255, 0.08);
-  border-color: rgba(56, 189, 248, 0.25);
+  border-color: rgba(148, 163, 184, 0.24);
   color: #ffffff;
 }
 
 .cal-slot-chip.is-selected {
-  background: #38bdf8;
-  border-color: #38bdf8;
-  color: #030712;
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
   font-weight: 600;
-  box-shadow: 0 0 14px rgba(56, 189, 248, 0.4);
 }
 
-/* Modal Footer */
 .intake-modal__footer {
   padding: 14px 28px 20px;
   display: flex;
@@ -315,7 +290,7 @@
   justify-content: center;
   gap: 6px;
   padding: 9px 18px;
-  border-radius: 8px;
+  border-radius: var(--radius-sm);
   font-size: 13px;
   font-weight: 500;
   cursor: pointer;
@@ -335,20 +310,16 @@
 }
 
 .intake-action-btn--primary {
-  background: #38bdf8;
-  border: 1px solid #38bdf8;
-  color: #030712;
+  background: var(--accent);
+  border: 1px solid var(--accent);
+  color: #fff;
   font-weight: 600;
-  box-shadow: 0 2px 12px rgba(56, 189, 248, 0.3);
 }
 
 .intake-action-btn--primary:hover {
-  background: #7dd3fc;
-  box-shadow: 0 4px 18px rgba(56, 189, 248, 0.5);
-  transform: translateY(-1px);
+  background: var(--accent-hover);
 }
 
-/* Confirmation Screen */
 .intake-confirm-screen {
   padding: 24px 0;
   display: flex;
@@ -362,22 +333,21 @@
   width: 52px;
   height: 52px;
   border-radius: 50%;
-  background: rgba(45, 212, 191, 0.12);
-  border: 1.5px solid #2dd4bf;
+  background: rgba(148, 163, 184, 0.12);
+  border: 1.5px solid var(--accent);
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #2dd4bf;
-  box-shadow: 0 0 24px rgba(45, 212, 191, 0.3);
+  color: var(--accent-text);
 }
 
 .intake-confirm-card {
   width: 100%;
   background: rgba(255, 255, 255, 0.03);
   border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 10px;
+  border-radius: var(--radius-sm);
   padding: 12px 16px;
-  font-size: 12.5px;
+  font-size: 13px;
   color: #cbd5e1;
   display: flex;
   flex-direction: column;
@@ -388,17 +358,21 @@
 @media (max-width: 560px) {
   .intake-modal {
     max-height: 94vh;
-    border-radius: 16px;
+    border-radius: var(--radius);
   }
+
   .intake-modal__header {
     padding: 20px 20px 12px;
   }
+
   .intake-modal__body {
     padding: 8px 20px 18px;
   }
+
   .intake-modal__footer {
     padding: 12px 20px 16px;
   }
+
   .cal-slots-row {
     grid-template-columns: repeat(2, 1fr);
   }

@@ -1,7 +1,6 @@
-﻿import { useEffect, useState } from "react";
-import SectionHeading from "../../components/SectionHeading";
-import siteConfig from "../../data/siteConfig";
-import "../../styles/home/about.css";
+import { useEffect, useState } from "react";
+import SectionHeading from "./SectionHeading";
+import siteConfig from "../data/siteConfig";
 
 const defaultTitle = "A small studio, deliberately.";
 const defaultDescription =
@@ -10,25 +9,21 @@ const defaultDescription =
 const defaultPoints = [
   {
     id: "p1",
-    eyebrow: "PHX / 01",
     title: "Product-first thinking",
     description: "We ask what the software needs to do before we ask what stack to use.",
   },
   {
     id: "p2",
-    eyebrow: "PHX / 02",
     title: "Direct access",
     description: "No hand-offs mid-project. The people who scope it, build it.",
   },
   {
     id: "p3",
-    eyebrow: "PHX / 03",
     title: "Marketing that compounds",
     description: "SEO, paid, content, and brand work built to grow the product we just shipped – not a bolt-on afterthought.",
   },
   {
     id: "p4",
-    eyebrow: "PHX / 04",
     title: "Built to last",
     description: "Clean, documented, maintainable code – because we often maintain it too.",
   },
@@ -59,25 +54,18 @@ export default function AboutSection() {
   }, []);
 
   return (
-    <>
-      <section className="section">
-        <div className="container about__grid">
-          <SectionHeading
-            eyebrow="About Phronix"
-            title={title}
-            description={description}
-          />
-          <div className="about__points">
-            {points.map((p, idx) => (
-              <div key={p.id || idx}>
-                <span className="eyebrow">{p.eyebrow}</span>
-                <h4>{p.title}</h4>
-                <p>{p.description}</p>
-              </div>
-            ))}
-          </div>
+    <section className="page-head-section section">
+      <div className="container">
+        <SectionHeading as="h1" title={title} description={description} />
+        <div className="why-grid">
+          {points.map((point) => (
+            <div key={point.id}>
+              <h3>{point.title}</h3>
+              <p>{point.description}</p>
+            </div>
+          ))}
         </div>
-      </section>
-    </>
+      </div>
+    </section>
   );
 }

@@ -1,4 +1,4 @@
-﻿import { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { Sparkles, Users, Rocket, GraduationCap } from "lucide-react";
 import SectionHeading from "../components/SectionHeading";
 import JobCard from "../components/JobCard";
@@ -60,7 +60,7 @@ export default function Careers() {
     <div className="page-head-section section">
       <div className="container">
         <SectionHeading
-          eyebrow="Careers"
+          as="h1"
           title="Build with us"
           description="We're a small studio that cares more about what you can ship than where you studied. If that sounds like you, take a look below."
         />
@@ -68,7 +68,7 @@ export default function Careers() {
         <div className="grid grid--4 careers__values">
           {values.map((v) => (
             <div className="card careers__value" key={v.title}>
-              <div className="service-card__icon">
+              <div className="careers__icon">
                 <v.icon size={22} strokeWidth={1.8} />
               </div>
               <h3>{v.title}</h3>
@@ -78,7 +78,6 @@ export default function Careers() {
         </div>
 
         <div className="section-head" style={{ marginTop: "72px" }}>
-          <span className="eyebrow">Open Roles</span>
           <h2>Current openings</h2>
         </div>
 

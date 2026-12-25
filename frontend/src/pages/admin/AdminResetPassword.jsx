@@ -40,6 +40,7 @@ export default function AdminResetPassword() {
     <div className="page-head-section section admin-auth-page">
       <div className="container admin-auth-page__inner">
         <SectionHeading
+          as="h1"
           center
           eyebrow="Admin"
           title="Set a new password"

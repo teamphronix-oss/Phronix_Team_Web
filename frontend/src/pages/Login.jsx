@@ -1,4 +1,4 @@
-﻿import { LogIn, LogOut, ShieldCheck } from "lucide-react";
+import { LogIn, LogOut, ShieldCheck } from "lucide-react";
 import { useSearchParams } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 import SectionHeading from "../components/SectionHeading";
@@ -12,8 +12,8 @@ export default function Login() {
     <div className="page-head-section section login-page">
       <div className="container login-page__inner">
         <SectionHeading
+          as="h1"
           center
-          eyebrow="Account"
           title={user ? `Welcome, ${user.name?.split(" ")[0] || "back"}` : "Sign in to Phronix"}
           description={
             user

@@ -4,15 +4,10 @@ import { Navigate, Routes, Route } from "react-router-dom";
 import { AuthProvider } from "./context/AuthContext";
 
 import Navbar from "./components/Navbar";
-import SmoothScroll from "./components/SmoothScroll";
 import ScrollToTop from "./components/ScrollToTop";
-import ScrollToTopButton from "./components/ScrollToTopButton";
 import Footer from "./components/Footer";
 import WhatsAppButton from "./components/WhatsAppButton";
 import ChatBotWidget from "./components/ChatBotWidget";
-import PageLoader from "./components/PageLoader";
-import CustomCursor from "./components/CustomCursor";
-import CursorTrailBlobs from "./components/CursorTrailBlobs";
 
 import PageMeta from "./components/PageMeta";
 import useHideFabsOnScroll from "./hooks/useHideFabsOnScroll";
@@ -38,10 +33,6 @@ export default function App() {
 
   return (
     <AuthProvider>
-      <SmoothScroll>
-        <CursorTrailBlobs />
-        <CustomCursor />
-        <PageLoader />
         <PageMeta />
         <ScrollToTop />
 
@@ -71,10 +62,8 @@ export default function App() {
         </main>
 
         <Footer />
-        <ScrollToTopButton />
         <WhatsAppButton />
         <ChatBotWidget />
-      </SmoothScroll>
     </AuthProvider>
   );
 }

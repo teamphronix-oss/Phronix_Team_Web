@@ -1,7 +1,7 @@
-﻿import { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
+import SectionHeading from "../SectionHeading";
 import DynamicIcon from "../DynamicIcon";
 import siteConfig from "../../data/siteConfig";
-import "../../styles/home/why.css";
 
 // Shown until the /why-features API responds, or if it is unavailable.
 const defaultFeatures = [
@@ -31,40 +31,25 @@ export default function WhySection() {
         console.error("Failed to load Why Phronix features:", err);
       });
   }, []);
+
   return (
-    <>
-      <section className="section why">
-        <div className="container why__grid">
-          <div className="why__intro">
-            <span className="eyebrow">Why Phronix?</span>
-            <h2 className="why__title">
-              Built <span className="hero__title-gold">Right</span>,<br />
-              Built to <span className="hero__title-gold">Last</span>.
-            </h2>
-            <p>
-              You work directly with the engineers building your product, with
-              clear communication and code you actually own. No black boxes, no
-              hand-offs mid-project.
-            </p>
-          </div>
+    <section className="section section--soft">
+      <div className="container">
+        <SectionHeading
+          title="Why work with us"
+          description="You deal directly with the people building your product, and you own the code at the end."
+        />
 
-          <div className="why__features">
-  {features.map((feature) => {
-    return (
-      <div className="why-feature" key={feature.id}>
-        <div className="why-feature__icon">
-          <DynamicIcon name={feature.icon} size={20} strokeWidth={1.8} />
+        <div className="why-grid">
+          {features.map((feature) => (
+            <div key={feature.id}>
+              <DynamicIcon name={feature.icon} size={20} strokeWidth={1.8} className="why-grid__icon" />
+              <h3>{feature.title}</h3>
+              <p>{feature.description}</p>
+            </div>
+          ))}
         </div>
-
-        <h4>{feature.title}</h4>
-        <p>{feature.description}</p>
       </div>
-    );
-  })}
-</div>
-        </div>
-      </section>
-
-    </>
+    </section>
   );
 }

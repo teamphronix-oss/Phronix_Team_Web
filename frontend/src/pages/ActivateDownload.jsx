@@ -1,4 +1,4 @@
-﻿import { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { useSearchParams, Link } from "react-router-dom";
 import { CheckCircle2, XCircle, Loader2, Download } from "lucide-react";
 import SectionHeading from "../components/SectionHeading";
@@ -56,7 +56,7 @@ export default function ActivateDownload() {
     <div className="page-head-section section">
       <div className="container">
         <SectionHeading
-          eyebrow="Downloads"
+          as="h1"
           title="Activate your download"
           description="This link is single-use – once you download, it stops working."
         />

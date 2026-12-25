@@ -5,7 +5,6 @@ import { X, Play, ArrowUpRight, ExternalLink } from "lucide-react";
 import SectionHeading from "../components/SectionHeading";
 import SecureDownloadCard from "../components/SecureDownloadCard";
 import ProjectCard from "../components/ProjectCard";
-import Seam from "../components/Seam";
 import AccountNotice from "../components/AccountNotice";
 import useDialog from "../hooks/useDialog";
 import siteConfig from "../data/siteConfig";
@@ -58,7 +57,7 @@ export default function Downloads() {
       {/* ─────────────────────────────────────────── */}
       <div className="container">
         <SectionHeading
-          eyebrow="Portfolio & Case Studies"
+          as="h1"
           title="Work we've built for real clients"
           description="Websites, business software and learning tools. Open any project to see what it does and visit it live where available."
         />
@@ -100,7 +99,7 @@ export default function Downloads() {
       {/* Project Details Modal */}
       {/* ─────────────────────────────────────────── */}
       {active && createPortal(
-        <div className="modal-overlay" onClick={closeProject} data-lenis-prevent>
+        <div className="modal-overlay" onClick={closeProject}>
           <div
             className="modal"
             ref={dialogRef}
@@ -183,14 +182,11 @@ export default function Downloads() {
         document.body
       )}
 
-      <Seam />
-
       {/* ─────────────────────────────────────────── */}
       {/* Client Project Downloads */}
       {/* ─────────────────────────────────────────── */}
       <div className="container section">
         <SectionHeading
-          eyebrow="Downloads"
           title="Client project downloads"
           description="For existing clients. Send a request and we'll confirm it with you on WhatsApp, then share a secure one-time download link."
         />
