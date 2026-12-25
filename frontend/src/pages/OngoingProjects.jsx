@@ -43,7 +43,8 @@ export default function OngoingProjects() {
       <div className="container">
         <SectionHeading
           as="h1"
-          title="What we're building right now"
+          label="In progress"
+          title="What we’re building right now"
           description="A high-level look at active work. Client-confidential details, credentials, and source code are never shown here."
         />
         <div className="grid grid--3">
@@ -54,7 +55,7 @@ export default function OngoingProjects() {
         {!loading && projects.length === 0 && (
           <p className="empty-state">
             {failed
-              ? "We couldn't load our current projects. Please refresh the page."
+              ? "We couldn’t load our current projects. Please refresh the page."
               : "No ongoing projects to show right now."}
           </p>
         )}

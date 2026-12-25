@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { MessageCircleQuestion, X, Send, Sparkles } from "lucide-react";
 import { GREETING, getReply } from "../utils/chatReplies";
+import { onOpenChat } from "../utils/openChat";
 import "../styles/home/chatbot.css";
 
 export default function ChatBotWidget() {
@@ -12,6 +13,20 @@ export default function ChatBotWidget() {
   const [draft, setDraft] = useState("");
   const [isTyping, setIsTyping] = useState(false);
   const listRef = useRef(null);
+  const panelRef = useRef(null);
+  const buttonRef = useRef(null);
+
+  useEffect(() => onOpenChat(() => setIsOpen(true)), []);
+
+  useEffect(() => {
+    if (isOpen) panelRef.current.focus({ preventScroll: true });
+  }, [isOpen]);
+
+  const handleKeyDown = (e) => {
+    if (e.key !== "Escape") return;
+    setIsOpen(false);
+    buttonRef.current.focus();
+  };
 
   useEffect(() => {
     if (listRef.current) {
@@ -40,6 +55,7 @@ export default function ChatBotWidget() {
   return (
     <>
       <button
+        ref={buttonRef}
         type="button"
         className="chatbot-fab"
         onClick={() => setIsOpen((v) => !v)}
@@ -49,7 +65,14 @@ export default function ChatBotWidget() {
       </button>
 
       {isOpen && (
-        <div className="chatbot-panel" role="dialog" aria-label="Phronix assistant">
+        <div
+          className="chatbot-panel"
+          role="dialog"
+          aria-label="Phronix assistant"
+          ref={panelRef}
+          tabIndex={-1}
+          onKeyDown={handleKeyDown}
+        >
           <div className="chatbot-panel__header">
             <div className="chatbot-panel__title">
               <Sparkles size={15} />

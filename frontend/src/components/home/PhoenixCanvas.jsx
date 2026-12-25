@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import createPhoenix from "./drawPhoenix";
 import phoenixImage from "../../assets/phoenix/phoenix.webp";
+import { holdSplash, pageShown } from "../../utils/splash";
 
 const LABEL = "A phoenix with its wings raised, in flame colours";
 const OPENING_SECONDS = 1.7;
@@ -113,8 +114,10 @@ export default function PhoenixCanvas() {
       draw();
     });
 
-    // The pictures arrive after the text, so the opening waits for them.
-    phoenix.ready
+    // The pictures arrive after the text, so the opening waits for them, and for
+    // the splash screen to clear.
+    holdSplash(phoenix.ready);
+    Promise.all([phoenix.ready, pageShown])
       .then(() => {
         if (!mounted) return;
         sizeObserver.observe(canvas);

@@ -1,10 +1,10 @@
 .chatbot-panel {
   position: fixed;
-  bottom: 92px;
-  left: 26px;
-  width: 320px;
+  right: 92px;
+  bottom: 24px;
+  width: 350px;
   max-width: calc(100vw - 40px);
-  max-height: 460px;
+  max-height: 500px;
   display: flex;
   flex-direction: column;
   background: var(--surface);
@@ -15,6 +15,7 @@
   overflow: hidden;
   animation: chatbotPanelIn 0.2s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
+.chatbot-panel:focus { outline: none; }
 
 @keyframes chatbotPanelIn {
   from {
@@ -40,7 +41,7 @@
   display: flex;
   align-items: center;
   gap: 7px;
-  font-size: 13.5px;
+  font-size: 16px;
   font-weight: 700;
   color: var(--ink);
 }
@@ -66,11 +67,11 @@
   flex-direction: column;
   gap: 10px;
   min-height: 220px;
-  max-height: 300px;
+  max-height: 360px;
 }
 
 .chatbot-msg {
-  font-size: 13px;
+  font-size: 15px;
   line-height: 1.5;
   padding: 9px 12px;
   border-radius: var(--radius);
@@ -141,7 +142,7 @@
   border: 1px solid rgb(var(--tint) / 0.1);
   border-radius: var(--radius-sm);
   padding: 9px 12px;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--ink);
   outline: none;
 }
@@ -169,8 +170,9 @@
 
 @media (max-width: 560px) {
   .chatbot-panel {
-    left: 12px;
-    bottom: 80px;
+    right: 16px;
+    bottom: 134px;
+    max-height: min(460px, 100dvh - 214px);
   }
 }
 
@@ -186,7 +188,7 @@
   border: 1px solid rgb(var(--tint) / 0.24);
   border-radius: var(--radius-sm);
   color: var(--gold-bright);
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 600;
   text-decoration: none;
 }

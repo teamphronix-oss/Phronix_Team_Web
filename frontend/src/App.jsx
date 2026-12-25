@@ -1,4 +1,4 @@
-import { Suspense, lazy } from "react";
+import { Suspense, lazy, useEffect } from "react";
 import { Navigate, Routes, Route } from "react-router-dom";
 
 import { AuthProvider } from "./context/AuthContext";
@@ -6,11 +6,14 @@ import { AuthProvider } from "./context/AuthContext";
 import Navbar from "./components/Navbar";
 import ScrollToTop from "./components/ScrollToTop";
 import Footer from "./components/Footer";
+import BackToTopButton from "./components/BackToTopButton";
 import WhatsAppButton from "./components/WhatsAppButton";
 import ChatBotWidget from "./components/ChatBotWidget";
 
+import PageLoading from "./components/PageLoading";
 import PageMeta from "./components/PageMeta";
-import useHideFabsOnScroll from "./hooks/useHideFabsOnScroll";
+import useScrollState from "./hooks/useScrollState";
+import { liftSplash } from "./utils/splash";
 import Home from "./pages/Home";
 
 // Pages load when they are opened, so the first visit downloads less.
@@ -28,8 +31,16 @@ const Careers = lazy(() => import("./pages/Careers"));
 const PrivacyPolicy = lazy(() => import("./pages/PrivacyPolicy"));
 const TermsAndConditions = lazy(() => import("./pages/TermsAndConditions"));
 
+// Sits beside the page inside Suspense, so this runs once the page has loaded.
+function PageReady() {
+  useEffect(() => {
+    liftSplash();
+  }, []);
+  return null;
+}
+
 export default function App() {
-  useHideFabsOnScroll();
+  useScrollState();
 
   return (
     <AuthProvider>
@@ -39,7 +50,7 @@ export default function App() {
         <Navbar />
 
         <main>
-          <Suspense fallback={<div className="page-loading" aria-busy="true" />}>
+          <Suspense fallback={<PageLoading />}>
             <Routes>
               <Route path="/" element={<Home />} />
               <Route path="/services" element={<Services />} />
@@ -58,10 +69,12 @@ export default function App() {
 
               <Route path="*" element={<NotFound />} />
             </Routes>
+            <PageReady />
           </Suspense>
         </main>
 
         <Footer />
+        <BackToTopButton />
         <WhatsAppButton />
         <ChatBotWidget />
     </AuthProvider>

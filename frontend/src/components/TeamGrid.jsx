@@ -36,7 +36,7 @@ export default function TeamGrid() {
   }, []);
 
   if (failed) {
-    return <p className="empty-state">We couldn't load the team right now. Please refresh the page.</p>;
+    return <p className="empty-state">We couldn’t load the team right now. Please refresh the page.</p>;
   }
 
   return (

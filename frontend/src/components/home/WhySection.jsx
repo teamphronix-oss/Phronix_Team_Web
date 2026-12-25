@@ -1,7 +1,6 @@
-import { useEffect, useState } from "react";
 import SectionHeading from "../SectionHeading";
 import DynamicIcon from "../DynamicIcon";
-import siteConfig from "../../data/siteConfig";
+import useApiData from "../../hooks/useApiData";
 
 // Shown until the /why-features API responds, or if it is unavailable.
 const defaultFeatures = [
@@ -14,36 +13,22 @@ const defaultFeatures = [
 ];
 
 export default function WhySection() {
-  const [features, setFeatures] = useState(defaultFeatures);
-
-  useEffect(() => {
-    fetch(`${siteConfig.apiBaseUrl}/why-features`)
-      .then((res) => {
-        if (!res.ok) {
-          throw new Error(`Failed to load why features: ${res.status}`);
-        }
-        return res.json();
-      })
-      .then((data) => {
-        if (data.features?.length > 0) setFeatures(data.features);
-      })
-      .catch((err) => {
-        console.error("Failed to load Why Phronix features:", err);
-      });
-  }, []);
+  const loaded = useApiData("/why-features")?.features;
+  const features = loaded?.length > 0 ? loaded : defaultFeatures;
 
   return (
-    <section className="section section--soft">
+    <section className="section section--soft why-section">
       <div className="container">
         <SectionHeading
-          title="Why work with us"
-          description="You deal directly with the people building your product, and you own the code at the end."
+          label="Why Phronix"
+          title="Built right, built to last."
+          description="Every engagement gets senior engineering attention, transparent communication, and code you actually own. No black boxes, no hand-offs to juniors mid-project."
         />
 
         <div className="why-grid">
           {features.map((feature) => (
             <div key={feature.id}>
-              <DynamicIcon name={feature.icon} size={20} strokeWidth={1.8} className="why-grid__icon" />
+              <DynamicIcon name={feature.icon} size={24} strokeWidth={1.7} className="why-grid__icon" />
               <h3>{feature.title}</h3>
               <p>{feature.description}</p>
             </div>

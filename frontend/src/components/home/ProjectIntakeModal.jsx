@@ -147,7 +147,7 @@ export default function ProjectIntakeModal({ isOpen, onClose }) {
         setAvailableDays(await fetchAvailableDays());
       }
       if (!response.ok) {
-        throw new Error(data.message || "We couldn't book that call.");
+        throw new Error(data.message || "We couldn’t book that call.");
       }
 
       setMeeting({ ...data.meeting, day: activeDay, time: activeSlot });
@@ -158,7 +158,7 @@ export default function ProjectIntakeModal({ isOpen, onClose }) {
       setErrors({
         submit:
           error instanceof TypeError
-            ? `We couldn't reach the server. Please try again, or call ${siteConfig.phone}.`
+            ? `We couldn’t reach the server. Please try again, or call ${siteConfig.phone}.`
             : error.message,
       });
     } finally {
@@ -200,15 +200,15 @@ export default function ProjectIntakeModal({ isOpen, onClose }) {
               <div className="intake-step-tag">Step {step} of 3</div>
             )}
             <h2 className="intake-modal__title">
-              {step === 1 && "Let's connect"}
+              {step === 1 && "Let’s connect"}
               {step === 2 && "About your project"}
               {step === 3 && "Pick a time to meet"}
-              {step === 4 && "You're scheduled!"}
+              {step === 4 && "You’re scheduled!"}
             </h2>
             <p className="intake-modal__subtitle">
               {step === 1 && "Tell us who is leading the build."}
               {step === 2 && "Quick details to help us prepare."}
-              {step === 3 && "A 30-minute call with our team. All times are India time (IST)."}
+              {step === 3 && "30-min strategy call with our lead engineers. All times are India time (IST)."}
               {step === 4 && "We sent the meeting invite and link to your email."}
             </p>
           </div>
@@ -331,7 +331,7 @@ export default function ProjectIntakeModal({ isOpen, onClose }) {
             <>
               <div className="cal-info-badge">
                 <Calendar size={15} style={{ color: "var(--accent-text)" }} />
-                <span>30 min · Google Meet with the Phronix team</span>
+                <span>30 min · Google Meet with a Phronix lead engineer</span>
               </div>
 
               {availableDays.length === 0 && (

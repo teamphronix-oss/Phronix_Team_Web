@@ -150,7 +150,7 @@ export default function Contact() {
 
       setStatus("success");
       setServerMessage(
-        "Thank you! Your message has been received. We'll reply within one business day."
+        "Thank you! Your message has been received. We’ll reply within one business day."
       );
       setForm(initialForm);
     } catch (err) {
@@ -161,14 +161,16 @@ export default function Contact() {
 
   return (
     <div className="page-head-section section contact-page">
-      <div className="container contact-container">
+      <div className="container">
         <div className="contact-split-layout">
           <div className="contact-left">
-            <h1 className="contact-title">Tell us about your project</h1>
+            <p className="section-label">Start a conversation</p>
+            <h1 className="contact-title">Let’s build something amazing.</h1>
 
             <p className="contact-desc">
-              Send us a few details and we’ll reply with next steps. If you’re not
-              sure what you need yet, that’s fine. Describe the problem instead.
+              Have an ambitious vision, need custom software engineered, or want to
+              accelerate your digital product? We’re ready to turn your ideas into
+              production-grade software.
             </p>
 
             <div className="contact-perks">

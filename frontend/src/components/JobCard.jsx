@@ -35,7 +35,7 @@ export default function JobCard({ job }) {
         <div className="job-card__details">
           {job.responsibilities?.length > 0 && (
             <>
-              <h4>What you'll do</h4>
+              <h4>What you’ll do</h4>
               <ul>
                 {job.responsibilities.map((r, i) => (
                   <li key={i}>{r}</li>
@@ -45,7 +45,7 @@ export default function JobCard({ job }) {
           )}
           {job.requirements?.length > 0 && (
             <>
-              <h4>What we're looking for</h4>
+              <h4>What we’re looking for</h4>
               <ul>
                 {job.requirements.map((r, i) => (
                   <li key={i}>{r}</li>

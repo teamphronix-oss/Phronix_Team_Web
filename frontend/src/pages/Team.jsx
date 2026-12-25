@@ -5,10 +5,10 @@ import TeamGrid from "../components/TeamGrid";
 export default function Team() {
   return (
     <>
-      <AboutSection />
+      <AboutSection as="h1" className="page-head-section section" />
       <section className="section section--soft">
         <div className="container">
-          <SectionHeading title="The people you'll work with" />
+          <SectionHeading label="Meet the team" title="The people you’ll actually work with" />
           <TeamGrid />
         </div>
       </section>

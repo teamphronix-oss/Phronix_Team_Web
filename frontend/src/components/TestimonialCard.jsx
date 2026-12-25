@@ -1,6 +1,7 @@
 import { Star } from "lucide-react";
 
 import { sizedImage } from "../utils/images";
+import { personName } from "../utils/names";
 
 export default function TestimonialCard({ testimonial }) {
   return (
@@ -18,7 +19,7 @@ export default function TestimonialCard({ testimonial }) {
           <img src={sizedImage(testimonial.logo, 160)} alt={`${testimonial.company} logo`} loading="lazy" />
         )}
         <div>
-          <strong>{testimonial.clientName?.trim() || testimonial.company}</strong>
+          <strong>{personName(testimonial.clientName) || testimonial.company}</strong>
           <span>
             {[testimonial.clientName?.trim() && testimonial.company, testimonial.designation?.trim()]
               .filter(Boolean)

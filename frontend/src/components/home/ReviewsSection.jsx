@@ -1,49 +1,46 @@
-import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 import SectionHeading from "../SectionHeading";
 import TestimonialCard from "../TestimonialCard";
-import siteConfig from "../../data/siteConfig";
+import useApiData from "../../hooks/useApiData";
+
+const SHOWN = 6;
 
 export default function ReviewsSection() {
-  const [reviews, setReviews] = useState([]);
-
-  useEffect(() => {
-    fetch(`${siteConfig.apiBaseUrl}/testimonials`)
-      .then((res) => {
-        if (!res.ok) throw new Error(`Failed to load testimonials: ${res.status}`);
-        return res.json();
-      })
-      .then((data) =>
-        setReviews(
-          (data.testimonials || []).slice(0, 3).map((t) => ({
-            ...t,
-            feedback: t.message,
-            logo: t.photo_url,
-            company: t.company_name,
-            clientName: t.name,
-          }))
-        )
-      )
-      .catch((err) => console.error(err));
-  }, []);
+  const reviews = useApiData("/testimonials")?.testimonials || [];
 
   if (reviews.length === 0) return null;
 
-  return (
-    <section className="section section--soft">
-      <div className="container">
-        <SectionHeading title="Clients, in their words" />
+  // Reviews signed with a person's name come first, unless the admin panel sets an order.
+  const sorted = [...reviews].sort(
+    (a, b) => (a.order || 0) - (b.order || 0) || Boolean(b.name?.trim()) - Boolean(a.name?.trim())
+  );
 
-        <div className="grid grid--3">
-          {reviews.map((review) => (
-            <TestimonialCard key={review.id} testimonial={review} />
+  return (
+    <section className="section">
+      <div className="container">
+        <SectionHeading label="Client feedback" title="What clients say after launch" />
+
+        <div className="reviews" role="region" aria-label="Client reviews" tabIndex={0}>
+          {sorted.slice(0, SHOWN).map((review) => (
+            <TestimonialCard
+              key={review.id}
+              testimonial={{
+                ...review,
+                feedback: review.message,
+                logo: review.photo_url,
+                company: review.company_name,
+                clientName: review.name,
+              }}
+            />
           ))}
         </div>
 
-        <Link to="/clients" className="text-link">
-          Read all reviews <ArrowRight size={16} />
-        </Link>
+        {reviews.length > SHOWN && (
+          <Link to="/clients" className="text-link">
+            Read all reviews <ArrowRight size={16} />
+          </Link>
+        )}
       </div>
     </section>
   );

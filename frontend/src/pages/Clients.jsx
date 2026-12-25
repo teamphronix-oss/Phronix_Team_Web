@@ -37,11 +37,12 @@ export default function Clients() {
       <div className="container">
         <SectionHeading
           as="h1"
-          title="Trusted by teams who've shipped with us"
-          description="A few words from the people we've built for."
+          label="Clients and testimonials"
+          title="Trusted by teams who’ve shipped with us"
+          description="A few words from the people we’ve built for."
         />
         {failed && (
-          <p className="empty-state">We couldn't load reviews right now. Please refresh the page.</p>
+          <p className="empty-state">We couldn’t load reviews right now. Please refresh the page.</p>
         )}
         <div className="grid grid--3">
           {testimonials.map((t) => (

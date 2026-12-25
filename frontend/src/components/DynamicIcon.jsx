@@ -10,10 +10,13 @@ import {
   Headphones,
   Layers,
   Package,
+  Palette,
   PenTool,
+  Search,
   ShieldCheck,
   Smartphone,
   Sparkles,
+  Star,
 } from "lucide-react";
 
 // Icons in use today load with the page.
@@ -28,9 +31,12 @@ const COMMON = {
   Headphones,
   Layers,
   Package,
+  Palette,
   PenTool,
+  Search,
   ShieldCheck,
   Smartphone,
+  Star,
 };
 
 // Any other icon name typed in the admin panel still works: the full set (which

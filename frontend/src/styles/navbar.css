@@ -16,6 +16,7 @@
 .navbar__logo {
   display: flex;
   align-items: center;
+  line-height: 38px;
   gap: 10px;
   color: var(--ink);
   margin-right: auto;
@@ -80,7 +81,16 @@
 
 .navbar .theme-toggle {
   order: 2;
+  /* Lines the icon, not its round hover area, up with the page edge. */
+  margin-right: -12px;
 }
+
+/* The hero has the main button, so the one in the header stays quiet until it is gone. */
+.at-hero .navbar__cta {
+  background: rgb(var(--tint) / 0.11);
+  color: var(--ink);
+}
+.at-hero .navbar__cta:hover { background: rgb(var(--tint) / 0.18); }
 
 .navbar__toggle {
   display: none;
@@ -90,7 +100,7 @@
   color: var(--ink);
 }
 
-@media (max-width: 900px) {
+@media (max-width: 960px) {
   .navbar__inner {
     height: 64px;
   }

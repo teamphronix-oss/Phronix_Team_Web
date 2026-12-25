@@ -85,8 +85,9 @@ export default function Projects() {
       <div className="container section">
         <SectionHeading
           as="h1"
+          label="Student resources"
           title="Student project downloads"
-          description="Send a request and we'll take you to WhatsApp to confirm the details and any payment. Once approved, our team sends you a one-time download link."
+          description="Send a request and we’ll take you to WhatsApp to confirm the details and any payment. Once approved, our team sends you a one-time download link."
         />
 
         <AccountNotice requiresLogin={anyRequiresLogin} />
@@ -115,7 +116,7 @@ export default function Projects() {
           <div className="empty-state-wrap">
             <p className="empty-state">
               {studentFailed
-                ? "We couldn't load the downloads. Please refresh the page."
+                ? "We couldn’t load the downloads. Please refresh the page."
                 : "No student project downloads available right now."}
             </p>
           </div>
@@ -127,6 +128,7 @@ export default function Projects() {
       {/* ─────────────────────────────────────────── */}
       <div className="container section">
         <SectionHeading
+          label="Videos"
           title="From the Phronix channel"
           description="Product demos and practical advice for growing a business online."
         />

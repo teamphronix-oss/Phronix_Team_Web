@@ -58,8 +58,9 @@ export default function Downloads() {
       <div className="container">
         <SectionHeading
           as="h1"
-          title="Work we've built for real clients"
-          description="Websites, business software and learning tools. Open any project to see what it does and visit it live where available."
+          label="Portfolio and case studies"
+          title="Engineered to build. Managed to grow."
+          description="From high-conversion websites to business software and learning tools, explore our client work. Open any project to see what it does, and visit it live where available."
         />
 
         {/* Category Filters from projects.js */}
@@ -188,7 +189,7 @@ export default function Downloads() {
       <div className="container section">
         <SectionHeading
           title="Client project downloads"
-          description="For existing clients. Send a request and we'll confirm it with you on WhatsApp, then share a secure one-time download link."
+          description="For existing clients. Send a request and we’ll confirm it with you on WhatsApp, then share a secure one-time download link."
         />
 
         <AccountNotice requiresLogin={anyRequiresLogin} />

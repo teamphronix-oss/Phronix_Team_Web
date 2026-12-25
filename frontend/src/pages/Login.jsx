@@ -17,7 +17,7 @@ export default function Login() {
           title={user ? `Welcome, ${user.name?.split(" ")[0] || "back"}` : "Sign in to Phronix"}
           description={
             user
-              ? "You're signed in and can request project downloads."
+              ? "You’re signed in and can request project downloads."
               : "Sign in with your Google account to request project downloads."
           }
         />
@@ -39,7 +39,7 @@ export default function Login() {
             <>
               {signInFailed && (
                 <p className="field-error login-card__error" role="alert">
-                  Google sign-in didn't go through. Please try again.
+                  Google sign-in didn’t go through. Please try again.
                 </p>
               )}
               <div className="login-card__icon"><ShieldCheck size={26} /></div>

@@ -6,14 +6,21 @@ import siteConfig from "../data/siteConfig";
 import ThemeToggle from "./ThemeToggle";
 
 const links = [
+  { to: "/", label: "Home" },
   { to: "/services", label: "Services" },
-  { to: "/downloads", label: "Our work" },
+  {
+    label: "Our work",
+    children: [
+      { to: "/downloads", label: "Client projects" },
+      { to: "/ongoing-projects", label: "Latest work" },
+      { to: "/projects", label: "Student projects" },
+    ],
+  },
   { to: "/clients", label: "Reviews" },
   {
     label: "Company",
     children: [
       { to: "/team", label: "About and team" },
-      { to: "/ongoing-projects", label: "In progress" },
       { to: "/careers", label: "Careers" },
     ],
   },

@@ -8,11 +8,11 @@ const values = [
   {
     icon: Sparkles,
     title: "Real work, from day one",
-    text: "No busywork. You'll ship features that go live for real clients, quickly.",
+    text: "No busywork. You’ll ship features that go live for real clients, quickly.",
   },
   {
     icon: Users,
-    title: "Small, close-knit team",
+    title: "Small, senior team",
     text: "Direct access to the people building alongside you – no layers to get lost in.",
   },
   {
@@ -23,7 +23,7 @@ const values = [
   {
     icon: GraduationCap,
     title: "Room to grow",
-    text: "Learn by building across the stack, with feedback that's fast and honest.",
+    text: "Learn by building across the stack, with feedback that’s fast and honest.",
   },
 ];
 
@@ -61,8 +61,9 @@ export default function Careers() {
       <div className="container">
         <SectionHeading
           as="h1"
+          label="Careers"
           title="Build with us"
-          description="We're a small studio that cares more about what you can ship than where you studied. If that sounds like you, take a look below."
+          description="We’re a small studio that cares more about what you can ship than where you studied. If that sounds like you, take a look below."
         />
 
         <div className="grid grid--4 careers__values">
@@ -88,7 +89,7 @@ export default function Careers() {
             ))}
           </div>
         ) : (
-          <p>{failed ? "We couldn't load our open roles" : "There are no open roles"} right now – check back soon, or email your resume to teamphronix@gmail.com.</p>
+          <p>{failed ? "We couldn’t load our open roles" : "There are no open roles"} right now – check back soon, or email your resume to teamphronix@gmail.com.</p>
         )}
 
         {closedRoles.length > 0 && (

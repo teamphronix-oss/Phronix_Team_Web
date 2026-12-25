@@ -136,8 +136,8 @@ function ApplyModal({ jobTitle, onClose }) {
             <CheckCircle2 size={40} className="apply-modal__success-icon" />
             <h3>Application received</h3>
             <p>
-              Thanks for applying to <strong>{jobTitle}</strong>. We'll be in
-              touch if it's a fit.
+              Thanks for applying to <strong>{jobTitle}</strong>. We’ll be in
+              touch if it’s a fit.
             </p>
             <button type="button" className="btn btn--outline" onClick={onClose}>
               Close
@@ -243,7 +243,7 @@ function ApplyModal({ jobTitle, onClose }) {
               {status === "error" && (
                 <p className="apply-form__error apply-form__error--form">
                   {submitError ||
-                    `We couldn't send your application. Please try again, or email your resume to ${siteConfig.email}.`}
+                    `We couldn’t send your application. Please try again, or email your resume to ${siteConfig.email}.`}
                 </p>
               )}
             </form>

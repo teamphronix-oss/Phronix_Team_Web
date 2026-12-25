@@ -1,0 +1,82 @@
+/* The phoenix mark, drawn as a thin line and then filled in. Used by the splash
+   screen and while a page loads. The lines are in index.html. */
+.drawn-mark {
+  display: block;
+  flex-shrink: 0;
+  width: 58px;
+  height: 76px;
+  overflow: visible;
+  fill: var(--accent);
+  fill-opacity: 0;
+  stroke: var(--accent);
+  stroke-width: 17;
+  stroke-linejoin: round;
+  stroke-dasharray: 1 1;
+}
+@keyframes draw-mark { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+
+/* ── Splash screen ──────────────────────────────────────────────
+   Shown once per visit. The markup is in index.html, so it is on screen before
+   the code has loaded, and utils/splash.js takes it away. */
+.has-splash { overflow-y: scroll; } /* The page's scrollbar must not nudge the logo. */
+.has-splash:not(.splash-landed) .navbar__logo { opacity: 0; } /* The splash logo lands on it. */
+
+.splash {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+}
+.has-splash .splash { display: grid; place-items: center; }
+.splash__cover { position: absolute; inset: 0; background: var(--bg); }
+
+/* Exactly twice .navbar__logo, so it fits over it at the end. */
+.splash__logo {
+  position: relative;
+  display: flex;
+  gap: 20px;
+  color: var(--ink);
+  font-size: 46px;
+  font-weight: 700;
+  line-height: 76px;
+  letter-spacing: -0.03em;
+  transform-origin: 0 0;
+}
+.splash__name {
+  width: 3.24em; /* Its width in our font, so the bird stays put when that arrives. */
+  white-space: nowrap;
+  opacity: 0;
+  transform: translateX(-0.14em);
+  transition: opacity 0.4s ease, transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.splash--named .splash__name { opacity: 1; transform: none; }
+
+/* The line draws itself, then glows softly for as long as loading takes.
+   utils/splash.js fills the bird in when the page is ready. */
+.splash .drawn-mark {
+  animation:
+    draw-mark 1s cubic-bezier(0.5, 0, 0.3, 1) both,
+    splash-glow 0.9s 1s ease-in-out infinite alternate;
+}
+@keyframes splash-glow { to { opacity: 0.45; } }
+
+/* ── Between pages ──────────────────────────────────────────── */
+.page-loading {
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  min-height: 100vh;
+  padding-top: 32vh;
+}
+/* Most pages open at once, so this only appears after a moment. */
+.page-loading .drawn-mark {
+  width: 48px;
+  height: 63px;
+  animation:
+    draw-mark 1.8s 0.4s cubic-bezier(0.5, 0, 0.3, 1) infinite both,
+    page-loading-fade 1.8s 0.4s infinite both;
+}
+@keyframes page-loading-fade { 0%, 75% { opacity: 1; } 100% { opacity: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .drawn-mark.drawn-mark { animation: none; fill-opacity: 1; stroke: none; }
+}

@@ -1,8 +1,9 @@
-import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Check } from "lucide-react";
 import staticServices from "../../data/services";
-import siteConfig from "../../data/siteConfig";
+import { servicePromises } from "../../data/home";
+import useApiData from "../../hooks/useApiData";
+import { titleCase } from "../../utils/names";
 
 // One line per service. A new service added in the admin panel still shows its
 // name without one.
@@ -24,26 +25,26 @@ const rank = (service) => {
 };
 
 export default function ServicesSection() {
-  const [services, setServices] = useState(staticServices);
-
-  useEffect(() => {
-    fetch(`${siteConfig.apiBaseUrl}/services`)
-      .then((res) => {
-        if (!res.ok) throw new Error(`Failed to load services: ${res.status}`);
-        return res.json();
-      })
-      .then((data) => {
-        if (data.services?.length > 0) setServices(data.services);
-      })
-      .catch((err) => console.error(err));
-  }, []);
+  const loaded = useApiData("/services")?.services;
+  const services = loaded?.length > 0 ? loaded : staticServices;
 
   return (
-    <section className="section">
+    <section className="section section--soft">
       <div className="container service-list">
         <div className="section-head">
-          <h2>What we do</h2>
-          <p>Every project includes a month of free support after launch.</p>
+          <p className="section-label">What we do</p>
+          <h2>Services built around real product needs</h2>
+          <p>
+            From first prototype to the campaign that fills it: full-stack engineering and AI integration under one
+            roof, one team.
+          </p>
+          <ul className="service-list__promises">
+            {servicePromises.map((promise) => (
+              <li key={promise}>
+                <Check size={18} aria-hidden="true" /> {promise}
+              </li>
+            ))}
+          </ul>
           <Link to="/services" className="text-link">
             See every service <ArrowRight size={16} />
           </Link>
@@ -55,7 +56,7 @@ export default function ServicesSection() {
             .map((service) => (
               <li key={service.id}>
                 <Link to={`/services#${service.pillar}`}>
-                  <h3>{service.name}</h3>
+                  <h3>{titleCase(service.name)}</h3>
                   <p>{summaries[slugOf(service)]}</p>
                   <ArrowRight size={20} aria-hidden="true" />
                 </Link>

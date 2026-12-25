@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { Github, Instagram, Youtube, Mail, MapPin, Linkedin, Phone ,Clock } from "lucide-react";
+import { Clock, Github, Instagram, Linkedin, Mail, MapPin, MessageCircle, Phone, Youtube } from "lucide-react";
 import siteConfig from "../data/siteConfig";
 import { useAuth } from "../context/AuthContext";
 
@@ -106,6 +106,7 @@ export default function Footer() {
               </li>
             )}
             <li>
+              <MessageCircle size={16} />
               <a
                 href={`https://wa.me/${siteConfig.whatsappNumber}?text=${encodeURIComponent(siteConfig.whatsappDefaultMessage)}`}
                 target="_blank"

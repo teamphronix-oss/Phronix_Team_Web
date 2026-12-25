@@ -54,6 +54,7 @@ export default function Services() {
       <div className="container">
         <SectionHeading
           as="h1"
+          label="Services"
           title="What we build and grow"
           description="Every engagement starts with the same question: what does this product actually need – to work, to be found, and to sell? These are the disciplines we bring to answer it."
         />
