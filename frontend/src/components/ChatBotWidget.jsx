@@ -1,54 +1,32 @@
 import { useEffect, useRef, useState } from "react";
-import { Bot, X, Send, Sparkles } from "lucide-react";
+import { Link } from "react-router-dom";
+import { MessageCircleQuestion, X, Send, Sparkles } from "lucide-react";
+import { GREETING, getReply } from "../utils/chatReplies";
+import { onOpenChat } from "../utils/openChat";
 import "../styles/home/chatbot.css";
-
-const GREETING =
-  "Hi, I'm the Phronix assistant  a small demo of the kind of chatbot we build into client products. Ask me about services, pricing, AI, or how to get in touch.";
-
-// Lightweight rule-based reply engine  this widget is a live demo of the
-// "AI Chatbots & Support Copilots" service, running on Phronix's own site.
-function getBotReply(input) {
-  const text = input.toLowerCase();
-
-  if (/\b(hi|hello|hey|greetings|howdy)\b/.test(text)) {
-    return "Hey there! What can I help you with  services, pricing, or getting in touch?";
-  }
-  if (/(price|cost|budget|pricing|rate|quote)/.test(text)) {
-    return "Most engagements start in the ₹5,999–₹9,999 range depending on scope. Head to /services for the full breakdown, or /contact to get an exact quote.";
-  }
-  if (/(ai|chatbot|automat|copilot|rag|gpt|claude|llm)/.test(text)) {
-    return "We build AI chatbots like this one, plus we retrofit AI into software you already have  search, summarization, internal copilots. Check /services#automate.";
-  }
-  if (/(market|seo|ads|campaign|social|brand|roas|traffic|grow)/.test(text)) {
-    return "On the growth side we run SEO, paid ads, branding, and content  see /services#grow for specifics and real campaign results.";
-  }
-  if (/(web|app|mobile|build|develop|frontend|backend|cloud)/.test(text)) {
-    return "Web, mobile, cloud, backend  full product builds from prototype to production. See /services#build for the details.";
-  }
-  if (/(contact|talk|call|email|reach|phone|whatsapp)/.test(text)) {
-    return "You can reach us at hello@phronix.io or via the contact form  head to /contact and we'll get back to you quickly.";
-  }
-  if (/(project|case study|portfolio|work|demo)/.test(text)) {
-    return "Take a look at /projects  filter by Web App, Mobile, AI & Automation, or Marketing & Growth to see relevant case studies.";
-  }
-  return "I'm a lightweight demo bot, so I don't catch everything  but for anything specific, the team at Phronix will. Try /contact, or ask me about services, pricing, or AI.";
-}
 
 export default function ChatBotWidget() {
   const [isOpen, setIsOpen] = useState(false);
   const [messages, setMessages] = useState([
-    { role: "bot", text: GREETING },
+    { role: "bot", ...GREETING },
   ]);
   const [draft, setDraft] = useState("");
   const [isTyping, setIsTyping] = useState(false);
   const listRef = useRef(null);
+  const panelRef = useRef(null);
+  const buttonRef = useRef(null);
 
-  // Allow other components (e.g. the floating dock) to open the bot globally.
+  useEffect(() => onOpenChat(() => setIsOpen(true)), []);
+
   useEffect(() => {
-    const openHandler = () => setIsOpen(true);
-    window.addEventListener("phronix:open-chatbot", openHandler);
-    return () => window.removeEventListener("phronix:open-chatbot", openHandler);
-  }, []);
+    if (isOpen) panelRef.current.focus({ preventScroll: true });
+  }, [isOpen]);
+
+  const handleKeyDown = (e) => {
+    if (e.key !== "Escape") return;
+    setIsOpen(false);
+    buttonRef.current.focus();
+  };
 
   useEffect(() => {
     if (listRef.current) {
@@ -66,36 +44,42 @@ export default function ChatBotWidget() {
     setDraft("");
     setIsTyping(true);
 
-    const reply = getBotReply(trimmed);
-    const delay = 450 + Math.min(reply.length * 8, 800);
+    const { text, links } = getReply(trimmed);
 
     setTimeout(() => {
-      setMessages((prev) => [...prev, { role: "bot", text: reply }]);
+      setMessages((prev) => [...prev, { role: "bot", text, links }]);
       setIsTyping(false);
-    }, delay);
+    }, 600);
   };
 
   return (
     <>
       <button
+        ref={buttonRef}
         type="button"
         className="chatbot-fab"
         onClick={() => setIsOpen((v) => !v)}
-        aria-label={isOpen ? "Close AI assistant" : "Open AI assistant"}
-        data-cursor-label="AI Bot"
+        aria-label={isOpen ? "Close chat" : "Ask a question"}
       >
-        {isOpen ? <X size={22} /> : <Bot size={24} />}
+        {isOpen ? <X size={22} /> : <MessageCircleQuestion size={24} />}
       </button>
 
       {isOpen && (
-        <div className="chatbot-panel" role="dialog" aria-label="Phronix AI assistant">
+        <div
+          className="chatbot-panel"
+          role="dialog"
+          aria-label="Phronix assistant"
+          ref={panelRef}
+          tabIndex={-1}
+          onKeyDown={handleKeyDown}
+        >
           <div className="chatbot-panel__header">
             <div className="chatbot-panel__title">
               <Sparkles size={15} />
-              <span>Phronix AI Assistant</span>
+              <span>Phronix Assistant</span>
             </div>
             <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
-              <span className="chatbot-panel__badge">Live demo</span>
+              <span className="chatbot-panel__badge">Quick answers</span>
               <button
                 type="button"
                 onClick={() => setIsOpen(false)}
@@ -103,7 +87,7 @@ export default function ChatBotWidget() {
                 style={{
                   background: "transparent",
                   border: "none",
-                  color: "rgba(255,255,255,0.6)",
+                  color: "var(--ink-soft)",
                   cursor: "pointer",
                   display: "grid",
                   placeItems: "center",
@@ -122,6 +106,21 @@ export default function ChatBotWidget() {
                 className={`chatbot-msg chatbot-msg--${m.role}`}
               >
                 {m.text}
+                {m.links && (
+                  <div className="chatbot-msg__links">
+                    {m.links.map((l) =>
+                      l.to ? (
+                        <Link key={l.label} to={l.to} onClick={() => setIsOpen(false)}>
+                          {l.label}
+                        </Link>
+                      ) : (
+                        <a key={l.label} href={l.href} target="_blank" rel="noopener noreferrer">
+                          {l.label}
+                        </a>
+                      )
+                    )}
+                  </div>
+                )}
               </div>
             ))}
             {isTyping && (
@@ -138,7 +137,7 @@ export default function ChatBotWidget() {
               type="text"
               value={draft}
               onChange={(e) => setDraft(e.target.value)}
-              placeholder="Ask about services, pricing, AI…"
+              placeholder="Ask about our services or work…"
               aria-label="Message"
             />
             <button type="submit" aria-label="Send message">

@@ -1,4 +1,4 @@
-﻿import { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { Sparkles, Users, Rocket, GraduationCap } from "lucide-react";
 import SectionHeading from "../components/SectionHeading";
 import JobCard from "../components/JobCard";
@@ -8,12 +8,12 @@ const values = [
   {
     icon: Sparkles,
     title: "Real work, from day one",
-    text: "No busywork. You'll ship features that go live for real clients, quickly.",
+    text: "No busywork. You’ll ship features that go live for real clients, quickly.",
   },
   {
     icon: Users,
     title: "Small, senior team",
-    text: "Direct access to the people building alongside you   no layers to get lost in.",
+    text: "Direct access to the people building alongside you – no layers to get lost in.",
   },
   {
     icon: Rocket,
@@ -23,16 +23,20 @@ const values = [
   {
     icon: GraduationCap,
     title: "Room to grow",
-    text: "Learn by building across the stack, with feedback that's fast and honest.",
+    text: "Learn by building across the stack, with feedback that’s fast and honest.",
   },
 ];
 
 export default function Careers() {
   const [careers, setCareers] = useState([]);
+  const [failed, setFailed] = useState(false);
 
   useEffect(() => {
     fetch(`${siteConfig.apiBaseUrl}/careers`)
-      .then((res) => res.json())
+      .then((res) => {
+        if (!res.ok) throw new Error(`Failed to load careers: ${res.status}`);
+        return res.json();
+      })
       .then((data) => {
         // JobCard expects `type` and `open`   map the backend's
         // employment_type / is_open onto those without touching JobCard.
@@ -43,7 +47,10 @@ export default function Careers() {
         }));
         setCareers(mapped);
       })
-      .catch((err) => console.error("Failed to load careers:", err));
+      .catch((err) => {
+        console.error("Failed to load careers:", err);
+        setFailed(true);
+      });
   }, []);
 
   const openRoles = careers.filter((j) => j.open);
@@ -53,15 +60,16 @@ export default function Careers() {
     <div className="page-head-section section">
       <div className="container">
         <SectionHeading
-          eyebrow="Careers"
+          as="h1"
+          label="Careers"
           title="Build with us"
-          description="We're a small studio that cares more about what you can ship than where you studied. If that sounds like you, take a look below."
+          description="We’re a small studio that cares more about what you can ship than where you studied. If that sounds like you, take a look below."
         />
 
         <div className="grid grid--4 careers__values">
           {values.map((v) => (
             <div className="card careers__value" key={v.title}>
-              <div className="service-card__icon">
+              <div className="careers__icon">
                 <v.icon size={22} strokeWidth={1.8} />
               </div>
               <h3>{v.title}</h3>
@@ -71,7 +79,6 @@ export default function Careers() {
         </div>
 
         <div className="section-head" style={{ marginTop: "72px" }}>
-          <span className="eyebrow">Open Roles</span>
           <h2>Current openings</h2>
         </div>
 
@@ -82,7 +89,7 @@ export default function Careers() {
             ))}
           </div>
         ) : (
-          <p>There are no open roles right now   check back soon, or send us an open application below.</p>
+          <p>{failed ? "We couldn’t load our open roles" : "There are no open roles"} right now – check back soon, or email your resume to teamphronix@gmail.com.</p>
         )}
 
         {closedRoles.length > 0 && (

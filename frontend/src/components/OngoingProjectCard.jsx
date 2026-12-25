@@ -1,3 +1,5 @@
+import { sizedImage } from "../utils/images";
+
 const statusClass = {
   Planning: "badge--planning",
   "In Development": "badge--development",
@@ -14,13 +16,13 @@ export default function OngoingProjectCard({ project }) {
   return (
     <div className="card ongoing-card">
       <div className="ongoing-card__image">
-        <img src={project.image} alt={`${project.name} preview`} loading="lazy" />
+        <img src={sizedImage(project.image, 700)} alt={`${project.name} preview`} loading="lazy" />
       </div>
       <div className="ongoing-card__head">
         <h3>{project.name}</h3>
         <span className={`badge ${statusClass[project.status] || ""}`}>{project.status}</span>
       </div>
-      <p>{project.description}</p>
+      {project.description !== project.name && <p>{project.description}</p>}
       <div className="service-card__tags">
         {project.technologies.map((t) => (
           <span className="tag" key={t}>{t}</span>

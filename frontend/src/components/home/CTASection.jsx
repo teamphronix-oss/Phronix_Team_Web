@@ -1,34 +1,30 @@
-﻿import { Link } from "react-router-dom";
-import { ArrowRight } from "lucide-react";
+import StartProjectButton from "../StartProjectButton";
 import siteConfig from "../../data/siteConfig";
-import "../../styles/home/cta.css";
 
 export default function CTASection() {
+  const whatsappUrl = `https://wa.me/${siteConfig.whatsappNumber}?text=${encodeURIComponent(
+    siteConfig.whatsappDefaultMessage
+  )}`;
+
   return (
-    <>
-      <section className="section section--dark cta">
-        <div className="container cta__inner">
-          <div>
-            <span className="eyebrow">You're building the company.</span>
-            <h2>We're building everything around it.</h2>
-            <p>Design. Development. Shipped.</p>
-            <p>Sound good?</p>
-          </div>
+    <section className="cta">
+      <div className="container">
+        <div className="cta__panel">
+          <span className="phoenix-mark cta__mark" aria-hidden="true" />
+          <h2>
+            You’re building the company. <br />
+            We’re building everything around&nbsp;it.
+          </h2>
+          <p>Design. Development. Shipped. Sound good?</p>
           <div className="cta__actions">
-            <Link to="/contact" className="btn btn--gold">
-              Start a Project <ArrowRight size={16} />
-            </Link>
-            <a
-              href={`https://wa.me/${siteConfig.whatsappNumber}?text=${encodeURIComponent(siteConfig.whatsappDefaultMessage)}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn btn--outline"
-            >
+            <StartProjectButton className="btn cta__book">Start a project</StartProjectButton>
+            <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" className="btn cta__whatsapp">
               Chat on WhatsApp
             </a>
           </div>
+          <p className="cta__note">It starts with a free 30-minute call. We reply within one business day.</p>
         </div>
-      </section>
-    </>
+      </div>
+    </section>
   );
 }

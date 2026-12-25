@@ -1,0 +1,152 @@
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: var(--bg);
+}
+
+.navbar__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 84px;
+  gap: 8px;
+}
+
+.navbar__logo {
+  display: flex;
+  align-items: center;
+  line-height: 38px;
+  gap: 10px;
+  color: var(--ink);
+  margin-right: auto;
+  font-size: 23px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+
+.navbar__menu {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  order: 1;
+}
+
+.navbar__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 10px 14px;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: none;
+  color: var(--ink);
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.3;
+}
+
+.navbar__link:hover {
+  color: var(--accent-text);
+}
+
+.navbar__link--active {
+  color: var(--accent-text);
+}
+
+.navbar__group {
+  position: relative;
+}
+
+.navbar__dropdown {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  display: flex;
+  flex-direction: column;
+  min-width: 190px;
+  padding: 6px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  box-shadow: var(--shadow-soft);
+}
+
+.navbar__cta,
+.navbar__cta:hover {
+  margin-left: 12px;
+  background: var(--ink);
+  color: var(--bg);
+}
+
+.navbar .theme-toggle {
+  order: 2;
+  /* Lines the icon, not its round hover area, up with the page edge. */
+  margin-right: -12px;
+}
+
+/* The hero has the main button, so the one in the header stays quiet until it is gone. */
+.at-hero .navbar__cta {
+  background: rgb(var(--tint) / 0.11);
+  color: var(--ink);
+}
+.at-hero .navbar__cta:hover { background: rgb(var(--tint) / 0.18); }
+
+.navbar__toggle {
+  display: none;
+  padding: 11px;
+  border: 0;
+  background: none;
+  color: var(--ink);
+}
+
+@media (max-width: 960px) {
+  .navbar__inner {
+    height: 64px;
+  }
+
+  .navbar__toggle {
+    display: inline-flex;
+    order: 3;
+  }
+
+  .navbar__menu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    align-items: stretch;
+    max-height: calc(100dvh - 64px);
+    padding: 12px 16px 20px;
+    overflow-y: auto;
+    border-bottom: 1px solid var(--line);
+    background: var(--bg);
+  }
+
+  .navbar__menu--open {
+    display: flex;
+  }
+
+  .navbar__link {
+    width: 100%;
+    justify-content: space-between;
+    padding: 14px 8px;
+    font-size: 16px;
+  }
+
+  .navbar__dropdown {
+    position: static;
+    padding: 0 0 8px 16px;
+    border: 0;
+    background: none;
+    box-shadow: none;
+  }
+
+  .navbar__cta,
+  .navbar__cta:hover {
+    margin: 12px 0 0;
+    padding: 13px 24px;
+  }
+}

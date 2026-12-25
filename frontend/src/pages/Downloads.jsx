@@ -1,10 +1,12 @@
 import { useEffect, useMemo, useState } from "react";
-import { ShieldCheck, X, Play, Code2, TrendingUp, Bot, ArrowUpRight } from "lucide-react";
+import { createPortal } from "react-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
+import { X, Play, ArrowUpRight, ExternalLink } from "lucide-react";
 import SectionHeading from "../components/SectionHeading";
 import SecureDownloadCard from "../components/SecureDownloadCard";
 import ProjectCard from "../components/ProjectCard";
-import Seam from "../components/Seam";
-import { useAuth } from "../context/AuthContext";
+import AccountNotice from "../components/AccountNotice";
+import useDialog from "../hooks/useDialog";
 import siteConfig from "../data/siteConfig";
 import {
   projects as portfolioProjects,
@@ -13,14 +15,25 @@ import {
 
 const API = siteConfig.apiBaseUrl;
 
+// Project links can be a video or the live site; label the button to match.
+const isVideoUrl = (url) => /(?:youtube\.com|youtu\.be|vimeo\.com)\//i.test(url || "");
+
 export default function Downloads() {
-  const { user, loginWithGoogle } = useAuth();
+  const location = useLocation();
+  const navigate = useNavigate();
   const [projects, setProjects] = useState([]);
   const [loading, setLoading] = useState(true);
 
   // Portfolio projects state (moved here from Projects.jsx)
   const [category, setCategory] = useState("All");
-  const [active, setActive] = useState(null);
+
+  // The open project lives in the URL (/downloads#doctify), so other pages can
+  // link straight to it and the browser's Back button closes it.
+  const openId = location.hash.slice(1);
+  const active = portfolioProjects.find((p) => p.id === openId) || null;
+  const openProject = (project) => navigate(`#${project.id}`, { preventScrollReset: true });
+  const closeProject = () => navigate(location.pathname, { replace: true });
+  const dialogRef = useDialog(Boolean(active), closeProject);
 
   useEffect(() => {
     fetch(`${API}/downloads/client`)
@@ -44,9 +57,10 @@ export default function Downloads() {
       {/* ─────────────────────────────────────────── */}
       <div className="container">
         <SectionHeading
-          eyebrow="Portfolio & Case Studies"
+          as="h1"
+          label="Portfolio and case studies"
           title="Engineered to build. Managed to grow."
-          description="From high-conversion platforms and cross-platform apps to automated AI workflows and performance campaigns — explore our client work."
+          description="From high-conversion websites to business software and learning tools, explore our client work. Open any project to see what it does, and visit it live where available."
         />
 
         {/* Category Filters from projects.js */}
@@ -70,7 +84,7 @@ export default function Downloads() {
             <ProjectCard
               key={p.id}
               project={p}
-              onViewDetails={setActive}
+              onViewDetails={openProject}
             />
           ))}
         </div>
@@ -85,10 +99,12 @@ export default function Downloads() {
       {/* ─────────────────────────────────────────── */}
       {/* Project Details Modal */}
       {/* ─────────────────────────────────────────── */}
-      {active && (
-        <div className="modal-overlay" onClick={() => setActive(null)}>
+      {active && createPortal(
+        <div className="modal-overlay" onClick={closeProject}>
           <div
             className="modal"
+            ref={dialogRef}
+            tabIndex={-1}
             onClick={(e) => e.stopPropagation()}
             role="dialog"
             aria-modal="true"
@@ -96,14 +112,14 @@ export default function Downloads() {
           >
             <button
               className="modal__close"
-              onClick={() => setActive(null)}
+              onClick={closeProject}
               aria-label="Close details"
             >
               <X size={20} />
             </button>
 
             <img
-              src={active.image || active.image_url || "/assets/placeholder-project.svg"}
+              src={active.screen || active.image}
               alt={`${active.name} preview`}
               className="modal__image"
             />
@@ -114,15 +130,10 @@ export default function Downloads() {
 
             <p>{active.description}</p>
 
-            {/* Pillar Breakdown Tabs when available */}
-            {active.pillarDetails && (
-              <ProjectPillarTabs details={active.pillarDetails} />
-            )}
-
             {active.features && active.features.length > 0 && (
               <div style={{ margin: "16px 0" }}>
-                <h4 style={{ fontSize: "14px", marginBottom: "8px", color: "var(--ink)" }}>Key Highlights:</h4>
-                <ul style={{ paddingLeft: "20px", color: "var(--ink-soft)", fontSize: "13.5px", lineHeight: 1.6 }}>
+                <h4 style={{ fontSize: "14px", marginBottom: "8px", color: "var(--ink)" }}>What it does</h4>
+                <ul style={{ listStyle: "disc", paddingLeft: "20px", color: "var(--ink-soft)", fontSize: "13.5px", lineHeight: 1.6 }}>
                   {active.features.map((feat, i) => (
                     <li key={i}>{feat}</li>
                   ))}
@@ -141,51 +152,47 @@ export default function Downloads() {
             )}
 
             <div className="project-card__actions">
-              {(active.demoUrl || active.demo_url || active.youtube_url) && (
+              {active.demoUrl && (
                 <a
-                  href={active.demoUrl || active.demo_url || active.youtube_url}
+                  href={active.demoUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="btn btn--outline btn--sm"
                 >
-                  <Play size={15} />
-                  Watch Video
+                  {isVideoUrl(active.demoUrl) ? (
+                    <>
+                      <Play size={15} />
+                      Watch Video
+                    </>
+                  ) : (
+                    <>
+                      <ExternalLink size={15} />
+                      Visit Website
+                    </>
+                  )}
                 </a>
               )}
 
-              <a
-                href="/contact"
-                className="btn btn--gold btn--sm"
-              >
+              <Link to="/contact" className="btn btn--gold btn--sm">
                 Contact Us
                 <ArrowUpRight size={15} />
-              </a>
+              </Link>
             </div>
           </div>
-        </div>
+        </div>,
+        document.body
       )}
-
-      <Seam />
 
       {/* ─────────────────────────────────────────── */}
       {/* Client Project Downloads */}
       {/* ─────────────────────────────────────────── */}
       <div className="container section">
         <SectionHeading
-          eyebrow="Downloads"
           title="Client project downloads"
-          description="Request access and we'll email you a secure, one-time activation link. Nothing is stored in a public folder."
+          description="For existing clients. Send a request and we’ll confirm it with you on WhatsApp, then share a secure one-time download link."
         />
 
-        {anyRequiresLogin && !user && (
-          <div className="notice notice--gold">
-            <ShieldCheck size={18} />
-            <span>Sign in with Google to request downloads that require an account.</span>
-            <button className="btn btn--gold btn--sm" onClick={loginWithGoogle}>
-              Sign in with Google
-            </button>
-          </div>
-        )}
+        <AccountNotice requiresLogin={anyRequiresLogin} />
 
         <div className="grid grid--3">
           {projects.map((p) => (
@@ -197,51 +204,6 @@ export default function Downloads() {
           <p className="empty-state">No client downloads available yet.</p>
         )}
       </div>
-    </div>
-    
-  );
-}
-
-/* Tabbed breakdown shown inside a project's modal when it touched more than
-   one discipline — e.g. a case study that involved both a build and a
-   marketing campaign, or a build with an AI layer added on top. */
-const PILLAR_TAB_CONFIG = {
-  build: { label: "The Build", icon: Code2 },
-  campaign: { label: "The Campaign", icon: TrendingUp },
-  ai: { label: "The AI Layer", icon: Bot },
-};
-
-function ProjectPillarTabs({ details }) {
-  const availableKeys = Object.keys(PILLAR_TAB_CONFIG).filter(
-    (k) => details && details[k]
-  );
-  const [tab, setTab] = useState(availableKeys[0]);
-
-  if (availableKeys.length === 0) return null;
-
-  return (
-    <div className="project-pillar-tabs">
-      <div className="project-pillar-tabs__nav" role="tablist">
-        {availableKeys.map((key) => {
-          const { label, icon: Icon } = PILLAR_TAB_CONFIG[key];
-          return (
-            <button
-              key={key}
-              type="button"
-              role="tab"
-              aria-selected={tab === key}
-              className={`project-pillar-tabs__btn ${
-                tab === key ? "project-pillar-tabs__btn--active" : ""
-              }`}
-              onClick={() => setTab(key)}
-            >
-              <Icon size={13} strokeWidth={2} />
-              <span>{label}</span>
-            </button>
-          );
-        })}
-      </div>
-      <p className="project-pillar-tabs__body">{details[tab]}</p>
     </div>
   );
 }

@@ -12,10 +12,12 @@ import {
 
 import requireAdmin from "../middleware/requireAdmin.js";
 import {
+  cancelDiscoveryCall,
   createDiscoveryCall,
   rescheduleDiscoveryCall,
 } from "../config/googleCalendar.js";
 import { sendProjectConfirmation } from "../config/mailer.js";
+import { freeSlots, slotError, upcomingDays, withSlotReserved } from "../services/bookingService.js";
 
 const router = Router();
 
@@ -68,6 +70,19 @@ const validators = [
     .notEmpty()
     .withMessage("Time is required."),
 ];
+
+// Free call times for the next few working days, used by the booking wizard.
+router.get("/availability", async (req, res) => {
+  const dates = upcomingDays();
+  try {
+    const slots = await freeSlots(dates);
+    res.json({ timezone: "IST", days: dates.map((date) => ({ date, slots: slots[date] })) });
+  } catch (err) {
+    console.error("Availability lookup failed:", err.message);
+    res.status(503).json({ message: "Available times could not be loaded right now." });
+  }
+});
+
 router.get("/", requireAdmin, async (req, res, next) => {
   try {
     const requests = await listProjectRequests();
@@ -248,48 +263,54 @@ router.post("/", requestLimiter, validators, async (req, res, next) => {
       selectedTime,
     } = req.body;
 
+    const invalidSlot = slotError(selectedDate, selectedTime);
+    if (invalidSlot) {
+      return res.status(400).json({ message: invalidSlot });
+    }
+
     // ---------------------------------------------------------
-    // 2. Create Google Calendar event + Google Meet
+    // 2. Check the slot is free, create the Google Calendar event
+    //    (with a Meet link), then save the request in Supabase
     // ---------------------------------------------------------
 
-    console.log("Creating Google Calendar event...");
+    const { googleEvent, request } = await withSlotReserved(selectedDate, selectedTime, async () => {
+      const googleEvent = await createDiscoveryCall({
+        name,
+        email,
+        companyName,
+        projectType,
+        selectedDate,
+        selectedTime,
+      });
 
-    const googleEvent = await createDiscoveryCall({
-      name,
-      email,
-      companyName,
-      projectType,
-      selectedDate,
-      selectedTime,
+      try {
+        const request = await createProjectRequest({
+          name,
+          email,
+          role,
+          companyName,
+          projectType,
+          ventureStage,
+          selectedDate,
+          selectedTime,
+
+          googleEventId: googleEvent.eventId,
+          googleMeetUrl: googleEvent.meetUrl,
+          status: "scheduled",
+        });
+        return { googleEvent, request };
+      } catch (saveError) {
+        // The visitor will see an error, so don't leave a call in the calendar
+        // that would also block the slot when they try again.
+        await cancelDiscoveryCall(googleEvent.eventId).catch((cancelError) =>
+          console.error("Could not remove unsaved calendar event:", cancelError.message)
+        );
+        throw saveError;
+      }
     });
 
-    console.log("Google Calendar event created:");
-    console.log("Event ID:", googleEvent.eventId);
-    console.log("Meet URL:", googleEvent.meetUrl);
-
     // ---------------------------------------------------------
-    // 3. Save project request + Google details in Supabase
-    // ---------------------------------------------------------
-
-    const request = await createProjectRequest({
-      name,
-      email,
-      role,
-      companyName,
-      projectType,
-      ventureStage,
-      selectedDate,
-      selectedTime,
-
-      googleEventId: googleEvent.eventId,
-      googleMeetUrl: googleEvent.meetUrl,
-      status: "scheduled",
-    });
-
-    console.log("Project request saved to Supabase.");
-
-    // ---------------------------------------------------------
-    // 4. Send confirmation email
+    // 3. Send confirmation email
     // ---------------------------------------------------------
 
     try {
@@ -313,7 +334,7 @@ router.post("/", requestLimiter, validators, async (req, res, next) => {
     }
 
     // ---------------------------------------------------------
-    // 5. Return success to frontend
+    // 4. Return success to frontend
     // ---------------------------------------------------------
 
     res.status(201).json({

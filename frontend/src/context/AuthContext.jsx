@@ -34,7 +34,11 @@ export function AuthProvider({ children }) {
   }, []);
 
   function loginWithGoogle() {
-    window.location.href = `${siteConfig.apiBaseUrl}/auth/google`;
+    // Lets the backend bring the visitor back to the page they started from.
+    const returnTo = encodeURIComponent(
+      window.location.pathname.replace(import.meta.env.BASE_URL.replace(/\/$/, ""), "")
+    );
+    window.location.href = `${siteConfig.apiBaseUrl}/auth/google?returnTo=${returnTo}`;
   }
 
   async function logout() {

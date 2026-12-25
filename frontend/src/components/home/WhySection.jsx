@@ -1,62 +1,40 @@
-﻿import * as Icons from "lucide-react";
-import { useEffect, useState } from "react";
-import siteConfig from "../../data/siteConfig";
-import "../../styles/home/why.css";
+import SectionHeading from "../SectionHeading";
+import DynamicIcon from "../DynamicIcon";
+import useApiData from "../../hooks/useApiData";
+
+// Shown until the /why-features API responds, or if it is unavailable.
+const defaultFeatures = [
+  { id: "f1", icon: "Layers", title: "Modular Architecture", description: "Clean, composable systems that scale without a rewrite." },
+  { id: "f2", icon: "Gauge", title: "Performance First", description: "Optimized for Core Web Vitals and real-world speed." },
+  { id: "f3", icon: "ShieldCheck", title: "Secure by Default", description: "Security best practices baked into every build." },
+  { id: "f4", icon: "Code2", title: "Clean, Typed Code", description: "Documented, maintainable codebases that are easy to extend." },
+  { id: "f5", icon: "GitBranch", title: "Full Ownership", description: "You get the complete source, with no lock-in." },
+  { id: "f6", icon: "Headphones", title: "Real Support", description: "Direct access to the engineers who actually built it." },
+];
 
 export default function WhySection() {
-  const [features, setFeatures] = useState([]);
+  const loaded = useApiData("/why-features")?.features;
+  const features = loaded?.length > 0 ? loaded : defaultFeatures;
 
-  useEffect(() => {
-    fetch(`${siteConfig.apiBaseUrl}/why-features`)
-      .then((res) => {
-        if (!res.ok) {
-          throw new Error(`Failed to load why features: ${res.status}`);
-        }
-        return res.json();
-      })
-      .then((data) => {
-        setFeatures(data.features || []);
-      })
-      .catch((err) => {
-        console.error("Failed to load Why Phronix features:", err);
-      });
-  }, []);
   return (
-    <>
-      <section className="section why">
-        <div className="container why__grid">
-          <div className="why__intro">
-            <span className="eyebrow">Why Phronix?</span>
-            <h2 className="why__title">
-              Built <span className="hero__title-gold">Right</span>,<br />
-              Built to <span className="hero__title-gold">Last</span>.
-            </h2>
-            <p>
-              Every engagement gets senior engineering attention, transparent
-              communication, and code you actually own   no black boxes, no
-              hand-offs to juniors mid-project.
-            </p>
-          </div>
+    <section className="section section--soft why-section">
+      <div className="container">
+        <SectionHeading
+          label="Why Phronix"
+          title="Built right, built to last."
+          description="Every engagement gets senior engineering attention, transparent communication, and code you actually own. No black boxes, no hand-offs to juniors mid-project."
+        />
 
-          <div className="why__features">
-  {features.map((feature) => {
-    const Icon = Icons[feature.icon] || Icons.Sparkles;
-
-    return (
-      <div className="why-feature" key={feature.id}>
-        <div className="why-feature__icon">
-          <Icon size={20} strokeWidth={1.8} />
+        <div className="why-grid">
+          {features.map((feature) => (
+            <div key={feature.id}>
+              <DynamicIcon name={feature.icon} size={24} strokeWidth={1.7} className="why-grid__icon" />
+              <h3>{feature.title}</h3>
+              <p>{feature.description}</p>
+            </div>
+          ))}
         </div>
-
-        <h4>{feature.title}</h4>
-        <p>{feature.description}</p>
       </div>
-    );
-  })}
-</div>
-        </div>
-      </section>
-
-    </>
+    </section>
   );
 }

@@ -1,35 +1,54 @@
-﻿import { useEffect, useState } from "react";
-import { Instagram, ArrowUpRight, ShieldCheck } from "lucide-react";
+import { useEffect, useState } from "react";
+import { Instagram, ArrowUpRight } from "lucide-react";
 
 import SectionHeading from "../components/SectionHeading";
 import SecureDownloadCard from "../components/SecureDownloadCard";
 import YouTubeCard from "../components/YouTubeCard";
-import Seam from "../components/Seam";
-import { useAuth } from "../context/AuthContext";
+import AccountNotice from "../components/AccountNotice";
 import siteConfig from "../data/siteConfig";
 import staticYoutubeVideos from "../data/youtube";
 
 const API = siteConfig.apiBaseUrl;
 
-export default function Projects() {
-  const { user, loginWithGoogle } = useAuth();
+// Matches youtu.be/ID, watch?v=ID, /shorts/ID and /embed/ID.
+const videoId = (url = "") =>
+  url.match(/(?:youtu\.be\/|[?&]v=|\/shorts\/|\/embed\/)([\w-]{11})/)?.[1] || url;
 
+// Admin videos come first, without showing the same video twice, then channel
+// videos fill the row.
+function pickVideos(adminVideos) {
+  const unique = new Map();
+  [...adminVideos, ...staticYoutubeVideos].forEach((v) => {
+    const id = videoId(v.url);
+    if (!unique.has(id)) unique.set(id, v);
+  });
+  return [...unique.values()].slice(0, Math.max(3, adminVideos.length));
+}
+
+export default function Projects() {
   // Student download projects state
   const [studentDownloads, setStudentDownloads] = useState([]);
   const [studentLoading, setStudentLoading] = useState(true);
+  const [studentFailed, setStudentFailed] = useState(false);
 
   // YouTube videos state
-  const [youtubeVideos, setYoutubeVideos] = useState(staticYoutubeVideos || []);
+  const [youtubeVideos, setYoutubeVideos] = useState(staticYoutubeVideos);
 
   useEffect(() => {
     let mounted = true;
 
     fetch(`${API}/downloads/student`)
-      .then((res) => res.json())
+      .then((res) => {
+        if (!res.ok) throw new Error(`Server replied ${res.status}`);
+        return res.json();
+      })
       .then((data) => {
         if (mounted) setStudentDownloads(data.downloads || []);
       })
-      .catch((err) => console.error("Failed to load student downloads:", err))
+      .catch((err) => {
+        console.error("Failed to load student downloads:", err);
+        if (mounted) setStudentFailed(true);
+      })
       .finally(() => {
         if (mounted) setStudentLoading(false);
       });
@@ -46,7 +65,7 @@ export default function Projects() {
       .then((res) => res.json())
       .then((data) => {
         if (mounted && data.videos && data.videos.length > 0) {
-          setYoutubeVideos(data.videos);
+          setYoutubeVideos(pickVideos(data.videos));
         }
       })
       .catch((err) => console.error("YouTube videos API error:", err));
@@ -58,11 +77,6 @@ export default function Projects() {
 
   const anyRequiresLogin = studentDownloads.some((p) => p.requires_login);
 
-  const instagramUrl =
-    siteConfig.socialLinks?.instagram ||
-    siteConfig.social?.instagram ||
-    "https://instagram.com/phronix.tech";
-
   return (
     <div className="page-head-section section">
       {/* ─────────────────────────────────────────── */}
@@ -70,20 +84,13 @@ export default function Projects() {
       {/* ─────────────────────────────────────────── */}
       <div className="container section">
         <SectionHeading
-          eyebrow="Student Resources"
+          as="h1"
+          label="Student resources"
           title="Student project downloads"
-          description="Request access and we'll email you a secure, one-time activation link."
+          description="Send a request and we’ll take you to WhatsApp to confirm the details and any payment. Once approved, our team sends you a one-time download link."
         />
 
-        {anyRequiresLogin && !user && (
-          <div className="notice notice--gold">
-            <ShieldCheck size={18} />
-            <span>Sign in with Google to request downloads that require an account.</span>
-            <button className="btn btn--gold btn--sm" onClick={loginWithGoogle}>
-              Sign in with Google
-            </button>
-          </div>
-        )}
+        <AccountNotice requiresLogin={anyRequiresLogin} />
 
         {studentLoading && (
           <div className="grid grid--3">
@@ -107,21 +114,23 @@ export default function Projects() {
 
         {!studentLoading && studentDownloads.length === 0 && (
           <div className="empty-state-wrap">
-            <p className="empty-state">No student project downloads available right now.</p>
+            <p className="empty-state">
+              {studentFailed
+                ? "We couldn’t load the downloads. Please refresh the page."
+                : "No student project downloads available right now."}
+            </p>
           </div>
         )}
       </div>
-
-      <Seam />
 
       {/* ─────────────────────────────────────────── */}
       {/* YouTube */}
       {/* ─────────────────────────────────────────── */}
       <div className="container section">
         <SectionHeading
-          eyebrow="Video"
+          label="Videos"
           title="From the Phronix channel"
-          description="Build walkthroughs, demos, and behind-the-scenes content."
+          description="Product demos and practical advice for growing a business online."
         />
 
         <div className="grid grid--3">
@@ -136,7 +145,7 @@ export default function Projects() {
       {/* ─────────────────────────────────────────── */}
       <div className="container">
         <a
-          href={instagramUrl}
+          href={siteConfig.socialLinks.instagram}
           target="_blank"
           rel="noopener noreferrer"
           className="instagram-banner"
@@ -146,7 +155,7 @@ export default function Projects() {
           </span>
 
           <span>
-            <strong>Follow @phronix.tech</strong>
+            <strong>Follow @phronix.ai</strong>
 
             <span className="instagram-banner__sub">
               Project drops, team updates, and behind-the-scenes on Instagram

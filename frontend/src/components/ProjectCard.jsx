@@ -7,9 +7,9 @@ export default function ProjectCard({ project, onViewDetails }) {
   return (
     <div className="card project-card">
       <div className="project-card__image">
-        {!hasError && project.image ? (
+        {!hasError && (project.screen || project.image) ? (
           <img
-            src={project.image}
+            src={project.screen || project.image}
             alt={`${project.name} preview`}
             loading="lazy"
             onError={() => setHasError(true)}

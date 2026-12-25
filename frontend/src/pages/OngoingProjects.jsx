@@ -9,10 +9,14 @@ const API_ORIGIN = API.replace(/\/api$/, "");
 export default function OngoingProjects() {
   const [projects, setProjects] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [failed, setFailed] = useState(false);
 
   useEffect(() => {
     fetch(`${API}/ongoing-projects`)
-      .then((res) => res.json())
+      .then((res) => {
+        if (!res.ok) throw new Error(`Server replied ${res.status}`);
+        return res.json();
+      })
       .then((data) => {
         const mapped = (data.ongoingProjects || []).map((p) => ({
           ...p,
@@ -22,12 +26,15 @@ export default function OngoingProjects() {
             ? p.image_url.startsWith("http")
               ? p.image_url
               : `${API_ORIGIN}${p.image_url}`
-            : "/assets/placeholder-project.svg",
+            : `${import.meta.env.BASE_URL}assets/placeholder-project.svg`,
           technologies: Array.isArray(p.technologies) ? p.technologies : [],
         }));
         setProjects(mapped);
       })
-      .catch((err) => console.error("Failed to load ongoing projects:", err))
+      .catch((err) => {
+        console.error("Failed to load ongoing projects:", err);
+        setFailed(true);
+      })
       .finally(() => setLoading(false));
   }, []);
 
@@ -35,8 +42,9 @@ export default function OngoingProjects() {
     <div className="page-head-section section">
       <div className="container">
         <SectionHeading
-          eyebrow="In Progress"
-          title="What we're building right now"
+          as="h1"
+          label="In progress"
+          title="What we’re building right now"
           description="A high-level look at active work. Client-confidential details, credentials, and source code are never shown here."
         />
         <div className="grid grid--3">
@@ -45,7 +53,11 @@ export default function OngoingProjects() {
           ))}
         </div>
         {!loading && projects.length === 0 && (
-          <p className="empty-state">No ongoing projects to show right now.</p>
+          <p className="empty-state">
+            {failed
+              ? "We couldn’t load our current projects. Please refresh the page."
+              : "No ongoing projects to show right now."}
+          </p>
         )}
       </div>
     </div>

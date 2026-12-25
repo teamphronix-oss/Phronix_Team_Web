@@ -1,11 +1,10 @@
 import { Link } from "react-router-dom";
-import { Github, Instagram, Youtube, Mail, MapPin, Linkedin, Phone ,Clock } from "lucide-react";
+import { Clock, Github, Instagram, Linkedin, Mail, MapPin, MessageCircle, Phone, Youtube } from "lucide-react";
 import siteConfig from "../data/siteConfig";
-import useSiteLogo from "../hooks/useSiteLogo";
-// import phronixLogo from "../assets/phronix-logo.png";
-import phronixLogo from "../assets/logo_circle_only.png";
+import { useAuth } from "../context/AuthContext";
+
 export default function Footer() {
-  const logoUrl = useSiteLogo();
+  const { user } = useAuth();
   const year = new Date().getFullYear();
 
   return (
@@ -13,7 +12,7 @@ export default function Footer() {
       <div className="container footer__grid">
         <div className="footer__brand">
           <div className="navbar__logo">
-            <img src={phronixLogo} alt="" className="navbar__mark navbar__mark--img" />
+            <span className="phoenix-mark" aria-hidden="true" />
             <span>{siteConfig.companyName}</span>
           </div>
           <p>{siteConfig.shortDescription}</p>
@@ -58,31 +57,33 @@ export default function Footer() {
         </div>
 
         <div className="footer__col">
-          <h4>Quick Links</h4>
+          <h4>Company</h4>
           <ul>
-            <li><Link to="/">Home</Link></li>
-            <li><Link to="/projects">Projects</Link></li>
-            <li><Link to="/team">Our Team</Link></li>
-            <li><Link to="/ongoing-projects">Ongoing Projects</Link></li>
-            <li><Link to="/privacy-policy">Privacy Policy</Link></li>
-            <li><Link to="/TermsAndConditions">Terms and Conditions </Link></li>
-            <li><Link to="/contact">Contact</Link></li>
+            <li><Link to="/downloads">Our work</Link></li>
+            <li><Link to="/clients">Reviews</Link></li>
+            <li><Link to="/team">About and team</Link></li>
             <li><Link to="/careers">Careers</Link></li>
+            <li><Link to="/contact">Contact</Link></li>
+            <li><Link to="/projects">Student resources</Link></li>
+            <li><Link to="/privacy-policy">Privacy policy</Link></li>
+            <li><Link to="/terms">Terms and conditions</Link></li>
+            <li><Link to="/login">{user ? "Your account" : "Sign in"}</Link></li>
           </ul>
         </div>
 
         <div className="footer__col">
           <h4>Services</h4>
           <ul>
-            <li><Link to="/services">Web Development</Link></li>
-            <li><Link to="/services">Mobile Apps</Link></li>
-            <li><Link to="/services">Cloud & DevOps</Link></li>
-            <li><Link to="/services">UI/UX Design</Link></li>
+            <li><Link to="/services#build">Websites and software</Link></li>
+            <li><Link to="/services#build">Logo design and video</Link></li>
+            <li><Link to="/services#grow">Social media and marketing</Link></li>
+            <li><Link to="/services#automate">AI agents and chatbots</Link></li>
+            <li><Link to="/services">All services</Link></li>
           </ul>
         </div>
 
         <div className="footer__col">
-          <h4>Get in Touch</h4>
+          <h4>Get in touch</h4>
           <ul className="footer__contact">
             <li>
               <Mail size={16} />
@@ -105,6 +106,7 @@ export default function Footer() {
               </li>
             )}
             <li>
+              <MessageCircle size={16} />
               <a
                 href={`https://wa.me/${siteConfig.whatsappNumber}?text=${encodeURIComponent(siteConfig.whatsappDefaultMessage)}`}
                 target="_blank"

@@ -59,6 +59,16 @@ function transformServiceBody(body) {
   };
 }
 
+// Prices are kept in the admin panel but not published: visitors never receive
+// the price range, or description lines that quote an amount.
+function publicService({ price_range, ...service }) {
+  const description = String(service.description || "")
+    .split("\n")
+    .filter((line) => !/(₹|\$|\brs\.?|\binr)\s?\d/i.test(line) && !/^\s*\(?(our packages|pricing)\b/i.test(line))
+    .join("\n");
+  return { ...service, description };
+}
+
 export default makeContentRouter({
   model,
 
@@ -73,4 +83,5 @@ export default makeContentRouter({
   imageFields: [],
 
   transformBody: transformServiceBody,
+  publicView: publicService,
 });

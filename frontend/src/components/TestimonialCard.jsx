@@ -1,9 +1,11 @@
-import { Star, Quote } from "lucide-react";
+import { Star } from "lucide-react";
+
+import { sizedImage } from "../utils/images";
+import { personName } from "../utils/names";
 
 export default function TestimonialCard({ testimonial }) {
   return (
     <div className="card testimonial-card">
-      <Quote size={26} className="testimonial-card__quote" />
       <p className="testimonial-card__feedback">&ldquo;{testimonial.feedback}&rdquo;</p>
       {testimonial.rating && (
         <div className="testimonial-card__stars" aria-label={`${testimonial.rating} out of 5 stars`}>
@@ -13,10 +15,16 @@ export default function TestimonialCard({ testimonial }) {
         </div>
       )}
       <div className="testimonial-card__client">
-        <img src={testimonial.logo} alt={`${testimonial.company} logo`} loading="lazy" />
+        {testimonial.logo && (
+          <img src={sizedImage(testimonial.logo, 160)} alt={`${testimonial.company} logo`} loading="lazy" />
+        )}
         <div>
-          <strong>{testimonial.clientName}</strong>
-          <span>{testimonial.company}{testimonial.designation ? ` · ${testimonial.designation}` : ""}</span>
+          <strong>{personName(testimonial.clientName) || testimonial.company}</strong>
+          <span>
+            {[testimonial.clientName?.trim() && testimonial.company, testimonial.designation?.trim()]
+              .filter(Boolean)
+              .join(" · ")}
+          </span>
         </div>
       </div>
     </div>

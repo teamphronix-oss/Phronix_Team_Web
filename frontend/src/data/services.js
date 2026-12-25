@@ -1,160 +1,129 @@
-// Add, remove, or edit services here  the Services page renders this list directly.
-// pillar: "build" | "grow" | "automate"  used to group and filter services across the site.
+// Shown until the /services API responds, and if it is ever unavailable.
+// Mirrors what is published in the admin panel, without prices: those are not
+// shown on the site.
+// pillar: "build" | "grow" | "automate"
 export const services = [
   {
-    id: "web-development",
-    name: "Web Development",
-    icon: "Globe",
-    pillar: "build",
-    shortDescription:
-      "Fast, accessible, production-ready web applications built on modern frameworks.",
-    description:
-      "Fast, accessible, production-ready web applications built on modern frameworks.",
-    technologies: ["React", "Next.js", "Node.js", "TypeScript"],
-    features: ["React", "Next.js", "Node.js", "TypeScript"],
-    priceRange: "₹5,999 – ₹9,999",
-    price_range: "₹5,999 – ₹9,999",
+    "id": "product-listing",
+    "name": "Product Listing",
+    "pillar": "grow",
+    "icon": "Package",
+    "description": "We handle everything to get your products live on Amazon, Flipkart, Meesho, Myntra, Ajio, and more—including multi-angle image creation, SEO descriptions, and full listing.",
+    "features": [
+      "CorelDRAW",
+      "Lightroom",
+      "Shopify"
+    ]
   },
   {
-    id: "mobile-apps",
-    name: "Mobile App Development",
-    icon: "Smartphone",
-    pillar: "build",
-    shortDescription:
-      "Native-feel iOS and Android apps from a single React Native codebase.",
-    description:
-      "Native-feel iOS and Android apps from a single React Native codebase.",
-    technologies: ["React Native", "Expo", "Firebase"],
-    features: ["React Native", "Expo", "Firebase"],
-    priceRange: "₹5,999 – ₹9,999",
-    price_range: "₹5,999 – ₹9,999",
+    "id": "video-creation",
+    "name": "Video creation",
+    "pillar": "build",
+    "icon": "Film",
+    "description": "We specialize in transforming collections of still images—like family archives or story visuals—into smooth, animated motion videos, paired with professional voiceovers to keep your audience hooked.",
+    "features": [
+      "Canva",
+      "VN",
+      "Capcut",
+      "Adobe Premiere",
+      "After Effects",
+      "Adobe Express"
+    ]
   },
   {
-    id: "cloud-devops",
-    name: "Cloud & DevOps",
-    icon: "Cloud",
-    pillar: "build",
-    shortDescription:
-      "CI/CD pipelines, containerized deployments, and infrastructure that scales with you.",
-    description:
-      "CI/CD pipelines, containerized deployments, and infrastructure that scales with you.",
-    technologies: ["AWS", "Docker", "Kubernetes", "GitHub Actions"],
-    features: ["AWS", "Docker", "Kubernetes", "GitHub Actions"],
-    priceRange: "₹5,999 – ₹9,999",
-    price_range: "₹5,999 – ₹9,999",
+    "id": "social-media-content-creation",
+    "name": "Social Media & Content Creation",
+    "pillar": "grow",
+    "icon": "Clapperboard",
+    "description": "End-to-end social media management paired with custom graphic design, reels, and video production tailored to grow your brand and engage your audience.",
+    "features": [
+      "Adobe Premiere Pro",
+      "After Effects",
+      "CapCut",
+      "Photoshop",
+      "Illustrator",
+      "Canva",
+      "Meta Business Suite",
+      "Buffer",
+      "Hootsuite",
+      "YouTube Studio"
+    ]
   },
   {
-    id: "ui-ux-design",
-    name: "UI/UX Design",
-    icon: "PenTool",
-    pillar: "build",
-    shortDescription:
-      "Interface design grounded in research, tested with real users, refined until it's obvious.",
-    description:
-      "Interface design grounded in research, tested with real users, refined until it's obvious.",
-    technologies: ["Figma", "Design Systems"],
-    features: ["Figma", "Design Systems"],
-    priceRange: "₹5,999 – ₹9,999",
-    price_range: "₹5,999 – ₹9,999",
+    "id": "logo-designing",
+    "name": "Logo Designing",
+    "pillar": "build",
+    "icon": "pen-tool",
+    "description": "Professional logo design made simple. Get 2–3 custom concept sketches tailored to your brand, followed by fully editable vector source files and high-resolution JPG/PNG exports—all delivered with fast turnaround times.",
+    "features": [
+      "Adobe Illustrator",
+      "CorelDRAW Inkscape",
+      "Adobe Photoshop",
+      "Figma",
+      "Lucide Icons",
+      "Vector Graphics",
+      "SVG"
+    ]
   },
   {
-    id: "backend-apis",
-    name: "Backend & API Engineering",
-    icon: "Server",
-    pillar: "build",
-    shortDescription:
-      "Secure, well-documented APIs and data layers built to handle real production load.",
-    description:
-      "Secure, well-documented APIs and data layers built to handle real production load.",
-    technologies: ["Node.js", "Express", "MongoDB", "PostgreSQL"],
-    features: ["Node.js", "Express", "MongoDB", "PostgreSQL"],
-    priceRange: "₹5,999 – ₹9,999",
-    price_range: "₹5,999 – ₹9,999",
+    "id": "ai-agent-bot-development",
+    "name": "AI Agent & Bot Development",
+    "pillar": "automate",
+    "icon": "BotMessageSquare",
+    "description": "Custom AI agents and intelligent chatbots trained on your business data to automate customer support, qualify leads, and streamline workflows 24/7.",
+    "features": [
+      "OpenAI API",
+      "Anthropic Claude",
+      "LangChain",
+      "Python",
+      "Node.js",
+      "Vector Databases",
+      "Pinecone",
+      "WhatsApp Business API",
+      "Next.js",
+      "Webhook Integrations"
+    ]
   },
   {
-    id: "digital-marketing-seo",
-    name: "Digital Marketing & SEO",
-    icon: "Search",
-    pillar: "grow",
-    shortDescription:
-      "Technical SEO, on-page optimization, and organic growth strategy built to compound over time.",
-    description:
-      "Technical SEO, on-page optimization, and organic growth strategy built to compound over time.",
-    technologies: ["Search Console", "GA4", "Ahrefs", "Schema Markup"],
-    features: ["Search Console", "GA4", "Ahrefs", "Schema Markup"],
-    priceRange: "₹5,999 – ₹9,999",
-    price_range: "₹5,999 – ₹9,999",
+    "id": "website-development",
+    "name": "Website Development",
+    "pillar": "build",
+    "icon": "Globe",
+    "description": "Full-stack web development covering modern UI/UX design, custom coding, e-commerce integration, and ongoing maintenance.",
+    "features": [
+      "React",
+      "Next.js",
+      "TypeScript",
+      "Node.js",
+      "Tailwind CSS",
+      "PostgreSQL",
+      "MongoDB",
+      "GraphQL",
+      "Docker",
+      "AWS",
+      "HTML5",
+      "CSS3",
+      "JavaScript",
+      "WordPress",
+      "Shopify",
+      "Webflow",
+      "PHP",
+      "MySQL",
+      "Vercel"
+    ]
   },
   {
-    id: "paid-performance-marketing",
-    name: "Paid Ads & Performance Marketing",
-    icon: "Target",
-    pillar: "grow",
-    shortDescription:
-      "Full-funnel acquisition campaigns across search and social, built and managed around measurable ROAS.",
-    description:
-      "Full-funnel acquisition campaigns across search and social, built and managed around measurable ROAS.",
-    technologies: ["Google Ads", "Meta Ads", "Pixel/Conversion Tracking"],
-    features: ["Google Ads", "Meta Ads", "Pixel/Conversion Tracking"],
-    priceRange: "₹5,999 – ₹9,999",
-    price_range: "₹5,999 – ₹9,999",
-  },
-  {
-    id: "brand-content-social",
-    name: "Brand, Content & Social",
-    icon: "Megaphone",
-    pillar: "grow",
-    shortDescription:
-      "Positioning, messaging, and a content and social system that keeps a brand consistent everywhere it shows up.",
-    description:
-      "Positioning, messaging, and a content and social system that keeps a brand consistent everywhere it shows up.",
-    technologies: ["Brand Systems", "Content Calendars", "Social Strategy"],
-    features: ["Brand Systems", "Content Calendars", "Social Strategy"],
-    priceRange: "₹5,999 – ₹9,999",
-    price_range: "₹5,999 – ₹9,999",
-  },
-  {
-    id: "ai-chatbots",
-    name: "AI Chatbots & Support Copilots",
-    icon: "Bot",
-    pillar: "automate",
-    shortDescription:
-      "Custom-trained chat and voice bots that handle support, sales, and FAQs  live on your site or app.",
-    description:
-      "Custom-trained chat and voice bots that handle support, sales, and FAQs  live on your site or app.",
-    technologies: ["OpenAI API", "Claude API", "Vector Search"],
-    features: ["OpenAI API", "Claude API", "Vector Search"],
-    priceRange: "₹5,999 – ₹9,999",
-    price_range: "₹5,999 – ₹9,999",
-  },
-  {
-    id: "ai-integration-existing",
-    name: "AI Integration for Existing Software",
-    icon: "Cpu",
-    pillar: "automate",
-    shortDescription:
-      "We retrofit AI into software you already have  no rebuild required. Search, summarization, automation, copilots.",
-    description:
-      "We retrofit AI into software you already have  no rebuild required. Search, summarization, automation, copilots.",
-    technologies: ["RAG Pipelines", "LangChain", "Legacy API Integration"],
-    features: ["RAG Pipelines", "LangChain", "Legacy API Integration"],
-    priceRange: "₹5,999 – ₹9,999",
-    price_range: "₹5,999 – ₹9,999",
-  },
-  {
-    id: "workflow-automation",
-    name: "Workflow & Process Automation",
-    icon: "Workflow",
-    pillar: "automate",
-    shortDescription:
-      "Internal tools and automations that cut manual busywork  from data entry to multi-step approvals.",
-    description:
-      "Internal tools and automations that cut manual busywork  from data entry to multi-step approvals.",
-    technologies: ["Python", "Zapier/Make", "Internal APIs"],
-    features: ["Python", "Zapier/Make", "Internal APIs"],
-    priceRange: "₹5,999 – ₹9,999",
-    price_range: "₹5,999 – ₹9,999",
-  },
+    "id": "mobile-app-development",
+    "name": "Mobile App Development",
+    "pillar": "build",
+    "icon": "Smartphone",
+    "description": "Native-feel iOS and Android apps from a single React Native codebase.",
+    "features": [
+      "React Native",
+      "Expo",
+      "Firebase"
+    ]
+  }
 ];
 
 export default services;

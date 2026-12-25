@@ -1,4 +1,5 @@
 import { Play } from "lucide-react";
+import { sizedImage } from "../utils/images";
 
 export default function YouTubeCard({ video }) {
   return (
@@ -12,7 +13,7 @@ export default function YouTubeCard({ video }) {
           aria-label={`Watch ${video.title} on YouTube`}
         >
           <img
-            src={video.thumbnail_url || "/assets/placeholder-youtube.svg"}
+            src={sizedImage(video.thumbnail_url, 700) || `${import.meta.env.BASE_URL}assets/placeholder-youtube.svg`}
             alt={video.title}
             loading="lazy"
           />

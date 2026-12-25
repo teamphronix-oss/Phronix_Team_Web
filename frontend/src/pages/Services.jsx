@@ -1,11 +1,10 @@
-﻿import { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { useLocation } from "react-router-dom";
 import { Code2, TrendingUp, Bot, LayoutGrid } from "lucide-react";
 import SectionHeading from "../components/SectionHeading";
 import ServiceCard from "../components/ServiceCard";
 import staticServices from "../data/services";
 import siteConfig from "../data/siteConfig";
-import "../styles/home/services.css";
 import "../styles/home/services-filter.css";
 
 const pillars = [
@@ -27,8 +26,10 @@ export default function Services() {
     const hash = location.hash?.replace("#", "");
     if (["build", "grow", "automate"].includes(hash)) {
       setActive(hash);
+    } else {
+      setActive("all");
     }
-  }, [location.hash]);
+  }, [location.hash, location.key]);
 
   useEffect(() => {
     fetch(`${siteConfig.apiBaseUrl}/services`)
@@ -52,9 +53,10 @@ export default function Services() {
     <div className="page-head-section section">
       <div className="container">
         <SectionHeading
-          eyebrow="Services"
-          title="What we build   and grow"
-          description="Every engagement starts with the same question: what does this product actually need   to work, to be found, and to sell? These are the disciplines we bring to answer it."
+          as="h1"
+          label="Services"
+          title="What we build and grow"
+          description="Every engagement starts with the same question: what does this product actually need – to work, to be found, and to sell? These are the disciplines we bring to answer it."
         />
 
         <div className="services-filter" role="tablist" aria-label="Filter services">

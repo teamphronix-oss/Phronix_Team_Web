@@ -15,6 +15,28 @@ const calendar = google.calendar({
   auth: oauth2Client,
 });
 
+const calendarId = process.env.GOOGLE_CALENDAR_ID || "primary";
+
+// Times already taken in the team's calendar between two dates.
+export async function getBusyTimes(from, to) {
+  const { data } = await calendar.freebusy.query({
+    requestBody: {
+      timeMin: from.toISOString(),
+      timeMax: to.toISOString(),
+      items: [{ id: calendarId }],
+    },
+  });
+  const result = data.calendars?.[calendarId] || Object.values(data.calendars || {})[0];
+  if (result?.errors?.length) {
+    throw new Error(`Calendar lookup failed: ${result.errors[0].reason}`);
+  }
+  return (result?.busy || []).map((b) => ({ start: new Date(b.start), end: new Date(b.end) }));
+}
+
+export async function cancelDiscoveryCall(eventId) {
+  await calendar.events.delete({ calendarId, eventId, sendUpdates: "all" });
+}
+
 export async function createDiscoveryCall({
   name,
   email,
@@ -30,14 +52,14 @@ export async function createDiscoveryCall({
   const end = new Date(start.getTime() + 30 * 60 * 1000);
 
   const event = await calendar.events.insert({
-    calendarId: process.env.GOOGLE_CALENDAR_ID || "primary",
+    calendarId,
 
     conferenceDataVersion: 1,
 
     sendUpdates: "all",
 
     requestBody: {
-      summary: `Phronix Discovery Call   ${companyName}`,
+      summary: `Phronix Discovery Call: ${companyName}`,
 
       description: [
         "Phronix Discovery Call",
@@ -104,7 +126,7 @@ export async function rescheduleDiscoveryCall({
   const end = new Date(start.getTime() + 30 * 60 * 1000);
 
   const event = await calendar.events.patch({
-    calendarId: process.env.GOOGLE_CALENDAR_ID || "primary",
+    calendarId,
     eventId,
 
     requestBody: {

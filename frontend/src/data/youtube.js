@@ -1,22 +1,16 @@
+// Videos from the Phronix YouTube channel. The Projects page shows videos added
+// in the admin panel first, then fills the row from this list.
+const video = (id, title) => ({
+  id,
+  title,
+  url: `https://www.youtube.com/watch?v=${id}`,
+  thumbnail_url: `https://i.ytimg.com/vi/${id}/hqdefault.jpg`,
+});
+
 export const youtubeVideos = [
-  {
-    id: 1,
-    title: "Building OrbitPay: A Behind-the-Scenes Walkthrough",
-    thumbnail: "/assets/placeholder-youtube.svg",
-    url: "https://youtube.com/watch?v=example1",
-  },
-  {
-    id: 2,
-    title: "How We Structure a React + Node Codebase",
-    thumbnail: "/assets/placeholder-youtube.svg",
-    url: "https://youtube.com/watch?v=example2",
-  },
-  {
-    id: 3,
-    title: "Phronix Studio Tour & Team Intro",
-    thumbnail: "/assets/placeholder-youtube.svg",
-    url: "https://youtube.com/watch?v=example3",
-  },
+  video("_TkGB1H2CUg", "Doctify: clinic management software"),
+  video("0kT_IfRv7jw", "Why every business owner needs an e-commerce website"),
+  video("_AGwOj8xTCM", "How to improve customer service using AI"),
 ];
 
 export default youtubeVideos;

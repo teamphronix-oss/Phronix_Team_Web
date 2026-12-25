@@ -1,76 +1,69 @@
-﻿import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { ArrowUpRight, Check } from "lucide-react";
-import SectionHeading from "../../components/SectionHeading";
-import ServiceCard from "../../components/ServiceCard";
-import CardCarousel from "../../components/CardCarousel";
+import { ArrowRight, Check } from "lucide-react";
 import staticServices from "../../data/services";
-import "../../styles/home/services.css";
+import { servicePromises } from "../../data/home";
+import useApiData from "../../hooks/useApiData";
+import { titleCase } from "../../utils/names";
 
-const API = import.meta.env.VITE_API_URL || "http://localhost:5000/api";
+// One line per service. A new service added in the admin panel still shows its
+// name without one.
+const summaries = {
+  "website-development": "Built around how your customers buy.",
+  "mobile-app-development": "For the work your team does on the move.",
+  "ai-agent-bot-development": "Trained on your business data.",
+  "social-media-content-creation": "Posts, reels and video, planned and made.",
+  "product-listing": "Amazon, Flipkart, Meesho, Myntra and more.",
+  "logo-designing": "Custom concepts, ready for print and screen.",
+  "video-creation": "Animated stories with voiceover.",
+};
+const order = Object.keys(summaries);
+
+const slugOf = (service) => service.slug || service.id;
+const rank = (service) => {
+  const position = order.indexOf(slugOf(service));
+  return position === -1 ? order.length : position;
+};
 
 export default function ServicesSection() {
-  const [services, setServices] = useState(staticServices);
-
-  useEffect(() => {
-    async function loadServices() {
-      try {
-        const response = await fetch(`${API}/services`);
-
-        if (!response.ok) {
-          throw new Error("Failed to load services");
-        }
-
-        const data = await response.json();
-        if (data.services && data.services.length > 0) {
-          setServices(data.services);
-        }
-      } catch (error) {
-        console.error("Home services API error:", error);
-      }
-    }
-
-    loadServices();
-  }, []);
+  const loaded = useApiData("/services")?.services;
+  const services = loaded?.length > 0 ? loaded : staticServices;
 
   return (
-    <>
-      <section className="section section--soft section--space">
-        <div className="container">
-          <SectionHeading
-            eyebrow="What We Do"
-            title="Services built around real product needs"
-            description="From first prototype to the campaign that fills it fullstack engineering,AI integration under one roof, one team."
-          />
-
-          <CardCarousel interval={4000}>
-            {services.map((service) => (
-              <ServiceCard key={service.id} service={service} />
+    <section className="section section--soft">
+      <div className="container service-list">
+        <div className="section-head">
+          <p className="section-label">What we do</p>
+          <h2>Services built around real product needs</h2>
+          <p>
+            From first prototype to the campaign that fills it: full-stack engineering and AI integration under one
+            roof, one team.
+          </p>
+          <ul className="service-list__promises">
+            {servicePromises.map((promise) => (
+              <li key={promise}>
+                <Check size={18} aria-hidden="true" /> {promise}
+              </li>
             ))}
-          </CardCarousel>
-
-          <div className="services-cta-wrap">
-            <Link to="/services" className="services-more-btn">
-              <span>See All Services</span>
-              <ArrowUpRight size={15} />
-            </Link>
-          </div>
-
-          <div className="trust-bar">
-            <span className="trust-bar__item">
-              <Check size={16} /> Full Source Code Ownership
-            </span>
-
-            <span className="trust-bar__item">
-              <Check size={16} /> Free Support Post-Launch
-            </span>
-
-            <span className="trust-bar__item">
-              <Check size={16} /> Senior Engineers on Every Project
-            </span>
-          </div>
+          </ul>
+          <Link to="/services" className="text-link">
+            See every service <ArrowRight size={16} />
+          </Link>
         </div>
-      </section>
-    </>
+
+        <ul className="service-list__rows">
+          {[...services]
+            .sort((a, b) => rank(a) - rank(b))
+            .map((service) => (
+              <li key={service.id}>
+                <Link to={`/services#${service.pillar}`}>
+                  <h3>{titleCase(service.name)}</h3>
+                  <p>{summaries[slugOf(service)]}</p>
+                  <ArrowRight size={20} aria-hidden="true" />
+                </Link>
+              </li>
+            ))}
+        </ul>
+      </div>
+    </section>
   );
 }

@@ -206,7 +206,7 @@ export function makeDownloadRouter({
 
             const notifyAdmin = adminNotifyOnRequest && project.requires_login;
 
-      await issueToken({
+      const { sent } = await issueToken({
         projectType,
         project,
         email,
@@ -215,9 +215,17 @@ export function makeDownloadRouter({
         ttlMinutes: notifyAdmin ? manualReviewTtlMinutes : undefined,
       });
 
+      // Without the email nobody has the link. Requests for approval can still
+      // continue on WhatsApp, where the visitor contacts the team directly.
+      if (!sent && !notifyAdmin) {
+        return res.status(502).json({
+          message: "We couldn't email your download link. Please try again in a few minutes.",
+        });
+      }
+
       res.json({
         message: notifyAdmin
-          ? "Request received. Redirecting you to WhatsApp..."
+          ? "Request received."
           : "Check your email for the activation link.",
         redirectWhatsapp: notifyAdmin,
       });
